@@ -1,0 +1,19 @@
+{
+    "name": "com.vrclearn.vrcicons",
+    "version": "1.0.0",
+    "displayName": "VRCIcons",
+    "description": "Editor icons for VRChat and Modular Avatar, with a searchable browser and component lookup.",
+    "unity": "2022.3",
+    "author": {
+        "name": "VRCLearn"
+    },
+    "dependencies": {},
+    "vpmDependencies": {},
+    "samples": [
+        {
+            "displayName": "Icon button",
+            "description": "Use VRCIcons in an editor window without an SDK dependency.",
+            "path": "Samples~/IconButton"
+        }
+    ]
+}

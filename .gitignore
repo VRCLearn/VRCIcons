@@ -1,0 +1,8 @@
+Output~/
+Library/
+Temp/
+Logs/
+.vs/
+.idea/
+*.csproj
+*.sln
