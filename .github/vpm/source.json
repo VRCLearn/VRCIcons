@@ -1,0 +1,22 @@
+{
+    "name": "VRCIcons | VRCLearn",
+    "id": "io.github.vrclearn.vrcicons",
+    "url": "https://vrclearn.github.io/VRCIcons/index.json",
+    "author": {
+        "name": "VRCLearn",
+        "email": "vpm@vrclearn.com",
+        "url": "https://github.com/VRCLearn"
+    },
+    "description": "Editor icons for VRChat and Modular Avatar, with a searchable browser and component lookup.",
+    "infoLink": {
+        "url": "https://github.com/VRCLearn/VRCIcons",
+        "text": "Source and documentation"
+    },
+    "repository": "VRCLearn/VRCIcons",
+    "packages": {
+        "com.vrclearn.vrcicons": "VRCLearn/VRCIcons"
+    },
+    "githubRepos": [
+        "VRCLearn/VRCIcons"
+    ]
+}
