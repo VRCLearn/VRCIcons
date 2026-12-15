@@ -12,7 +12,7 @@
     "samples": [
         {
             "displayName": "Icon button",
-            "description": "Use VRCIcons in an editor window without an SDK dependency.",
+            "description": "Show component icons when available and keep text labels without an SDK.",
             "path": "Samples~/IconButton"
         }
     ]

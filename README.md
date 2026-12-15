@@ -1,20 +1,18 @@
 # VRCIcons
 
-A Unity Editor icon library for VRChat and Modular Avatar tools. Use any of the 26 icons by ID without installing an SDK, HierarchyDecorator or UnityDecorator.
+Editor-only access to icons for 26 VRChat and Modular Avatar component types. Available icons depend on the installed components and their source textures.
 
 ## Local installation
 
-Use Unity 2022.3 or newer. In Package Manager choose **Add package from disk** and select this package's `package.json`. For a project-local installation, place the package in `Packages/com.vrclearn.vrcicons`. Install only one copy.
-
-When moving from a HierarchyDecorator build with embedded VRChat artwork, update HierarchyDecorator first. The six PNGs retain their asset GUIDs.
+Use Unity 2022.3 or newer. In Package Manager choose **Add package from disk** and select this package's `package.json`. Alternatively, install one copy in `Packages/com.vrclearn.vrcicons`. No VRChat, Modular Avatar or UnityDecorator assembly reference is required by the library.
 
 ## Browse
 
-Open **Tools → VRCLearn → VRCIcons**. Search by identifier or filter by category. Preview at 16, 32 or 64 pixels on a dark or light background. **Copy** copies a fully qualified C# expression. **Ping** selects a source PNG in the Project window. Generated textures live in memory.
+Open **Tools → VRCLearn → VRCIcons**. Search by the component menu label or C# class name. Filter by category and preview at 16, 32 or 64 pixels on a dark or light background. **Copy** copies a fully qualified property expression. Unavailable entries remain searchable and distinguish a missing component from a missing native icon.
 
 ## Editor API
 
-Place scripts in an Editor folder. With a custom assembly definition, make it Editor-only and add a reference to `VRCLearn.VRCIcons.Editor`.
+Place scripts in an Editor folder. For a custom editor assembly, reference `VRCLearn.VRCIcons.Editor`. Each property uses the exact C# class name. See [all properties](Documentation~/Catalog.md).
 
 ```csharp
 using UnityEngine;
@@ -22,26 +20,41 @@ using VRCLearn.VRCIcons;
 
 static class ComponentLabels
 {
-    public static GUIContent PhysBoneButton() =>
-        new GUIContent(" PhysBone", Icons.Get(IconId.PhysBone));
+    public static GUIContent Aim() =>
+        new GUIContent("Aim constraint", Icons.VRChat.VRCAimConstraint);
+
+    public static GUIContent Merge() =>
+        new GUIContent("Merge animator", Icons.ModularAvatar.ModularAvatarMergeAnimator);
 
     public static Texture2D Find(Component component) =>
         Icons.TryGet(component, out var icon) ? icon : null;
 }
 ```
 
-`Icons.Get` and `Icons.TryGet` accept an `IconId`, `System.Type` or `UnityEngine.Component`. Type lookup matches both assembly and class names and walks base types. Unknown types, missing components and unavailable textures return null or false. Use the main thread. Treat returned textures as shared, read-only editor resources. A graphics device is required to compose generated artwork.
+`Icons.Get` and `Icons.TryGet` accept a component or a `System.Type`. They walk base types. Unknown types, missing packages and unavailable textures return null or false. Keep text labels usable without icons. Use shared textures on the editor main thread and never modify or destroy them.
 
-Import **Icon button** from the Samples tab for a working editor window.
+Import **Icon button** from Samples for a working editor window.
 
-## Artwork
+## Optional lookup without an assembly reference
 
-- Six PNGs live under `Icons/VRChat` for the avatar descriptor, mirror, PhysBone, collider, sender and receiver.
-- Six constraint icons use Unity's built-in artwork with a tinted pin.
-- Fourteen Modular Avatar icons combine a script icon with a function badge. Without the corresponding packages, the library draws a letter M and uses built-in or procedural symbols.
+If your tool must also work without VRCIcons, omit the package and assembly references and skip the sample. For one icon, call this method in your editor class's `OnEnable` and retain the result for drawing.
 
-The library does not change scripts, components, assets or native Inspector icons. Editors that support the optional component icon provider can use type lookup automatically. See [the catalog](Documentation~/Catalog.md) for all identifiers.
+```csharp
+static UnityEngine.Texture2D FindAimIcon()
+{
+    var group = System.Type.GetType("VRCLearn.VRCIcons.Icons+VRChat, VRCLearn.VRCIcons.Editor");
+    return group?.GetProperty("VRCAimConstraint")?.GetValue(null) as UnityEngine.Texture2D;
+}
+```
+
+## Sources and lifetime
+
+- The avatar descriptor, mirror, PhysBone, collider and two contacts prefer the assigned script icon. When the installed component has none, VRCIcons loads one of six bundled PNGs. Missing component types still return null.
+- Six constraints use Unity's corresponding icons with a tinted pin. Compositing requires a graphics device.
+- Modular Avatar uses its installed script icons. Bone Proxy, Merge Armature, Blendshape Sync and Shape Changer use custom function badges. Other badges come from native textures when available.
+
+Textures are requested on demand and cached in memory until a domain reload. No PNG files or disk cache are created. Uninstalling an SDK removes that integration after script reload. The library does not modify the Inspector, scripts, components or assets.
 
 ## Distribution
 
-Local development only. Licensing is pending. No SDK or Modular Avatar binaries are bundled.
+Local development only. Licensing is pending.

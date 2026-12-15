@@ -8,7 +8,7 @@ namespace VRCLearn.VRCIcons
     internal static class ModularAvatarArtwork
     {
         private const int Size = 64;
-        private static readonly Dictionary<string, Texture2D> Icons = new Dictionary<string, Texture2D>();
+        private static readonly List<Texture2D> Generated = new List<Texture2D>();
 
         static ModularAvatarArtwork()
         {
@@ -16,79 +16,55 @@ namespace VRCLearn.VRCIcons
             EditorApplication.quitting += Clear;
         }
 
-        private static Dictionary<string, MonoScript> scripts;
-
-        private static Texture2D ScriptIcon(IconId id)
-        {
-            if (scripts == null)
-            {
-                scripts = new Dictionary<string, MonoScript>();
-                foreach (var item in MonoImporter.GetAllRuntimeMonoScripts())
-                {
-                    if (item == null || !item.name.StartsWith("ModularAvatar", StringComparison.Ordinal)) continue;
-                    Type type = item.GetClass();
-                    if (type != null && type.Assembly.GetName().Name == "nadena.dev.modular-avatar.core")
-                        scripts[type.Name] = item;
-                }
-            }
-            if (!scripts.TryGetValue("ModularAvatar" + id.ToString().Substring(2), out var script)) return null;
-            return AssetDatabase.GetCachedIcon(AssetDatabase.GetAssetPath(script)) as Texture2D;
-        }
-
-        internal static Texture2D Get(IconId id)
+        internal static Texture2D Get(IconId id, Texture2D original)
         {
             string assetType;
             switch (id)
             {
-                case IconId.MAMenuInstaller:
-                case IconId.MAMenuItem:
-                case IconId.MAMenuGroup:
+                case IconId.ModularAvatarMenuInstaller:
+                case IconId.ModularAvatarMenuItem:
+                case IconId.ModularAvatarMenuGroup:
                     assetType = "VRCExpressionsMenu";
                     break;
-                case IconId.MAParameters:
+                case IconId.ModularAvatarParameters:
                     assetType = "VRCExpressionParameters";
                     break;
-                case IconId.MAMergeAnimator:
+                case IconId.ModularAvatarMergeAnimator:
                     assetType = "AnimatorController";
                     break;
-                case IconId.MAMergeBlendTree:
+                case IconId.ModularAvatarMergeBlendTree:
                     assetType = "AnimationClip";
                     break;
-                case IconId.MAMaterialSetter:
-                case IconId.MAMaterialSwap:
+                case IconId.ModularAvatarMaterialSetter:
+                case IconId.ModularAvatarMaterialSwap:
                     assetType = "Material";
                     break;
-                case IconId.MAMeshSettings:
+                case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
-                case IconId.MAObjectToggle:
+                case IconId.ModularAvatarObjectToggle:
                     assetType = "GameObject";
                     break;
-                case IconId.MABoneProxy:
+                case IconId.ModularAvatarBoneProxy:
                     assetType = "BoneProxy";
                     break;
-                case IconId.MAMergeArmature:
+                case IconId.ModularAvatarMergeArmature:
                     assetType = "MergeArmature";
                     break;
-                case IconId.MABlendshapeSync:
+                case IconId.ModularAvatarBlendshapeSync:
                     assetType = "BlendshapeSync";
                     break;
-                case IconId.MAShapeChanger:
+                case IconId.ModularAvatarShapeChanger:
                     assetType = "ShapeChanger";
                     break;
                 default:
-                    return null;
+                    return original;
             }
-            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
-            var original = ScriptIcon(id);
-            string key = id.ToString();
-            Texture2D icon;
-            if (Icons.TryGetValue(key, out icon) && icon != null) return icon;
-
-            Texture2D badge = GetBadge(assetType);
-            Color32[] badgePixels = badge != null ? ReadPixels(badge) : SymbolPixels(assetType);
-            if (badgePixels == null) return null;
-            Color32[] mainPixels = original != null ? ReadPixels(original) : SymbolPixels("MA");
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return original;
+            var badge = GetBadge(assetType);
+            var badgePixels = badge != null ? ReadPixels(badge) : SymbolPixels(assetType);
+            if (badgePixels == null) return original;
+            var mainPixels = ReadPixels(original);
             var pixels = new Color[Size * Size];
             for (int y = 0; y < Size; y++)
                 for (int x = 0; x < Size; x++)
@@ -102,7 +78,7 @@ namespace VRCLearn.VRCIcons
                     color.a = alpha;
                     pixels[y * Size + x] = color;
                 }
-            icon = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true)
+            var icon = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true)
             {
                 name = "MA_" + assetType,
                 hideFlags = HideFlags.HideAndDontSave,
@@ -113,7 +89,7 @@ namespace VRCLearn.VRCIcons
             {
                 icon.SetPixels(pixels);
                 icon.Apply(false, true);
-                Icons[key] = icon;
+                Generated.Add(icon);
                 return icon;
             }
             catch
@@ -154,22 +130,6 @@ namespace VRCLearn.VRCIcons
             var pixels = new Color32[Size * Size];
             switch (name)
             {
-                case "MA":
-                    Stroke(pixels, 9, 10, 9, 54, 9);
-                    Stroke(pixels, 9, 54, 32, 24, 9);
-                    Stroke(pixels, 32, 24, 55, 54, 9);
-                    Stroke(pixels, 55, 54, 55, 10, 9);
-                    break;
-                case "VRCExpressionsMenu":
-                    for (int i = 0; i < 3; i++) Stroke(pixels, 9, 14 + i * 18, 55, 14 + i * 18, 8);
-                    break;
-                case "VRCExpressionParameters":
-                    for (int i = 0; i < 3; i++)
-                    {
-                        Stroke(pixels, 10 + i * 22, 6, 10 + i * 22, 58);
-                        Circle(pixels, 10 + i * 22, i == 1 ? 20 : 44, 9, true);
-                    }
-                    break;
                 case "BoneProxy":
                     Circle(pixels, 18, 46, 12, false);
                     Circle(pixels, 46, 18, 12, false);
@@ -285,9 +245,9 @@ namespace VRCLearn.VRCIcons
 
         private static void Clear()
         {
-            foreach (Texture2D icon in Icons.Values)
+            foreach (Texture2D icon in Generated)
                 if (icon != null) UnityEngine.Object.DestroyImmediate(icon);
-            Icons.Clear();
+            Generated.Clear();
         }
     }
 }

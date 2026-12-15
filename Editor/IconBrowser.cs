@@ -1,5 +1,6 @@
 using System;
 using UnityEditor;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace VRCLearn.VRCIcons
@@ -9,6 +10,7 @@ namespace VRCLearn.VRCIcons
         private static readonly IconId[] Entries = (IconId[])Enum.GetValues(typeof(IconId));
         private static readonly string[] Groups = { "All", "Avatars", "Worlds", "Dynamics", "Constraints", "Modular Avatar" };
         private static readonly string[] Sizes = { "16", "32", "64" };
+        private readonly Dictionary<IconId, string> labels = new Dictionary<IconId, string>();
         private Vector2 scroll;
         private string query = "";
         private int group;
@@ -21,21 +23,33 @@ namespace VRCLearn.VRCIcons
         private static void Open()
         {
             var window = GetWindow<IconBrowser>("VRCIcons");
-            window.minSize = new Vector2(360, 240);
+            window.minSize = new Vector2(425, 240);
         }
 
         private static int Category(IconId id)
         {
             switch (id)
             {
-                case IconId.AvatarDescriptor: return 1;
-                case IconId.MirrorReflection: return 2;
-                case IconId.PhysBone:
-                case IconId.PhysBoneCollider:
-                case IconId.ContactReceiver:
-                case IconId.ContactSender: return 3;
-                default: return id.ToString().StartsWith("MA", StringComparison.Ordinal) ? 5 : 4;
+                case IconId.VRCAvatarDescriptor: return 1;
+                case IconId.VRCMirrorReflection: return 2;
+                case IconId.VRCPhysBone:
+                case IconId.VRCPhysBoneCollider:
+                case IconId.VRCContactReceiver:
+                case IconId.VRCContactSender: return 3;
+                default: return id.ToString().StartsWith("ModularAvatar", StringComparison.Ordinal) ? 5 : 4;
             }
+        }
+
+        private string DisplayName(IconId id)
+        {
+            if (labels.TryGetValue(id, out var label)) return label;
+            var type = Icons.ComponentType(id);
+            var menu = type == null ? null : Attribute.GetCustomAttribute(type, typeof(AddComponentMenu)) as AddComponentMenu;
+            string path = menu?.componentMenu;
+            label = string.IsNullOrEmpty(path)
+                ? ObjectNames.NicifyVariableName(id.ToString()).Replace("Modular Avatar ", "MA ")
+                : path.Substring(path.LastIndexOf('/') + 1);
+            return labels[id] = label;
         }
 
         private void OnGUI()
@@ -68,35 +82,40 @@ namespace VRCLearn.VRCIcons
                 int category = Category(id);
                 string key = id.ToString();
                 if (group != 0 && group != category) continue;
-                if ((key + " " + Groups[category].Replace(" ", "")).IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+                string label = DisplayName(id);
+                string provider = category == 5 ? "ModularAvatar" : "VRChat";
+                if ((key + " " + label + " " + Groups[category] + " " + provider).Replace(" ", "")
+                    .IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
                     continue;
 
-                float height = Mathf.Max(52, pixels + 12);
+                float height = Mathf.Max(64, pixels + 12);
                 Rect row = EditorGUILayout.GetControlRect(false, height);
                 count++;
                 if (row.yMax < scroll.y || row.y > scroll.y + position.height) continue;
                 var box = new Rect(row.x + 5, row.y + 4, height - 8, height - 8);
                 EditorGUI.DrawRect(box, light ? new Color(.88f, .88f, .88f) : new Color(.14f, .14f, .14f));
-                if (Event.current.type == EventType.Repaint && Icons.TryGet(id, out var icon))
+                var icon = Icons.Get(id);
+                if (icon != null && Event.current.type == EventType.Repaint)
                     GUI.DrawTexture(new Rect(box.center.x - pixels / 2f, box.center.y - pixels / 2f, pixels, pixels),
                         icon, ScaleMode.ScaleToFit);
                 float x = box.xMax + 9;
                 float y = row.center.y;
-                float width = row.xMax - x - 107;
-                EditorGUI.LabelField(new Rect(x, y - 17, width, 18), new GUIContent(key, key), EditorStyles.boldLabel);
-                string path = Icons.SourcePath(id);
-                bool file = !string.IsNullOrEmpty(path);
-                EditorGUI.LabelField(new Rect(x, y + 1, width, 16), Groups[category] + (file ? "  ·  PNG" : "  ·  Generated"), caption);
-                string code = "VRCLearn.VRCIcons.Icons.Get(VRCLearn.VRCIcons.IconId." + key + ")";
-                if (GUI.Button(new Rect(row.xMax - 103, y - 10, 54, 20), new GUIContent("Copy", code), EditorStyles.miniButton))
+                float width = row.xMax - x - 68;
+                EditorGUI.LabelField(new Rect(x, y - 26, width, 18), new GUIContent(label, label), EditorStyles.boldLabel);
+                EditorGUI.LabelField(new Rect(x, y - 7, width, 16), new GUIContent(key, key), EditorStyles.miniLabel);
+                string status = Groups[category];
+                if (Icons.ComponentType(id) == null)
+                    status = (category == 5 ? "Modular Avatar" : category == 1 ? "Avatars SDK" :
+                        category == 2 ? "Worlds SDK" : "VRChat SDK") + " not installed or type unavailable";
+                else if (icon == null)
+                    status = "No native icon available";
+                EditorGUI.LabelField(new Rect(x, y + 10, width, 16), new GUIContent(status, status), caption);
+                string code = "VRCLearn.VRCIcons.Icons." + provider + "." + key;
+                if (GUI.Button(new Rect(row.xMax - 58, y - 10, 54, 20), new GUIContent("Copy", code), EditorStyles.miniButton))
                 {
                     EditorGUIUtility.systemCopyBuffer = code;
                     ShowNotification(new GUIContent("Copied " + key), 1);
                 }
-                using (new EditorGUI.DisabledScope(!file))
-                    if (GUI.Button(new Rect(row.xMax - 46, y - 10, 40, 20),
-                        new GUIContent("Ping", file ? path : "Generated in memory"), EditorStyles.miniButton))
-                        EditorGUIUtility.PingObject(AssetDatabase.LoadMainAssetAtPath(path));
                 EditorGUI.DrawRect(new Rect(row.x, row.yMax - 1, row.width, 1), new Color(.5f, .5f, .5f, .17f));
             }
             if (count == 0) EditorGUILayout.HelpBox("No matching icons. Try another name or category.", MessageType.Info);

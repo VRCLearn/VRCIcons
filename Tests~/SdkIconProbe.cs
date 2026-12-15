@@ -86,14 +86,27 @@ namespace HierarchyDecoratorCI
                         var image = strip.GetMethod("Icon", Flags).Invoke(null, new object[] { component }) as Texture;
                         var count = (int)strip.GetMethod("Collect", Flags).Invoke(null, new[] { host, options });
                         var expected = VRCLearn.VRCIcons.Icons.Get(type);
-                        if (!VRCLearn.VRCIcons.Icons.TryGet(component, out var matched) ||
-                            !ReferenceEquals(expected, matched))
-                            throw new InvalidOperationException("Instance lookup failed for " + name);
+                        var api = name.StartsWith("nadena.", StringComparison.Ordinal)
+                            ? typeof(VRCLearn.VRCIcons.Icons.ModularAvatar) : typeof(VRCLearn.VRCIcons.Icons.VRChat);
+                        var property = api.GetProperty(type.Name, Flags);
+                        bool found = VRCLearn.VRCIcons.Icons.TryGet(component, out var matched);
                         var browser = EditorType("ComponentIconProviders").GetMethod("Get", Flags)
                             .Invoke(null, new object[] { type });
-                        if (!ReferenceEquals(expected, browser) || count < 1 || image == null || !ReferenceEquals(image, expected) ||
+                        if (property == null || !ReferenceEquals(property.GetValue(null), expected) ||
+                            found != (expected != null) || !ReferenceEquals(matched, expected) ||
+                            !ReferenceEquals(expected, browser) || count < 1 || image == null ||
                             image.width == 0 || image.height == 0)
-                            throw new InvalidOperationException("Missing or misrouted SDK icon for " + name);
+                            throw new InvalidOperationException("Lookup mismatch for " + name);
+                        if (!found || !ReferenceEquals(image, expected))
+                            throw new InvalidOperationException("Missing or incorrect HD icon for " + name);
+                        if (type.Name == "ModularAvatarBoneProxy" || type.Name == "ModularAvatarMergeArmature" ||
+                            type.Name == "ModularAvatarBlendshapeSync" || type.Name == "ModularAvatarShapeChanger")
+                        {
+                            var source = MonoScript.FromMonoBehaviour((MonoBehaviour)component);
+                            if (expected == EditorGUIUtility.GetIconForObject(source) ||
+                                expected.name != "MA_" + type.Name.Substring("ModularAvatar".Length))
+                                throw new InvalidOperationException("Missing function badge for " + name);
+                        }
                         log.Add("PASS " + type.Name + " " + image.name);
                     }
                     finally

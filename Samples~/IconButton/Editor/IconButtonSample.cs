@@ -9,8 +9,8 @@ internal sealed class IconButtonSample : EditorWindow
 
     private void OnGUI()
     {
-        if (GUILayout.Button(new GUIContent(" PhysBone", Icons.Get(IconId.PhysBone))))
-            ShowNotification(new GUIContent("No SDK required"));
+        if (GUILayout.Button(new GUIContent(" Aim constraint", Icons.VRChat.VRCAimConstraint)))
+            ShowNotification(new GUIContent("Button works with or without an icon"));
         if (Selection.activeGameObject == null) return;
         foreach (var component in Selection.activeGameObject.GetComponents<Component>())
             if (Icons.TryGet(component, out var icon))
