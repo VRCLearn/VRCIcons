@@ -55,6 +55,9 @@ static UnityEngine.Texture2D FindAimIcon()
 
 Textures are requested on demand and cached in memory until a domain reload. No PNG files or disk cache are created. Uninstalling an SDK removes that integration after script reload. The library does not modify the Inspector, scripts, components or assets.
 
-## Distribution
+## Licensing
 
-Local development only. Licensing is pending.
+Choose [MIT](LICENSE-MIT.md) or [Apache-2.0](LICENSE-APACHE.md) for the code and examples.
+[Original artwork](LICENSE.md) under `Icons/` and original graphics drawn by the
+package are available under [CC0-1.0](Icons/LICENSE.txt). Textures returned by the API may
+include [third-party resources](THIRD-PARTY-NOTICES.md) with separate terms.

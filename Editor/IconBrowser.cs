@@ -1,3 +1,4 @@
+// Copyright (c) 2026 VRCLearn. SPDX-License-Identifier: MIT OR Apache-2.0
 using System;
 using UnityEditor;
 using System.Collections.Generic;

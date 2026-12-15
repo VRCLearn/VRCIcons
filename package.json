@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "displayName": "VRCIcons",
     "description": "Editor icons for VRChat and Modular Avatar, with a searchable browser and component lookup.",
+    "license": "(MIT OR Apache-2.0) AND CC0-1.0",
     "unity": "2022.3",
     "author": {
         "name": "VRCLearn"

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 VRCLearn. SPDX-License-Identifier: MIT OR Apache-2.0
 // Run only in a disposable SDK project with a real graphics device.
 using System;
 using System.Collections.Generic;
