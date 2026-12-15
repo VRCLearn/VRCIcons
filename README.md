@@ -2,7 +2,15 @@
 
 Editor-only access to icons for 26 VRChat and Modular Avatar component types. Available icons depend on the installed components and their source textures.
 
-## Local installation
+## Installation
+
+Install one copy using any of these methods.
+
+- **VPM** — Add the [VRCIcons repository](https://vrclearn.github.io/VRCIcons/) to VCC or ALCOMD3 and install VRCIcons. The index URL is `https://vrclearn.github.io/VRCIcons/index.json`.
+- **Unity Package Manager** — Choose **Add package from git URL** and enter `https://github.com/VRCLearn/VRCIcons.git#1.0.0`.
+- **UnityPackage** — Import the `.unitypackage` from [Releases](https://github.com/VRCLearn/VRCIcons/releases) into your project.
+
+### Local installation
 
 Use Unity 2022.3 or newer. In Package Manager choose **Add package from disk** and select this package's `package.json`. Alternatively, install one copy in `Packages/com.vrclearn.vrcicons`. No VRChat, Modular Avatar or UnityDecorator assembly reference is required by the library.
 
@@ -12,7 +20,7 @@ Open **Tools → VRCLearn → VRCIcons**. Search by the component menu label or 
 
 ## Editor API
 
-Place scripts in an Editor folder. For a custom editor assembly, reference `VRCLearn.VRCIcons.Editor`. Each property uses the exact C# class name. See [all properties](Documentation~/Catalog.md).
+Place scripts in an Editor folder. For a custom editor assembly, reference `VRCLearn.VRCIcons.Editor`. Each property uses the exact C# class name. See [all properties](https://github.com/VRCLearn/VRCIcons/blob/1.0.0/Documentation~/Catalog.md).
 
 ```csharp
 using UnityEngine;
@@ -33,7 +41,7 @@ static class ComponentLabels
 
 `Icons.Get` and `Icons.TryGet` accept a component or a `System.Type`. They walk base types. Unknown types, missing packages and unavailable textures return null or false. Keep text labels usable without icons. Use shared textures on the editor main thread and never modify or destroy them.
 
-Import **Icon button** from Samples for a working editor window.
+With a package installation, import **Icon button** from Samples for a working editor window.
 
 ## Optional lookup without an assembly reference
 

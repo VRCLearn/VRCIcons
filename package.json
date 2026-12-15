@@ -7,7 +7,8 @@
     "unity": "2022.3",
     "author": {
         "name": "VRCLearn",
-        "email": "vpm@vrclearn.com"
+        "email": "vpm@vrclearn.com",
+        "url": "https://github.com/VRCLearn"
     },
     "dependencies": {},
     "vpmDependencies": {},
@@ -17,5 +18,15 @@
             "description": "Show component icons when available and keep text labels without an SDK.",
             "path": "Samples~/IconButton"
         }
-    ]
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/VRCLearn/VRCIcons.git"
+    },
+    "documentationUrl": "https://github.com/VRCLearn/VRCIcons#readme",
+    "licensesUrl": "https://github.com/VRCLearn/VRCIcons/blob/main/LICENSE.md",
+    "changelogUrl": "https://github.com/VRCLearn/VRCIcons/blob/main/CHANGELOG.md",
+    "bugs": {
+        "url": "https://github.com/VRCLearn/VRCIcons/issues"
+    }
 }
