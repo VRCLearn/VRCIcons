@@ -6,7 +6,8 @@
     "license": "(MIT OR Apache-2.0) AND CC0-1.0",
     "unity": "2022.3",
     "author": {
-        "name": "VRCLearn"
+        "name": "VRCLearn",
+        "email": "vpm@vrclearn.com"
     },
     "dependencies": {},
     "vpmDependencies": {},
