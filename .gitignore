@@ -6,3 +6,5 @@ Logs/
 .idea/
 *.csproj
 *.sln
+__pycache__/
+dist/
