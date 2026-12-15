@@ -1,6 +1,6 @@
 {
     "name": "com.vrclearn.vrcicons",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "displayName": "VRCIcons",
     "description": "Editor icons for VRChat and Modular Avatar, with a searchable browser and component lookup.",
     "localizations": {

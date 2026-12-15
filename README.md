@@ -7,7 +7,7 @@ Editor-only access to icons for 26 VRChat and Modular Avatar component types. Av
 Install one copy using any of these methods.
 
 - **VPM** — Add the [VRCIcons repository](https://vrclearn.github.io/VRCIcons/) to VCC or ALCOMD3 and install VRCIcons. The index URL is `https://vrclearn.github.io/VRCIcons/index.json`.
-- **Unity Package Manager** — Choose **Add package from git URL** and enter `https://github.com/VRCLearn/VRCIcons.git#1.0.0`.
+- **Unity Package Manager** — Choose **Add package from git URL** and enter `https://github.com/VRCLearn/VRCIcons.git#1.0.1`.
 - **UnityPackage** — Import the `.unitypackage` from [Releases](https://github.com/VRCLearn/VRCIcons/releases) into your project.
 
 ### Local installation
@@ -20,7 +20,7 @@ Open **Tools → VRCLearn → VRCIcons**. Search by the component menu label or 
 
 ## Editor API
 
-Place scripts in an Editor folder. For a custom editor assembly, reference `VRCLearn.VRCIcons.Editor`. Each property uses the exact C# class name. See [all properties](https://github.com/VRCLearn/VRCIcons/blob/1.0.0/Documentation~/Catalog.md).
+Place scripts in an Editor folder. For a custom editor assembly, reference `VRCLearn.VRCIcons.Editor`. Each property uses the exact C# class name. See [all properties](https://github.com/VRCLearn/VRCIcons/blob/1.0.1/Documentation~/Catalog.md).
 
 ```csharp
 using UnityEngine;

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-15
+
+- Add package keywords and descriptions in Simplified and Traditional Chinese, Japanese and Korean.
+
 ## [1.0.0] - 2026-12-15
 
 - Browse and search icons for 26 VRChat and Modular Avatar component types in **Tools → VRCLearn → VRCIcons**. Preview at 16, 32 or 64 pixels and copy C# property references.
