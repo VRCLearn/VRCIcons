@@ -8,6 +8,27 @@
         "url": "https://github.com/VRCLearn"
     },
     "description": "Editor icons for VRChat and Modular Avatar, with a searchable browser and component lookup.",
+    "localizations": {
+        "zh-CN": {
+            "name": "VRCIcons | VRCLearn",
+            "description": "为 VRChat 和 Modular Avatar 提供 Unity 编辑器图标，支持搜索预览和按组件查找图标。"
+        },
+        "zh-TW": {
+            "name": "VRCIcons | VRCLearn",
+            "description": "提供 VRChat 與 Modular Avatar 的 Unity 編輯器圖示，支援搜尋、預覽及依元件查找圖示。"
+        },
+        "ja-JP": {
+            "name": "VRCIcons | VRCLearn",
+            "description": "VRChat と Modular Avatar 向けの Unity エディター用アイコン集です。アイコンの検索、プレビュー、コンポーネントからの取得ができます。"
+        },
+        "ko-KR": {
+            "name": "VRCIcons | VRCLearn",
+            "description": "VRChat과 Modular Avatar용 Unity 에디터 아이콘 모음입니다. 아이콘 검색과 미리보기, 컴포넌트별 조회를 지원합니다."
+        }
+    },
+    "bannerUrl": "vrclearn-banner.png",
+    "bannerDarkUrl": "vrclearn-banner-dark.png",
+    "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png",
     "infoLink": {
         "url": "https://github.com/VRCLearn/VRCIcons",
         "text": "Source and documentation"
