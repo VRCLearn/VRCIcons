@@ -8,7 +8,7 @@ Use Unity 2022.3 or newer. In Package Manager choose **Add package from disk** a
 
 ## Browse
 
-Open **Tools → VRCLearn → VRCIcons**. Search by the component menu label or C# class name. Filter by category and preview at 16, 32 or 64 pixels on a dark or light background. **Copy** copies a fully qualified property expression. Unavailable entries remain searchable and distinguish a missing component from a missing native icon.
+Open **Tools → VRCLearn → VRCIcons**. Search by the component menu label or C# class name. Filter by category and preview at 16, 32 or 64 pixels on a dark or light background. The bundled avatar descriptor and mirror plus the four custom Modular Avatar badges use #555555 on light backgrounds and #C4C4C4 on dark ones. The public API follows the editor theme. **Copy** copies a fully qualified property expression. Unavailable entries remain searchable and distinguish a missing component from a missing native icon.
 
 ## Editor API
 

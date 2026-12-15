@@ -1,22 +1,13 @@
 using System;
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using static VRCLearn.VRCIcons.IconPixels;
 
 namespace VRCLearn.VRCIcons
 {
     internal static class ModularAvatarArtwork
     {
-        private const int Size = 64;
-        private static readonly List<Texture2D> Generated = new List<Texture2D>();
-
-        static ModularAvatarArtwork()
-        {
-            AssemblyReloadEvents.beforeAssemblyReload += Clear;
-            EditorApplication.quitting += Clear;
-        }
-
-        internal static Texture2D Get(IconId id, Texture2D original)
+        internal static Texture2D Get(IconId id, Texture2D original, bool light)
         {
             string assetType;
             switch (id)
@@ -62,7 +53,7 @@ namespace VRCLearn.VRCIcons
             }
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return original;
             var badge = GetBadge(assetType);
-            var badgePixels = badge != null ? ReadPixels(badge) : SymbolPixels(assetType);
+            var badgePixels = badge != null ? ReadPixels(badge) : SymbolPixels(assetType, light);
             if (badgePixels == null) return original;
             var badgeRect = BadgeRect(badgePixels);
             if (badgeRect.width <= 0f) return original;
@@ -80,25 +71,7 @@ namespace VRCLearn.VRCIcons
                     color.a = alpha;
                     pixels[y * Size + x] = color;
                 }
-            var icon = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true)
-            {
-                name = "MA_" + assetType,
-                hideFlags = HideFlags.HideAndDontSave,
-                filterMode = FilterMode.Bilinear,
-                wrapMode = TextureWrapMode.Clamp
-            };
-            try
-            {
-                icon.SetPixels(pixels);
-                icon.Apply(false, true);
-                Generated.Add(icon);
-                return icon;
-            }
-            catch
-            {
-                UnityEngine.Object.DestroyImmediate(icon);
-                throw;
-            }
+            return IconPixels.Create("MA_" + assetType, pixels);
         }
 
         private static Rect BadgeRect(Color32[] pixels)
@@ -149,7 +122,7 @@ namespace VRCLearn.VRCIcons
             return EditorGUIUtility.ObjectContent(null, type).image as Texture2D;
         }
 
-        private static Color32[] SymbolPixels(string name)
+        private static Color32[] SymbolPixels(string name, bool light)
         {
             var pixels = new Color32[Size * Size];
             switch (name)
@@ -187,6 +160,12 @@ namespace VRCLearn.VRCIcons
                     break;
                 default: return null;
             }
+            var gray = Gray(light);
+            for (int index = 0; index < pixels.Length; index++)
+            {
+                gray.a = pixels[index].a;
+                pixels[index] = gray;
+            }
             return pixels;
         }
 
@@ -217,10 +196,7 @@ namespace VRCLearn.VRCIcons
         {
             byte alpha = (byte)Mathf.RoundToInt(Mathf.Clamp01(coverage) * 255);
             if (alpha <= pixels[y * Size + x].a) return;
-            Color color = new Color32(196, 196, 196, 255);
-            if (QualitySettings.activeColorSpace == ColorSpace.Linear) color = color.linear;
-            color.a = alpha / 255f;
-            pixels[y * Size + x] = color;
+            pixels[y * Size + x].a = alpha;
         }
 
         private static Color Sample(Color32[] pixels, Rect rect, int x, int y)
@@ -247,31 +223,5 @@ namespace VRCLearn.VRCIcons
             return new Color(color.r * color.a, color.g * color.a, color.b * color.a, color.a);
         }
 
-        private static Color32[] ReadPixels(Texture source)
-        {
-            var target = RenderTexture.GetTemporary(Size, Size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
-            var previous = RenderTexture.active;
-            var copy = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true);
-            try
-            {
-                Graphics.Blit(source, target);
-                RenderTexture.active = target;
-                copy.ReadPixels(new Rect(0, 0, Size, Size), 0, 0);
-                return copy.GetPixels32();
-            }
-            finally
-            {
-                RenderTexture.active = previous;
-                RenderTexture.ReleaseTemporary(target);
-                UnityEngine.Object.DestroyImmediate(copy);
-            }
-        }
-
-        private static void Clear()
-        {
-            foreach (Texture2D icon in Generated)
-                if (icon != null) UnityEngine.Object.DestroyImmediate(icon);
-            Generated.Clear();
-        }
     }
 }

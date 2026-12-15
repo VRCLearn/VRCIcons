@@ -94,7 +94,7 @@ namespace VRCLearn.VRCIcons
                 if (row.yMax < scroll.y || row.y > scroll.y + position.height) continue;
                 var box = new Rect(row.x + 5, row.y + 4, height - 8, height - 8);
                 EditorGUI.DrawRect(box, light ? new Color(.88f, .88f, .88f) : new Color(.14f, .14f, .14f));
-                var icon = Icons.Get(id);
+                var icon = Icons.Preview(id, light);
                 if (icon != null && Event.current.type == EventType.Repaint)
                     GUI.DrawTexture(new Rect(box.center.x - pixels / 2f, box.center.y - pixels / 2f, pixels, pixels),
                         icon, ScaleMode.ScaleToFit);

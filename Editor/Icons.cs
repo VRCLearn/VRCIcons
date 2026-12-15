@@ -10,7 +10,7 @@ namespace VRCLearn.VRCIcons
     /// <summary>Editor-only, shared textures. Call on the main thread. Do not modify or destroy returned textures.</summary>
     public static class Icons
     {
-        private static readonly Dictionary<IconId, Texture2D> Cache = new Dictionary<IconId, Texture2D>();
+        private static readonly Dictionary<(IconId, bool), Texture2D> Cache = new Dictionary<(IconId, bool), Texture2D>();
         private static readonly Dictionary<Type, IconId> Matches = new Dictionary<Type, IconId>();
         private static readonly Dictionary<IconId, Type> Components = new Dictionary<IconId, Type>();
         private static Dictionary<Type, MonoScript> scripts;
@@ -101,13 +101,16 @@ namespace VRCLearn.VRCIcons
 
         internal static Type ComponentType(IconId id) => Components.TryGetValue(id, out var type) ? type : null;
 
-        internal static Texture2D Get(IconId id)
+        internal static Texture2D Get(IconId id) => Preview(id, !EditorGUIUtility.isProSkin);
+
+        internal static Texture2D Preview(IconId id, bool light)
         {
             if (!Components.TryGetValue(id, out var type)) return null;
+            var key = (id, light);
             // Cache a missing source, but rebuild a Unity texture that was destroyed.
-            if (Cache.TryGetValue(id, out var icon) && (ReferenceEquals(icon, null) || icon != null))
+            if (Cache.TryGetValue(key, out var icon) && (ReferenceEquals(icon, null) || icon != null))
                 return icon;
-            return Cache[id] = Load(id, type);
+            return Cache[key] = Load(id, type, light);
         }
 
         private static Texture2D ScriptIcon(Type type)
@@ -146,7 +149,7 @@ namespace VRCLearn.VRCIcons
             return string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
-        private static Texture2D Load(IconId id, Type type)
+        private static Texture2D Load(IconId id, Type type, bool light)
         {
             switch (id)
             {
@@ -159,8 +162,95 @@ namespace VRCLearn.VRCIcons
             }
 
             var original = ScriptIcon(type);
-            if (original == null) return BundledIcon(id);
-            return ModularAvatarArtwork.Get(id, original);
+            if (original != null) return ModularAvatarArtwork.Get(id, original, light);
+            var bundled = BundledIcon(id);
+            // Both bundled masks already use the dark editor gray (#C4C4C4).
+            if (light && bundled != null && (id == IconId.VRCAvatarDescriptor || id == IconId.VRCMirrorReflection) &&
+                SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+                return IconPixels.LightMask(bundled);
+            return bundled;
+        }
+    }
+
+    internal static class IconPixels
+    {
+        internal const int Size = 64;
+        private static readonly List<Texture2D> Generated = new List<Texture2D>();
+
+        static IconPixels()
+        {
+            AssemblyReloadEvents.beforeAssemblyReload += Clear;
+            EditorApplication.quitting += Clear;
+        }
+
+        internal static Color32 Gray(bool light)
+        {
+            byte value = light ? (byte)85 : (byte)196;
+            Color color = new Color32(value, value, value, 255);
+            return QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color;
+        }
+
+        internal static Texture2D LightMask(Texture2D source)
+        {
+            var mask = ReadPixels(source);
+            var pixels = new Color[mask.Length];
+            Color gray = Gray(true);
+            for (int index = 0; index < mask.Length; index++)
+            {
+                gray.a = mask[index].a / 255f;
+                pixels[index] = gray;
+            }
+            return Create(source.name, pixels);
+        }
+
+        internal static Texture2D Create(string iconName, Color[] pixels)
+        {
+            var icon = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true)
+            {
+                name = iconName,
+                hideFlags = HideFlags.HideAndDontSave,
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            try
+            {
+                icon.SetPixels(pixels);
+                icon.Apply(false, true);
+                Generated.Add(icon);
+                return icon;
+            }
+            catch
+            {
+                UnityEngine.Object.DestroyImmediate(icon);
+                throw;
+            }
+        }
+
+        internal static Color32[] ReadPixels(Texture source)
+        {
+            var target = RenderTexture.GetTemporary(Size, Size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var previous = RenderTexture.active;
+            var copy = new Texture2D(Size, Size, TextureFormat.RGBA32, false, true);
+            try
+            {
+                Graphics.Blit(source, target);
+                RenderTexture.active = target;
+                copy.ReadPixels(new Rect(0, 0, Size, Size), 0, 0);
+                return copy.GetPixels32();
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                UnityEngine.Object.DestroyImmediate(copy);
+            }
+        }
+
+        private static void Clear()
+        {
+            foreach (Texture2D icon in Generated)
+                if (icon != null) UnityEngine.Object.DestroyImmediate(icon);
+            Generated.Clear();
         }
     }
 }
