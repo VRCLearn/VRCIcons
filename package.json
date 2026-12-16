@@ -2,23 +2,23 @@
     "name": "com.vrclearn.vrcicons",
     "version": "1.0.1",
     "displayName": "VRCIcons",
-    "description": "Editor icons for VRChat and Modular Avatar, with a searchable browser and component lookup.",
+    "description": "A shared Unity Editor icon library for VRChat and Modular Avatar, with a searchable browser and C# API for component icon lookup.",
     "localizations": {
         "zh-CN": {
             "displayName": "VRCIcons",
-            "description": "为 VRChat 和 Modular Avatar 提供 Unity 编辑器图标，支持搜索预览和按组件查找图标。"
+            "description": "面向 VRChat 和 Modular Avatar 的共享 Unity 编辑器图标库，提供可搜索的图标浏览器和用于查找组件图标的 C# API。"
         },
         "zh-TW": {
             "displayName": "VRCIcons",
-            "description": "提供 VRChat 與 Modular Avatar 的 Unity 編輯器圖示，支援搜尋、預覽及依元件查找圖示。"
+            "description": "適用於 VRChat 和 Modular Avatar 的共用 Unity 編輯器圖示庫，提供可搜尋的圖示瀏覽器及查詢元件圖示的 C# API。"
         },
         "ja-JP": {
             "displayName": "VRCIcons",
-            "description": "VRChat と Modular Avatar 向けの Unity エディター用アイコン集です。アイコンの検索、プレビュー、コンポーネントからの取得ができます。"
+            "description": "VRChat と Modular Avatar 向けの Unity エディター用共有アイコンライブラリです。検索機能付きのアイコンブラウザーと、コンポーネントのアイコンを取得する C# API を提供します。"
         },
         "ko-KR": {
             "displayName": "VRCIcons",
-            "description": "VRChat과 Modular Avatar용 Unity 에디터 아이콘 모음입니다. 아이콘 검색과 미리보기, 컴포넌트별 조회를 지원합니다."
+            "description": "VRChat과 Modular Avatar를 위한 Unity 에디터용 공유 아이콘 라이브러리입니다. 검색 가능한 아이콘 브라우저와 컴포넌트 아이콘을 조회하는 C# API를 제공합니다."
         }
     },
     "keywords": [
