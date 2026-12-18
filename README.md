@@ -95,7 +95,7 @@ For a UPM or VPM installation, open VRCIcons in Package Manager and import **Ico
 
 ## Icon Catalog
 
-The [component catalog](Documentation~/Catalog.md) lists each property and its icon source. Use the exact class name under `Icons.VRChat` or `Icons.ModularAvatar`.
+The [component catalog](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Documentation~/Catalog.md) lists each property and its icon source. Use the exact class name under `Icons.VRChat` or `Icons.ModularAvatar`.
 
 ## Sources and Lifetime
 
