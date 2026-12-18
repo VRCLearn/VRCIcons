@@ -3,7 +3,7 @@
 [![Latest release](https://img.shields.io/github/v/release/VRCLearn/VRCIcons?color=a78bfa)](https://github.com/VRCLearn/VRCIcons/releases/latest)
 ![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-555555)
 [![Code licensing](https://img.shields.io/badge/code-MIT%20OR%20Apache--2.0-555555)](LICENSE.md)
-[![Original artwork](https://img.shields.io/badge/original%20artwork-CC0--1.0-555555)](Icons/LICENSE.txt)
+[![Original artwork](https://img.shields.io/badge/original%20artwork-CC0--1.0-555555)](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt)
 [![Install via VPM](https://img.shields.io/badge/VPM-Install-a78bfa)](https://vrclearn.github.io/VRCIcons/)
 
 A shared Unity Editor icon library for VRChat and Modular Avatar, with a searchable browser and C# API for component icon lookup.
@@ -31,10 +31,10 @@ Open the [VPM repository](https://vrclearn.github.io/VRCIcons/), add it to VCC o
 In Package Manager, choose **Add package from git URL** and enter the URL below. Append `#` and a [release tag](https://github.com/VRCLearn/VRCIcons/releases) to pin a version.
 
 ```text
-https://github.com/VRCLearn/VRCIcons.git
+https://github.com/VRCLearn/VRCIcons.git?path=/Packages/com.vrclearn.vrcicons
 ```
 
-For a local checkout, choose **Add package from disk** and select `package.json`. You can also embed the package in `Packages/com.vrclearn.vrcicons`.
+For a local checkout, choose **Add package from disk** and select `Packages/com.vrclearn.vrcicons/package.json`. You can also embed the package in `Packages/com.vrclearn.vrcicons`.
 
 ### UnityPackage
 
@@ -112,7 +112,7 @@ Textures are requested on demand and cached in memory until a domain reload. No 
 ## License
 
 - **Code, documentation and examples** — Choose [MIT](LICENSE-MIT.md) or [Apache-2.0](LICENSE-APACHE.md).
-- **Original artwork** — VRCLearn's original artwork in `Icons/` and original graphics drawn by the package are available under [CC0-1.0](Icons/LICENSE.txt).
+- **Original artwork** — VRCLearn's original artwork in `Icons/` and original graphics drawn by the package are available under [CC0-1.0](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt).
 - **Third-party textures** — Icons returned by the API may include resources with separate terms. See [third-party notices](THIRD-PARTY-NOTICES.md).
 
 See [LICENSE.md](LICENSE.md) for the scope of each license.
