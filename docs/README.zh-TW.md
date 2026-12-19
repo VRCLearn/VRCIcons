@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">English</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <strong>繁體中文</strong>
+  <a href="../README.md">English</a> &nbsp; · &nbsp; <a href="README.ja-JP.md">日本語</a> &nbsp; · &nbsp; <a href="README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <strong>繁體中文</strong>
 </p>
 
-<h1 align="center"><img src="zh-TW/overview.svg" width="100%" alt="VRCIcons · VRChat 與 Modular Avatar 圖示 在 Unity 中搜尋，在 C# 中使用"></h1>
+<h1 align="center"><img src="assets/demos/zh-TW/overview.svg" width="100%" alt="VRCIcons · VRChat 與 Modular Avatar 圖示 在 Unity 中搜尋，在 C# 中使用"></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="zh-TW/upm.svg" alt="透過 Git 安裝"></a>
-  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="zh-TW/download.svg" alt="下載 .unitypackage"></a>
-  <a href="https://vrclearn.github.io/VRCIcons/"><img src="zh-TW/vpm.svg" alt="透過 VPM 安裝"></a>
+  <a href="#install-via-git"><img src="assets/buttons/zh-TW/upm.svg" alt="透過 Git 安裝"></a>
+  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="assets/buttons/zh-TW/download.svg" alt="下載 .unitypackage"></a>
+  <a href="https://vrclearn.github.io/VRCIcons/"><img src="assets/buttons/zh-TW/vpm.svg" alt="透過 VPM 安裝"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; 僅限編輯器 &nbsp; · &nbsp; <a href="#installation">安裝</a> &nbsp; · &nbsp; <a href="#usage">使用指南</a></p>
@@ -24,13 +24,13 @@
 
 開啟 **Tools → VRCLearn → VRCIcons**，依類別篩選，或輸入元件選單名稱、C# 類別名稱。點選 **Copy** 即可複製包含命名空間的完整屬性運算式。
 
-<p align="center"><img src="zh-TW/search.svg" alt="搜尋 PhysBone → Copy"></p>
+<p align="center"><img src="assets/demos/zh-TW/search.svg" alt="搜尋 PhysBone → Copy"></p>
 
 ### 預覽尺寸與背景
 
 切換 16、32、64 像素預覽，用 **Light** 比較深淺背景。API 傳回的圖示會跟隨編輯器佈景主題。
 
-<p align="center"><img src="zh-TW/preview.svg" alt="預覽尺寸與背景"></p>
+<p align="center"><img src="assets/demos/zh-TW/preview.svg" alt="預覽尺寸與背景"></p>
 
 VRCIcons 可獨立執行。顯示圖示需要安裝對應的元件類型，部分圖示還需要原套件的紋理。無法使用的項目仍可搜尋，瀏覽器會提示缺少元件或紋理。
 

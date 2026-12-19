@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">English</a> &nbsp; · &nbsp; <strong>日本語</strong> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="README.zh-TW.md">繁體中文</a>
+  <a href="../README.md">English</a> &nbsp; · &nbsp; <strong>日本語</strong> &nbsp; · &nbsp; <a href="README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-<h1 align="center"><img src="ja/overview.svg" width="100%" alt="VRCIcons · VRChat と Modular Avatar のアイコン Unity エディターで検索して C# で利用"></h1>
+<h1 align="center"><img src="assets/demos/ja-JP/overview.svg" width="100%" alt="VRCIcons · VRChat と Modular Avatar のアイコン Unity エディターで検索して C# で利用"></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="ja/upm.svg" alt="Git でインストール"></a>
-  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="ja/download.svg" alt=".unitypackage をダウンロード"></a>
-  <a href="https://vrclearn.github.io/VRCIcons/"><img src="ja/vpm.svg" alt="VPM でインストール"></a>
+  <a href="#install-via-git"><img src="assets/buttons/ja-JP/upm.svg" alt="Git でインストール"></a>
+  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="assets/buttons/ja-JP/download.svg" alt=".unitypackage をダウンロード"></a>
+  <a href="https://vrclearn.github.io/VRCIcons/"><img src="assets/buttons/ja-JP/vpm.svg" alt="VPM でインストール"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; エディター専用 &nbsp; · &nbsp; <a href="#installation">インストール</a> &nbsp; · &nbsp; <a href="#usage">使い方</a></p>
@@ -24,13 +24,13 @@
 
 **Tools → VRCLearn → VRCIcons** を開きます。カテゴリで絞り込むか、メニュー名や C# のクラス名を入力します。**Copy** で完全修飾されたプロパティ式をコピーできます。
 
-<p align="center"><img src="ja/search.svg" alt="PhysBone を検索 → Copy"></p>
+<p align="center"><img src="assets/demos/ja-JP/search.svg" alt="PhysBone を検索 → Copy"></p>
 
 ### サイズと背景を切り替える
 
 16、32、64 px から選び、**Light** で背景を切り替えます。API はエディターのテーマに従います。
 
-<p align="center"><img src="ja/preview.svg" alt="サイズと背景を切り替える"></p>
+<p align="center"><img src="assets/demos/ja-JP/preview.svg" alt="サイズと背景を切り替える"></p>
 
 VRCIcons は単独で動作します。アイコンの表示には対応するコンポーネントが必要です。元のパッケージのテクスチャも必要な場合があります。表示できない項目も検索でき、不足しているものが表示されます。
 

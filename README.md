@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> &nbsp; · &nbsp; <a href="Documentation~/README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="Documentation~/README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="Documentation~/README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="Documentation~/README.zh-TW.md">繁體中文</a>
+  <strong>English</strong> &nbsp; · &nbsp; <a href="docs/README.ja-JP.md">日本語</a> &nbsp; · &nbsp; <a href="docs/README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="docs/README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="docs/README.zh-TW.md">繁體中文</a>
 </p>
 
-<h1 align="center"><img src="Documentation~/overview.svg" width="100%" alt="VRCIcons · VRChat and Modular Avatar icons for the Unity Editor and C#."></h1>
+<h1 align="center"><img src="docs/assets/demos/en-US/overview.svg" width="100%" alt="VRCIcons · VRChat and Modular Avatar icons for the Unity Editor and C#."></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="Documentation~/upm.svg" alt="Install via Git"></a>
-  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="Documentation~/download.svg" alt="Download .unitypackage"></a>
-  <a href="https://vrclearn.github.io/VRCIcons/"><img src="Documentation~/vpm.svg" alt="Install with VPM"></a>
+  <a href="#install-via-git"><img src="docs/assets/buttons/en-US/upm.svg" alt="Install via Git"></a>
+  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="docs/assets/buttons/en-US/download.svg" alt="Download .unitypackage"></a>
+  <a href="https://vrclearn.github.io/VRCIcons/"><img src="docs/assets/buttons/en-US/vpm.svg" alt="Install with VPM"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; Editor only &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#usage">User guide</a></p>
@@ -24,13 +24,13 @@
 
 Open **Tools → VRCLearn → VRCIcons**. Filter by category or type a menu label or C# class name. Click **Copy** to copy the full property expression.
 
-<p align="center"><img src="Documentation~/search.svg" alt="Search for PhysBone · Copy"></p>
+<p align="center"><img src="docs/assets/demos/en-US/search.svg" alt="Search for PhysBone · Copy"></p>
 
 ### Preview sizes and backgrounds
 
 Switch between 16, 32 and 64 px. Use **Light** to compare backgrounds. The API follows the editor theme.
 
-<p align="center"><img src="Documentation~/preview.svg" alt="Preview sizes and backgrounds"></p>
+<p align="center"><img src="docs/assets/demos/en-US/preview.svg" alt="Preview sizes and backgrounds"></p>
 
 VRCIcons runs independently. An icon needs its component type installed and may also need the package’s native texture. Missing entries remain searchable and the browser explains what is missing.
 
