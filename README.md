@@ -1,32 +1,44 @@
-# VRCIcons
+<p align="center">
+  <a href="https://github.com/VRCLearn/VRCIcons"><img src="website/favicon.png" width="84" alt="VRCLearn"></a>
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/VRCLearn/VRCIcons?color=a78bfa)](https://github.com/VRCLearn/VRCIcons/releases/latest)
-![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-555555)
-[![Code licensing](https://img.shields.io/badge/code-MIT%20OR%20Apache--2.0-555555)](#license)
-[![Original artwork](https://img.shields.io/badge/original%20artwork-CC0--1.0-555555)](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt)
-[![Install via VPM](https://img.shields.io/badge/VPM-Install-a78bfa)](https://vrclearn.github.io/VRCIcons/)
+<p align="center">
+  <strong>English</strong> &nbsp; · &nbsp; <a href="Documentation~/README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="Documentation~/README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="Documentation~/README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="Documentation~/README.zh-TW.md">繁體中文</a>
+</p>
 
-A shared Unity Editor icon library for VRChat and Modular Avatar, with a searchable browser and C# API for component icon lookup.
+<h1 align="center"><img src="Documentation~/overview.svg" width="100%" alt="VRCIcons · VRChat and Modular Avatar icons for the Unity Editor and C#."></h1>
+
+<p align="center">
+  <a href="#install-via-git"><img src="Documentation~/upm.svg" alt="Install via Git"></a>
+  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="Documentation~/download.svg" alt="Download .unitypackage"></a>
+  <a href="https://vrclearn.github.io/VRCIcons/"><img src="Documentation~/vpm.svg" alt="Install with VPM"></a>
+</p>
+
+<p align="center">Unity 2022.3+ &nbsp; · &nbsp; Editor only &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#usage">User guide</a></p>
+
+<p align="center"><a href="Packages/com.vrclearn.vrcicons/Documentation~/Catalog.md">Component catalog</a> · <a href="#usage">C# API</a> · <a href="#artwork">Artwork licenses</a></p>
 
 ## Features
 
-- Search by component name or C# class and preview icons in light and dark themes.
-- Copy a ready-to-use C# expression or look up an icon by component instance or type.
-- Use the library directly or make icon support optional in your editor extension.
+### Find an icon and copy its C# property
 
-## Requirements
+Open **Tools → VRCLearn → VRCIcons**. Filter by category or type a menu label or C# class name. Click **Copy** to copy the full property expression.
 
-Unity **2022.3 or newer**. VRCIcons runs only in the Unity Editor. Install one copy per project.
+<p align="center"><img src="Documentation~/search.svg" alt="Search for PhysBone · Copy"></p>
 
-The library works without UnityDecorator, the VRChat SDK or Modular Avatar. To display an icon, the corresponding component type must be installed. Some icons also require textures from the installed package.
+### Preview sizes and backgrounds
+
+Switch between 16, 32 and 64 px. Use **Light** to compare backgrounds. The API follows the editor theme.
+
+<p align="center"><img src="Documentation~/preview.svg" alt="Preview sizes and backgrounds"></p>
+
+VRCIcons runs independently. An icon needs its component type installed and may also need the package’s native texture. Missing entries remain searchable and the browser explains what is missing.
 
 ## Installation
 
-### VPM
+Requires **Unity 2022.3 or newer**. Install once per project. The tools run only in the Editor.
 
-Open the [VPM repository](https://vrclearn.github.io/VRCIcons/), add it to VCC or ALCOMD3, then install **VRCIcons**. To add the repository manually, use `https://vrclearn.github.io/VRCIcons/index.json`.
-
-### Unity Package Manager
+### Install via Git
 
 In Package Manager, choose **Add package from git URL** and enter the URL below. Append `#` and a [release tag](https://github.com/VRCLearn/VRCIcons/releases) to pin a version.
 
@@ -34,27 +46,35 @@ In Package Manager, choose **Add package from git URL** and enter the URL below.
 https://github.com/VRCLearn/VRCIcons.git?path=/Packages/com.vrclearn.vrcicons
 ```
 
-For a local checkout, choose **Add package from disk** and select `Packages/com.vrclearn.vrcicons/package.json`. You can also embed the package in `Packages/com.vrclearn.vrcicons`.
+For a local checkout, choose **Add package from disk** and select `Packages/com.vrclearn.vrcicons/package.json`.
 
-### UnityPackage
+### VPM & UnityPackage
+
+**Using VCC or ALCOMD3?** [Add the VPM repository](https://vrclearn.github.io/VRCIcons/), then install **VRCIcons** in your project.
+
+<details>
+<summary><strong>Manual VPM repository URL</strong></summary>
+
+Copy this URL into your package manager.
+
+```text
+https://vrclearn.github.io/VRCIcons/index.json
+```
+
+</details>
+
+<details>
+<summary><strong>UnityPackage · direct download</strong></summary>
 
 Download the `.unitypackage` from the [latest release](https://github.com/VRCLearn/VRCIcons/releases/latest) and import it into Unity. The files appear under `Assets/VRCLearn/VRCIcons`.
 
-## Getting Started
-
-Open **Tools → VRCLearn → VRCIcons**. Search for a component and click **Copy** on its row to copy its fully qualified C# property expression.
+</details>
 
 ## Usage
 
-### Icon Browser
+### C# API
 
-Search by component menu label or C# class name. Filter by category and preview icons at 16, 32 or 64 pixels on a dark or light background. Unavailable entries remain searchable. The browser tells you whether the component or its native icon is missing.
-
-The public API follows the editor theme. The bundled avatar descriptor and mirror icons and four custom Modular Avatar badges use `#555555` on light backgrounds and `#C4C4C4` on dark ones.
-
-### Editor API
-
-Place scripts in an Editor folder. For a custom editor assembly, reference `VRCLearn.VRCIcons.Editor`. Each property uses the exact C# class name.
+Place scripts in an `Editor` folder. For a custom assembly, reference `VRCLearn.VRCIcons.Editor`. The [catalog](Packages/com.vrclearn.vrcicons/Documentation~/Catalog.md) lists every property and its source.
 
 ```csharp
 using UnityEngine;
@@ -73,13 +93,11 @@ static class ComponentLabels
 }
 ```
 
-### Component Lookup
+`Icons.Get` and `Icons.TryGet` accept a component or `System.Type` and search base types. When unavailable they return `null` or `false`. Keep text labels visible. Use shared textures on the editor main thread and never modify or destroy them.
 
-`Icons.Get` and `Icons.TryGet` accept a component or a `System.Type`. They walk base types. Unknown types, missing packages and unavailable textures return null or false. Keep text labels usable without icons. Use shared textures on the editor main thread and never modify or destroy them.
+### Optional integration
 
-### Optional Integration
-
-If your tool must also work without VRCIcons, omit the package and assembly references and skip the sample. For one icon, call this method in your editor class's `OnEnable` and retain the result for drawing.
+To support projects without VRCIcons, omit the package and assembly references and skip the sample. Call this method in `OnEnable` and keep the result for drawing.
 
 ```csharp
 static UnityEngine.Texture2D FindAimIcon()
@@ -89,25 +107,20 @@ static UnityEngine.Texture2D FindAimIcon()
 }
 ```
 
-### Samples
+<details>
+<summary>Icon sources and caching</summary>
 
-For a UPM or VPM installation, open VRCIcons in Package Manager and import **Icon button** from **Samples**. Open **Tools → VRCLearn → Samples → Icon button** to try the example window.
+Six VRChat components prefer the icon assigned to their script and use a bundled PNG if needed. Constraint icons combine Unity artwork with a pin and require a graphics device. Modular Avatar badges use native textures or custom designs.
 
-## Icon Catalog
+Textures load on demand and stay in memory until a domain reload. VRCIcons writes no disk cache and leaves the Inspector, scripts, components and assets unchanged.
 
-The [component catalog](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Documentation~/Catalog.md) lists each property and its icon source. Use the exact class name under `Icons.VRChat` or `Icons.ModularAvatar`.
+</details>
 
-## Sources and Lifetime
+### Sample and integrations
 
-- The avatar descriptor, mirror, PhysBone, collider and two contacts prefer the assigned script icon. When the installed component has none, VRCIcons loads one of six bundled PNGs. Missing component types still return null.
-- Six constraints use Unity's corresponding icons with a tinted pin. Compositing requires a graphics device.
-- Modular Avatar uses its installed script icons. Bone Proxy, Merge Armature, Blendshape Sync and Shape Changer use custom function badges. Other badges come from native textures when available.
+With UPM or VPM, import **Icon button** under **Package Manager → VRCIcons → Samples** and open **Tools → VRCLearn → Samples → Icon button**. These extensions also detect VRCIcons automatically.
 
-Textures are requested on demand and cached in memory until a domain reload. No PNG files or disk cache are created. Uninstalling an SDK removes that integration after script reload. The library does not modify the Inspector, scripts, components or assets.
-
-## Integrations
-
-[HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) and [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator) discover VRCIcons as a component icon provider. Your own editor tools can use the same icons without installing either extension or UnityDecorator.
+[HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) · [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator)
 
 ## License
 
@@ -120,6 +133,8 @@ either the [MIT License](LICENSE-MIT.md) or the [Apache License, Version 2.0](LI
 This includes the code that draws and composites icons.
 
 SPDX-License-Identifier: MIT OR Apache-2.0
+
+<a id="artwork" name="artwork"></a>
 
 ### Original artwork
 
