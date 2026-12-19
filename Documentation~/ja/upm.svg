@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="48" viewBox="0 0 192 48" lang="ja">
   <title>Git でインストール</title>
   <style>
-    rect { fill:#6944a4;  }
+    rect { fill:#64558f;  }
     path { stroke:#ffffff }
     text { fill:#ffffff }
     @media (prefers-color-scheme: dark) {
-      rect { fill:#d3bbff;  }
-      path { stroke:#390073 }
-      text { fill:#390073 }
+      rect { fill:#cebdfe;  }
+      path { stroke:#35275d }
+      text { fill:#35275d }
     }
   </style>
   <rect x="2" y="4" width="188" height="40" rx="20"/>
