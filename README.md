@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/VRCLearn/VRCIcons?color=a78bfa)](https://github.com/VRCLearn/VRCIcons/releases/latest)
 ![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-555555)
-[![Code licensing](https://img.shields.io/badge/code-MIT%20OR%20Apache--2.0-555555)](LICENSE.md)
+[![Code licensing](https://img.shields.io/badge/code-MIT%20OR%20Apache--2.0-555555)](#license)
 [![Original artwork](https://img.shields.io/badge/original%20artwork-CC0--1.0-555555)](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt)
 [![Install via VPM](https://img.shields.io/badge/VPM-Install-a78bfa)](https://vrclearn.github.io/VRCIcons/)
 
@@ -111,8 +111,35 @@ Textures are requested on demand and cached in memory until a domain reload. No 
 
 ## License
 
-- **Code, documentation and examples** — Choose [MIT](LICENSE-MIT.md) or [Apache-2.0](LICENSE-APACHE.md).
-- **Original artwork** — VRCLearn's original artwork in `Icons/` and original graphics drawn by the package are available under [CC0-1.0](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt).
-- **Third-party textures** — Icons returned by the API may include resources with separate terms. See [third-party notices](THIRD-PARTY-NOTICES.md).
+Copyright (c) 2026 VRCLearn
 
-See [LICENSE.md](LICENSE.md) for the scope of each license.
+### Code and documentation
+
+For the source code, samples, tests, documentation and package metadata, choose
+either the [MIT License](LICENSE-MIT.md) or the [Apache License, Version 2.0](LICENSE-APACHE.md).
+This includes the code that draws and composites icons.
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+### Original artwork
+
+VRCLearn applies [CC0 1.0 Universal](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt) to its rights in
+
+- all original graphic assets under `Icons/`, including its subdirectories
+- original graphic designs drawn programmatically by VRCIcons, including standalone badges
+
+You may reuse these graphics without attribution, including in commercial projects.
+For composites, CC0 covers only the original graphic elements. The drawing and
+compositing code is covered by the software licenses above.
+
+Only add original artwork to `Icons/` if you have authority to release it under CC0.
+Keep third-party artwork outside this directory.
+
+SPDX-License-Identifier: CC0-1.0
+
+### Installed resources
+
+An API result may contain third-party artwork, even when a bundled PNG exists
+for that component. The package license expression describes the distribution
+as a whole. Each part has the terms above. See the
+[third-party notices](THIRD-PARTY-NOTICES.md) before redistributing textures.

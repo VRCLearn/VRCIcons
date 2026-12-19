@@ -12,4 +12,4 @@ packages. The distribution does not include the original third-party textures.
 VRCIcons grants no rights to third-party materials or trademarks. A tint or a
 custom badge does not extend CC0 to the resulting composite. Check the source
 terms before exporting or redistributing any texture returned by the API.
-For the scope of CC0, see [LICENSE.md](LICENSE.md).
+For the scope of CC0, see [Original artwork](README.md#original-artwork).
