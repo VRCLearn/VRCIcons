@@ -9,9 +9,9 @@
 <h1 align="center"><img src="assets/demos/zh-CN/overview.svg" width="100%" alt="VRCIcons · VRChat 与 Modular Avatar 图标 在 Unity 中查找，在 C# 中调用"></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="assets/buttons/zh-CN/upm.svg" alt="通过 Git 安装"></a>
-  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="assets/buttons/zh-CN/download.svg" alt="下载 .unitypackage"></a>
   <a href="https://vrclearn.github.io/VRCIcons/"><img src="assets/buttons/zh-CN/vpm.svg" alt="通过 VPM 安装"></a>
+  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="assets/buttons/zh-CN/download.svg" alt="下载 .unitypackage"></a>
+  <a href="#install-via-git"><img src="assets/buttons/zh-CN/upm.svg" alt="通过 Git 安装"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; 仅限编辑器 &nbsp; · &nbsp; <a href="#installation">安装</a> &nbsp; · &nbsp; <a href="#usage">使用指南</a></p>

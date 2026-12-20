@@ -9,9 +9,9 @@
 <h1 align="center"><img src="docs/assets/demos/en-US/overview.svg" width="100%" alt="VRCIcons · VRChat and Modular Avatar icons for the Unity Editor and C#."></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="docs/assets/buttons/en-US/upm.svg" alt="Install via Git"></a>
-  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="docs/assets/buttons/en-US/download.svg" alt="Download .unitypackage"></a>
   <a href="https://vrclearn.github.io/VRCIcons/"><img src="docs/assets/buttons/en-US/vpm.svg" alt="Install with VPM"></a>
+  <a href="https://github.com/VRCLearn/VRCIcons/releases/latest"><img src="docs/assets/buttons/en-US/download.svg" alt="Download .unitypackage"></a>
+  <a href="#install-via-git"><img src="docs/assets/buttons/en-US/upm.svg" alt="Install via Git"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; Editor only &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#usage">User guide</a></p>
