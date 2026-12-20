@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="174" height="48" viewBox="0 0 174 48" lang="en-US">
   <title>Install with VPM</title>
   <style>
-    rect { fill:none; stroke:#79757f }
-    path { stroke:#64558f }
-    text { fill:#64558f }
+    rect { fill:#64558f;  }
+    path { stroke:#ffffff }
+    text { fill:#ffffff }
     @media (prefers-color-scheme: dark) {
-      rect { fill:none; stroke:#938f99 }
-      path { stroke:#cebdfe }
-      text { fill:#cebdfe }
+      rect { fill:#cebdfe;  }
+      path { stroke:#35275d }
+      text { fill:#35275d }
     }
   </style>
-  <rect x="2.5" y="4.5" width="169" height="39" rx="19.5"/>
+  <rect x="2" y="4" width="170" height="40" rx="20"/>
   <path transform="translate(18 15) scale(.75)" d="M5 12h14M12 5v14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="44" y="29" font-family="Roboto,Segoe UI,Arial,sans-serif" font-size="14" font-weight="500" letter-spacing=".1">Install with VPM</text>
 </svg>
