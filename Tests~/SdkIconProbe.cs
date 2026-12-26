@@ -47,8 +47,69 @@ namespace HierarchyDecoratorCI
             "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy",
             "nadena.dev.modular_avatar.core.ModularAvatarMergeArmature",
             "nadena.dev.modular_avatar.core.ModularAvatarBlendshapeSync",
-            "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger"
+            "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger",
+            "nadena.dev.modular_avatar.core.ModularAvatarMenuInstallTarget",
+            "nadena.dev.modular_avatar.core.ModularAvatarSyncParameterSequence",
+            "nadena.dev.modular_avatar.core.ModularAvatarConvertConstraints",
+            "nadena.dev.modular_avatar.core.ModularAvatarGlobalCollider",
+            "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags"
         };
+
+        private static void VerifyPreviewThemes()
+        {
+            var icons = typeof(VRCLearn.VRCIcons.Icons);
+            var assembly = icons.Assembly;
+            var id = assembly.GetType("VRCLearn.VRCIcons.IconId", true);
+            var preview = icons.GetMethod("Preview", Flags);
+            var read = assembly.GetType("VRCLearn.VRCIcons.IconPixels", true).GetMethod("ReadPixels", Flags);
+            var getBadge = assembly.GetType("VRCLearn.VRCIcons.ModularAvatarArtwork", true).GetMethod("GetBadge", Flags);
+            var native = typeof(EditorGUIUtility).GetMethod("LoadIconForSkin", Flags);
+            Color accent = new Color32(43, 170, 193, 255);
+            Color32 pin = QualitySettings.activeColorSpace == ColorSpace.Linear ? accent.linear : accent;
+            foreach (bool light in new[] { false, true })
+            {
+                int skin = light ? 0 : 1;
+                foreach (string badge in new[] { "AnimatorController", "Material", "Mesh", "GameObject" })
+                {
+                    string name = badge + " Icon";
+                    var expected = native.Invoke(null, new object[] { name, skin }) as Texture2D;
+                    var actual = getBadge.Invoke(null, new object[] { badge, light }) as Texture2D;
+                    if (actual == null || actual != expected)
+                        throw new InvalidOperationException("Incorrect MA badge for skin " + skin + ": " + badge);
+                }
+                foreach (string name in new[] { "MergeAnimator", "MaterialSetter", "MaterialSwap", "MeshSettings",
+                    "ObjectToggle", "RenameVRChatCollisionTags" })
+                {
+                    var key = Enum.Parse(id, "ModularAvatar" + name);
+                    var icon = preview.Invoke(null, new object[] { key, light }) as Texture2D;
+                    if (icon == null || !icon.name.StartsWith("MA_", StringComparison.Ordinal))
+                        throw new InvalidOperationException("Missing MA preview for " + key);
+                }
+                foreach (string name in new[] { "Aim", "LookAt", "Parent", "Position", "Rotation", "Scale" })
+                {
+                    var key = Enum.Parse(id, "VRC" + name + "Constraint");
+                    var source = native.Invoke(null, new object[] { name + "Constraint Icon", skin });
+                    var icon = preview.Invoke(null, new object[] { key, light });
+                    var original = (Color32[])read.Invoke(null, new[] { source });
+                    var actual = (Color32[])read.Invoke(null, new[] { icon });
+                    int pins = 0;
+                    for (int i = 0; i < original.Length; i++)
+                    {
+                        var c = original[i];
+                        if (actual[i].a != c.a) throw new InvalidOperationException("Incorrect alpha for " + key);
+                        if (c.a == 0) continue;
+                        if (c.r > c.g && c.b > c.g)
+                        {
+                            c = new Color32(pin.r, pin.g, pin.b, c.a);
+                            pins++;
+                        }
+                        if (!actual[i].Equals(c))
+                            throw new InvalidOperationException("Incorrect constraint pixel for skin " + skin + ": " + key);
+                    }
+                    if (pins == 0) throw new InvalidOperationException("No pin found for " + key);
+                }
+            }
+        }
 
         public static void Run()
         {
@@ -91,6 +152,11 @@ namespace HierarchyDecoratorCI
                         log.Add("PASS AAO " + property.Name);
                     }
                 }
+                if (!world)
+                {
+                    VerifyPreviewThemes();
+                    log.Add("PASS MA and VRC constraint preview themes");
+                }
                 foreach (string name in types)
                 {
                     Type type = AppDomain.CurrentDomain.GetAssemblies()
@@ -118,13 +184,27 @@ namespace HierarchyDecoratorCI
                             throw new InvalidOperationException("Lookup mismatch for " + name);
                         if (!found || !ReferenceEquals(image, expected))
                             throw new InvalidOperationException("Missing or incorrect HD icon for " + name);
-                        if (type.Name == "ModularAvatarBoneProxy" || type.Name == "ModularAvatarMergeArmature" ||
-                            type.Name == "ModularAvatarBlendshapeSync" || type.Name == "ModularAvatarShapeChanger")
+                        if (api == typeof(VRCLearn.VRCIcons.Icons.ModularAvatar))
                         {
                             var source = MonoScript.FromMonoBehaviour((MonoBehaviour)component);
                             if (expected == EditorGUIUtility.GetIconForObject(source) ||
-                                expected.name != "MA_" + type.Name.Substring("ModularAvatar".Length))
+                                !expected.name.StartsWith("MA_", StringComparison.Ordinal))
                                 throw new InvalidOperationException("Missing function badge for " + name);
+                            string badge = type.Name switch
+                            {
+                                "ModularAvatarMenuInstallTarget" => "VRCExpressionsMenu",
+                                "ModularAvatarSyncParameterSequence" => "VRCExpressionParameters",
+                                "ModularAvatarMergeBlendTree" => "BlendTree",
+                                "ModularAvatarBoneProxy" => "BoneProxy",
+                                "ModularAvatarMergeArmature" => "MergeArmature",
+                                "ModularAvatarBlendshapeSync" or "ModularAvatarShapeChanger" => "BlendShape",
+                                "ModularAvatarConvertConstraints" => "ConstraintPin",
+                                "ModularAvatarGlobalCollider" => "GlobalCollider",
+                                "ModularAvatarRenameVRChatCollisionTags" => "Pencil",
+                                _ => null
+                            };
+                            if (badge != null && expected.name != "MA_" + badge)
+                                throw new InvalidOperationException("Unexpected badge for " + name);
                         }
                         log.Add("PASS " + type.Name + " " + image.name);
                     }

@@ -16,10 +16,10 @@ public static class IconProbe
                     throw new Exception("Unexpected texture without SDK: " + property.Name);
                 count++;
             }
-        if (count != 45 || Icons.Get(typeof(Transform)) != null ||
+        if (count != 50 || Icons.Get(typeof(Transform)) != null ||
             Icons.Get((Type)null) != null || Icons.Get((Component)null) != null ||
             Icons.TryGet(typeof(Transform), out _) || Icons.TryGet((Component)null, out _))
             throw new Exception("Unexpected catalog or resolver result.");
-        Debug.Log("PASS 45 properties, no SDK, null handling");
+        Debug.Log("PASS 50 properties, no SDK, null handling");
     }
 }
