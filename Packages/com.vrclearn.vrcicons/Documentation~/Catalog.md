@@ -47,5 +47,5 @@ All properties return a shared UnityEngine.Texture2D or null.
 | `Icons.AvatarOptimizer.RenameBlendShape` | AAO mark + shared blend shape symbol and pencil |
 | `Icons.AvatarOptimizer.MakeChildren` | AAO mark + parent and child nodes |
 | `Icons.AvatarOptimizer.MaxTextureSize` | AAO mark + Unity `Texture` |
-| `Icons.AvatarOptimizer.ClearEndpointPosition` | AAO mark + solid end bone |
-| `Icons.AvatarOptimizer.ReplaceEndBoneWithEndpointPosition` | AAO mark + hollow endpoint |
+| `Icons.AvatarOptimizer.ClearEndpointPosition` | AAO mark + bone over PhysBone + solid end bone |
+| `Icons.AvatarOptimizer.ReplaceEndBoneWithEndpointPosition` | AAO mark + PhysBone over bone + blue hollow endpoint |

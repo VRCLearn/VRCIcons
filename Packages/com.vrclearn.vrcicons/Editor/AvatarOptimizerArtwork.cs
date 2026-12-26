@@ -93,6 +93,23 @@ namespace VRCLearn.VRCIcons
             Color32[] badge = Symbol(id, light);
             if (id == IconId.FreezeBlendShape || id == IconId.RenameBlendShape)
                 return ComposePair(name, Mark, new Rect(0, 0, Size, Size), BlendShape(light), badge);
+            if (id == IconId.ClearEndpointPosition || id == IconId.ReplaceEndBoneWithEndpointPosition)
+            {
+                if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
+                var sourceBone = Icons.Preview(IconId.VRCPhysBone, light);
+                if (sourceBone == null) return null;
+                var physBone = ReadPixels(sourceBone);
+                if (id == IconId.ReplaceEndBoneWithEndpointPosition)
+                    Tint(badge, physBone[(Size / 2) * Size + Size / 2]);
+                var bone = (Color32[])physBone.Clone();
+                MirrorBone(bone, light);
+                // The conversion result crosses in front of the original bone.
+                var front = id == IconId.ClearEndpointPosition ? bone : physBone;
+                var back = id == IconId.ClearEndpointPosition ? physBone : bone;
+                for (int i = 0; i < front.Length; i++)
+                    if (front[i].a == 0) front[i] = back[i];
+                return ComposePair(name, Mark, new Rect(0, 0, Size, Size), front, badge, badgeSize: 32);
+            }
             if (badge != null) return Compose(name, Mark, badge, markSize: Size, badgeSize: 32);
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
 
@@ -220,7 +237,7 @@ namespace VRCLearn.VRCIcons
                     break;
                 default: return null;
             }
-            Tint(p, light);
+            if (id != IconId.ReplaceEndBoneWithEndpointPosition) Tint(p, light);
             return p;
         }
     }

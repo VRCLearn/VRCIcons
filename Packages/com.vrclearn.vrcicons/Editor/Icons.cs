@@ -323,13 +323,14 @@ namespace VRCLearn.VRCIcons
             }
         }
 
-        internal static void Tint(Color32[] pixels, bool light)
+        internal static void Tint(Color32[] pixels, bool light) => Tint(pixels, Gray(light));
+
+        internal static void Tint(Color32[] pixels, Color32 color)
         {
-            Color32 gray = Gray(light);
             for (int index = 0; index < pixels.Length; index++)
             {
-                gray.a = pixels[index].a;
-                pixels[index] = gray;
+                color.a = pixels[index].a;
+                pixels[index] = color;
             }
         }
 
@@ -410,13 +411,14 @@ namespace VRCLearn.VRCIcons
 
         // Keep both symbols at the same scale, in separate cells below the package mark.
         internal static Texture2D ComposePair(string name, Color32[] mark, Rect markRect,
-            Color32[] left, Color32[] right)
+            Color32[] left, Color32[] right, float badgeSize = 28)
         {
-            var first = BadgeRect(left, 28);
-            var second = BadgeRect(right, 28);
+            var first = BadgeRect(left, badgeSize);
+            var second = BadgeRect(right, badgeSize);
             if (first.width <= 0 || second.width <= 0) return null;
-            first.position += new Vector2(-34, 2);
-            second.position += new Vector2(-2, 2);
+            float inset = (Size / 2 - badgeSize) / 2;
+            first.position += new Vector2(-Size / 2 - inset, inset);
+            second.position += new Vector2(-inset, inset);
             var pixels = new Color[Size * Size];
             for (int y = 0; y < Size; y++)
                 for (int x = 0; x < Size; x++)
