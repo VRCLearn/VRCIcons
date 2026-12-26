@@ -167,6 +167,8 @@ namespace VRCLearn.VRCIcons
             switch (id)
             {
                 case IconId.VRCAvatarDescriptor: path = AssetDatabase.GUIDToAssetPath("c192d5342fd24148a2cc53986cc7532e"); break;
+                case IconId.VRCSceneDescriptor: path = AssetDatabase.GUIDToAssetPath("c50aaab8ea1c48e29061b85c8c7c85ac"); break;
+                case IconId.PipelineManager: path = AssetDatabase.GUIDToAssetPath("4737e377a0a64b0ba44e4023d5d49444"); break;
                 case IconId.VRCMirrorReflection: path = AssetDatabase.GUIDToAssetPath("4a2b4e16df2e4cfd93e5772865c6e610"); break;
                 case IconId.VRCPhysBone: path = AssetDatabase.GUIDToAssetPath("50d1897da169479dbe6fb24f9b62518c"); break;
                 case IconId.VRCPhysBoneCollider: path = AssetDatabase.GUIDToAssetPath("e7e07e06f34c4f2e96fa17cd3b47a9c8"); break;
@@ -180,7 +182,7 @@ namespace VRCLearn.VRCIcons
         private static Texture2D Load(IconId id, Type type, bool light)
         {
             if (AvatarOptimizerArtwork.Labels.ContainsKey(id)) return AvatarOptimizerArtwork.Get(id, light);
-            if (id == IconId.PipelineManager) return IconPixels.PipelineManager();
+            if (id == IconId.PipelineManager) return BundledIcon(id);
             if (type == null) return BundledPreview(id, light);
             switch (id)
             {
@@ -199,10 +201,10 @@ namespace VRCLearn.VRCIcons
 
         private static Texture2D BundledPreview(IconId id, bool light)
         {
-            if (id == IconId.VRCSceneDescriptor) return IconPixels.SceneDescriptor(light);
             var bundled = BundledIcon(id);
-            // Both bundled masks already use the dark editor gray (#C4C4C4).
-            if (light && bundled != null && (id == IconId.VRCAvatarDescriptor || id == IconId.VRCMirrorReflection) &&
+            // Bundled masks already use the dark editor gray (#C4C4C4).
+            if (light && bundled != null &&
+                (id == IconId.VRCAvatarDescriptor || id == IconId.VRCSceneDescriptor || id == IconId.VRCMirrorReflection) &&
                 SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
                 return IconPixels.LightMask(bundled);
             return bundled;
@@ -234,57 +236,6 @@ namespace VRCLearn.VRCIcons
                 Color32 color = new Color32(43, 170, 193, 255);
                 return QualitySettings.activeColorSpace == ColorSpace.Linear ? (Color32)((Color)color).linear : color;
             }
-        }
-
-        internal static Texture2D PipelineManager()
-        {
-            var pixels = new Color[Size * Size];
-            Color ink = VrcAccent;
-            // Cut ID out of a rounded card on the 16 px preview grid.
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                float x = i % Size + 0.5f;
-                float y = Mathf.Abs(i / Size + 0.5f - Size / 2f);
-                float dx = Mathf.Max(0f, Mathf.Abs(x - 32f) - 21f);
-                float dy = Mathf.Max(0f, y - 13f);
-                float card = 7f - Mathf.Sqrt(dx * dx + dy * dy);
-
-                // Round the caps of the I and the two left corners of the D.
-                float stem = Mathf.Abs(x - 22f);
-                float cap = new Vector2(Mathf.Max(0f, stem - 4.5f), y - 10f).magnitude;
-                float letterI = 2.25f - Mathf.Min(cap, new Vector2(stem, Mathf.Max(0f, y - 10f)).magnitude);
-
-                float bowl = new Vector2(Mathf.Max(0f, x - 38f), y).magnitude;
-                float corner = new Vector2(Mathf.Max(0f, 37f - x), Mathf.Max(0f, y - 7f)).magnitude;
-                float outer = Mathf.Min(5.25f - corner, 12.25f - bowl);
-                float inner = Mathf.Min(0.75f - corner, 7.75f - bowl);
-                float letterD = Mathf.Min(outer, -inner);
-                ink.a = Mathf.Clamp01(0.5f + Mathf.Min(card, -Mathf.Max(letterI, letterD)));
-                pixels[i] = ink;
-            }
-            return Create(nameof(IconId.PipelineManager), pixels);
-        }
-
-        internal static Texture2D SceneDescriptor(bool light)
-        {
-            var pixels = new Color[Size * Size];
-            Color ink = Gray(light);
-            // A single equator and two circular meridian arcs stay distinct at 16 px.
-            const float radius = 26f;
-            const float offset = 24f;
-            float arcRadius = Mathf.Sqrt(radius * radius + offset * offset);
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                float x = Mathf.Abs(i % Size + 0.5f - Size / 2f);
-                float y = Mathf.Abs(i / Size + 0.5f - Size / 2f);
-                float rim = Mathf.Sqrt(x * x + y * y) - radius;
-                float arc = Mathf.Sqrt((x + offset) * (x + offset) + y * y) - arcRadius;
-                float grid = Mathf.Min(y, Mathf.Abs(arc));
-                float stroke = Mathf.Min(Mathf.Abs(rim) - 2.5f, grid - 2f);
-                ink.a = Mathf.Clamp01(0.5f - Mathf.Max(rim - 2.5f, stroke));
-                pixels[i] = ink;
-            }
-            return Create(nameof(IconId.VRCSceneDescriptor), pixels);
         }
 
         internal static Texture2D LightMask(Texture2D source)
