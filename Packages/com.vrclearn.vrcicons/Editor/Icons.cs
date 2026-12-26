@@ -20,6 +20,7 @@ namespace VRCLearn.VRCIcons
         {
             Register(IconId.VRCAvatarDescriptor, "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor, VRCSDK3A");
             Register(IconId.VRCSceneDescriptor, "VRC.SDK3.Components.VRCSceneDescriptor, VRCSDK3");
+            Register(IconId.PipelineManager, "VRC.Core.PipelineManager, VRCCore-Editor");
             Register(IconId.VRCMirrorReflection, "VRC.SDK3.Components.VRCMirrorReflection, VRCSDK3");
             Register(IconId.VRCPhysBone, "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone, VRC.SDK3.Dynamics.PhysBone");
             Register(IconId.VRCPhysBoneCollider, "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBoneCollider, VRC.SDK3.Dynamics.PhysBone");
@@ -59,6 +60,7 @@ namespace VRCLearn.VRCIcons
         {
             public static Texture2D VRCAvatarDescriptor => Get(IconId.VRCAvatarDescriptor);
             public static Texture2D VRCSceneDescriptor => Get(IconId.VRCSceneDescriptor);
+            public static Texture2D PipelineManager => Get(IconId.PipelineManager);
             public static Texture2D VRCMirrorReflection => Get(IconId.VRCMirrorReflection);
             public static Texture2D VRCPhysBone => Get(IconId.VRCPhysBone);
             public static Texture2D VRCPhysBoneCollider => Get(IconId.VRCPhysBoneCollider);
@@ -109,7 +111,7 @@ namespace VRCLearn.VRCIcons
         internal static Texture2D Preview(IconId id, bool light)
         {
             var type = ComponentType(id);
-            var key = (id, light);
+            var key = (id, light && id != IconId.PipelineManager);
             // Cache a missing source, but rebuild a Unity texture that was destroyed.
             if (Cache.TryGetValue(key, out var icon) && (ReferenceEquals(icon, null) || icon != null))
                 return icon;
@@ -154,6 +156,7 @@ namespace VRCLearn.VRCIcons
 
         private static Texture2D Load(IconId id, Type type, bool light)
         {
+            if (id == IconId.PipelineManager) return IconPixels.PipelineManager();
             if (type == null) return BundledPreview(id, light);
             switch (id)
             {
@@ -198,6 +201,44 @@ namespace VRCLearn.VRCIcons
             byte value = light ? (byte)85 : (byte)196;
             Color color = new Color32(value, value, value, 255);
             return QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color;
+        }
+
+        internal static Color32 VrcAccent
+        {
+            get
+            {
+                Color32 color = new Color32(43, 170, 193, 255);
+                return QualitySettings.activeColorSpace == ColorSpace.Linear ? (Color32)((Color)color).linear : color;
+            }
+        }
+
+        internal static Texture2D PipelineManager()
+        {
+            var pixels = new Color[Size * Size];
+            Color ink = VrcAccent;
+            // Cut ID out of a rounded card on the 16 px preview grid.
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                float x = i % Size + 0.5f;
+                float y = Mathf.Abs(i / Size + 0.5f - Size / 2f);
+                float dx = Mathf.Max(0f, Mathf.Abs(x - 32f) - 21f);
+                float dy = Mathf.Max(0f, y - 13f);
+                float card = 7f - Mathf.Sqrt(dx * dx + dy * dy);
+
+                // Round the caps of the I and the two left corners of the D.
+                float stem = Mathf.Abs(x - 22f);
+                float cap = new Vector2(Mathf.Max(0f, stem - 4.5f), y - 10f).magnitude;
+                float letterI = 2.25f - Mathf.Min(cap, new Vector2(stem, Mathf.Max(0f, y - 10f)).magnitude);
+
+                float bowl = new Vector2(Mathf.Max(0f, x - 38f), y).magnitude;
+                float corner = new Vector2(Mathf.Max(0f, 37f - x), Mathf.Max(0f, y - 7f)).magnitude;
+                float outer = Mathf.Min(5.25f - corner, 12.25f - bowl);
+                float inner = Mathf.Min(0.75f - corner, 7.75f - bowl);
+                float letterD = Mathf.Min(outer, -inner);
+                ink.a = Mathf.Clamp01(0.5f + Mathf.Min(card, -Mathf.Max(letterI, letterD)));
+                pixels[i] = ink;
+            }
+            return Create(nameof(IconId.PipelineManager), pixels);
         }
 
         internal static Texture2D SceneDescriptor(bool light)

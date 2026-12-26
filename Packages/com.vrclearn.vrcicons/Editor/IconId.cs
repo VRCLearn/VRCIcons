@@ -5,6 +5,7 @@ namespace VRCLearn.VRCIcons
     {
         VRCAvatarDescriptor,
         VRCSceneDescriptor,
+        PipelineManager,
         VRCMirrorReflection,
         VRCPhysBone,
         VRCPhysBoneCollider,

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Added
 
+- Show Pipeline Manager in both Avatars and Worlds with an ID card icon and expose `Icons.VRChat.PipelineManager`.
 - Add a theme-aware globe for VRC Scene Descriptor in the Worlds category and expose `Icons.VRChat.VRCSceneDescriptor`.
 
 ### Fixed

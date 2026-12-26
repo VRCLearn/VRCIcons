@@ -23,6 +23,7 @@ namespace HierarchyDecoratorCI
         private static readonly string[] Samples =
         {
             "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor",
+            "VRC.Core.PipelineManager",
             "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone",
             "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBoneCollider",
             "VRC.SDK3.Dynamics.Contact.Components.VRCContactReceiver",
@@ -71,7 +72,7 @@ namespace HierarchyDecoratorCI
                 {
                     Type mirror = TypeCache.GetTypesDerivedFrom<MonoBehaviour>().Single(t =>
                         !t.IsAbstract && t.BaseType?.FullName == "VRC.SDKBase.VRC_MirrorReflection");
-                    types = new[] { "VRC.SDK3.Components.VRCSceneDescriptor", mirror.FullName };
+                    types = new[] { "VRC.SDK3.Components.VRCSceneDescriptor", mirror.FullName, "VRC.Core.PipelineManager" };
                 }
                 foreach (string name in types)
                 {

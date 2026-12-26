@@ -9,7 +9,6 @@ namespace VRCLearn.VRCIcons
     internal static class ConstraintArtwork
     {
         private static readonly Dictionary<Texture2D, Texture2D> ConstraintIcons = new Dictionary<Texture2D, Texture2D>();
-        private static readonly Color32 ConstraintPinColor = new Color32(43, 170, 193, 255);
 
         static ConstraintArtwork()
         {
@@ -38,8 +37,7 @@ namespace VRCLearn.VRCIcons
                 icon.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
                 Color32[] pixels = icon.GetPixels32();
                 // Brand hex values are sRGB; this copy stores the project's render-space values.
-                Color32 pinColor = QualitySettings.activeColorSpace == ColorSpace.Linear
-                    ? (Color32)((Color)ConstraintPinColor).linear : ConstraintPinColor;
+                Color32 pinColor = IconPixels.VrcAccent;
                 for (int i = 0; i < pixels.Length; i++)
                 {
                     Color32 pixel = pixels[i];
