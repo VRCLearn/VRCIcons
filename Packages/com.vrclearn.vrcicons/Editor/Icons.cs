@@ -315,51 +315,6 @@ namespace VRCLearn.VRCIcons
             pixels[y * Size + x].a = alpha;
         }
 
-        private static readonly Color32[] DarkShape = ShapeLayers(false);
-        private static readonly Color32[] LightShape = ShapeLayers(true);
-
-        internal static Color32[] BlendShape(bool light) => light ? LightShape : DarkShape;
-
-        private static Color32[] ShapeLayers(bool light)
-        {
-            Color ink = Gray(light);
-            var pixels = new Color32[Size * Size];
-            // Work on a 16-unit grid. The key sits one unit above and right of center.
-            const float scale = Size / 16f;
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                float x = (i % Size + 0.5f) / scale - 8f;
-                float y = (i / Size + 0.5f) / scale - 8f;
-                float outline = Mathf.Abs(ShapeDistance(x, y, 6.5f, 4.75f, 1f));
-                // The half-unit coverage expansion below brings the key radius to 0.625.
-                float key = ShapeDistance(x - 1f, y - 1f, 3.5f, 2f, 0.125f);
-                // Full opacity on both shapes, with coverage only at the edges.
-                ink.a = Mathf.Clamp01(0.5f + scale * (0.5f - Mathf.Min(outline, key)));
-                pixels[i] = ink;
-            }
-            return pixels;
-        }
-
-        private static float ShapeDistance(float x, float y, float halfSize, float cut, float radius)
-        {
-            // Inset each edge by the same distance before rounding, including the 45-degree cuts.
-            halfSize -= radius;
-            cut -= (2f - Mathf.Sqrt(2f)) * radius;
-
-            // Fold both clipped corners onto the same diagonal segment.
-            float limit = 2f * halfSize - cut;
-            float diagonal = Mathf.Abs(x - y) - limit;
-            float box = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y)) - halfSize;
-            if (box <= 0f && diagonal <= 0f) return Mathf.Max(box, diagonal * 0.70710678f) - radius;
-
-            float dx = x - Mathf.Clamp(x, -halfSize, halfSize);
-            float dy = y - Mathf.Clamp(y, -halfSize, halfSize);
-            if (Mathf.Abs((x - dx) - (y - dy)) <= limit) return Mathf.Sqrt(dx * dx + dy * dy) - radius;
-
-            float beyondEnd = Mathf.Max(0f, Mathf.Abs(x + y) - cut);
-            return Mathf.Sqrt(0.5f * (diagonal * diagonal + beyondEnd * beyondEnd)) - radius;
-        }
-
         // Keep both symbols at the same scale, in separate cells below the package mark.
         internal static Texture2D ComposePair(string name, Color32[] mark, Rect markRect,
             Color32[] left, Color32[] right, float badgeSize = 28)

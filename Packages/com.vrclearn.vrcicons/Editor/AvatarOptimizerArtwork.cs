@@ -29,54 +29,32 @@ namespace VRCLearn.VRCIcons
             { IconId.ReplaceEndBoneWithEndpointPosition, "AAO Replace End Bone With Endpoint Position" },
         };
 
-        private static readonly Color32[] Mark = BuildMark();
+        private const string AvatarOptimizerGuid = "8fa0565c088d4853b5dab83ea71a7123";
+        private const string BlendShapeGuid = "bbaa26bef460422486d3fa9dd3f65746";
+        private const string PencilGuid = "0c364929f7ad4b3898418f587af7826f";
+        private const string SnowflakeGuid = "15cb85f0689e4df2b12e6674d0350e47";
+        private const string MakeChildrenGuid = "d03d5926e39241fba6d611ce92aadd12";
+        private const string EndBoneGuid = "7f9523111fad42108d0b78bd2ca96c78";
+        private const string EndpointPositionGuid = "8e32b8b3387544ecb724986c802752d8";
 
-        private static Color32[] BuildMark()
+        private static Color32[] LoadArtwork(string guid, Color32? tint = null)
         {
-            // ALCOM green. Reserve the lower half of the canvas for the function badge.
-            Color color = new Color32(3, 189, 124, 255);
-            if (QualitySettings.activeColorSpace == ColorSpace.Linear) color = color.linear;
-            var mark = new Color32[Size * Size];
-            const float scale = 33.6f / 57f;
-            const int samples = 4;
-            for (int y = 0; y < Size / 2; y++)
-                for (int x = 0; x < Size; x++)
-                {
-                    int hits = 0;
-                    for (int sy = 0; sy < samples; sy++)
-                        for (int sx = 0; sx < samples; sx++)
-                        {
-                            float u = (x + (sx + 0.5f) / samples - 28.5f) * scale - 0.63f;
-                            float v = (y + (sy + 0.5f) / samples - 16f) * scale;
-                            if (InsideMark(u, v)) hits++;
-                        }
-                    color.a = hits / (float)(samples * samples);
-                    mark[(Size - 1 - y) * Size + x] = color;
-                }
-            return mark;
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (texture == null || !texture.isReadable || texture.width != Size || texture.height != Size)
+                throw new System.InvalidOperationException($"Expected readable {Size}x{Size} artwork: {guid} ({path})");
+
+            var pixels = texture.GetPixels32();
+            if (tint.HasValue)
+                Tint(pixels, tint.Value);
+            else if (QualitySettings.activeColorSpace == ColorSpace.Linear)
+                for (int i = 0; i < pixels.Length; i++)
+                    pixels[i] = ((Color)pixels[i]).linear;
+            return pixels;
         }
 
-        private static bool InsideMark(float x, float y)
-        {
-            if (Mathf.Abs(y) > 6.6f) return false;
-
-            // The leading slash and the left stem of A have identical weight and slope.
-            const float weight = 2.95f;
-            float height = y + 6.6f;
-            float stem = x + 0.34f * y + 3.7f;
-            float span = 1.52f + height * 0.37f;
-            float slash = -stem - span - 1.6f;
-            if (slash >= 0f && slash < weight) return true;
-            if (Mathf.Abs(stem) < span)
-                return Mathf.Abs(stem) > span - weight || (height >= 8.45f && height < 10.8f);
-
-            // A slightly squarer O needs less shear to look parallel to the A.
-            const float exponent = 2.45f;
-            float dx = (x - 7.9f + 0.255f * y) * 1.115f;
-            float radius = Mathf.Pow(Mathf.Pow(Mathf.Abs(dx), exponent) +
-                Mathf.Pow(Mathf.Abs(y), exponent), 1f / exponent);
-            return radius > 3.54f && radius < 6.6f;
-        }
+        private static Color32[] mark;
+        private static Color32[] Mark => mark ??= LoadArtwork(AvatarOptimizerGuid);
 
         internal static Texture2D Get(IconId id, bool light)
         {
@@ -90,27 +68,33 @@ namespace VRCLearn.VRCIcons
                 return Create(name, centered);
             }
 
-            Color32[] badge = Symbol(id, light);
+            var gray = Gray(light);
+            if (id == IconId.MakeChildren)
+                return Compose(name, Mark, LoadArtwork(MakeChildrenGuid, gray), markSize: Size, badgeSize: 32);
             if (id == IconId.FreezeBlendShape || id == IconId.RenameBlendShape)
-                return ComposePair(name, Mark, new Rect(0, 0, Size, Size), BlendShape(light), badge);
+            {
+                string symbol = id == IconId.FreezeBlendShape ? SnowflakeGuid : PencilGuid;
+                return ComposePair(name, Mark, new Rect(0, 0, Size, Size),
+                    LoadArtwork(BlendShapeGuid, gray), LoadArtwork(symbol, gray));
+            }
             if (id == IconId.ClearEndpointPosition || id == IconId.ReplaceEndBoneWithEndpointPosition)
             {
                 if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
                 var sourceBone = Icons.Preview(IconId.VRCPhysBone, light);
                 if (sourceBone == null) return null;
                 var physBone = ReadPixels(sourceBone);
-                if (id == IconId.ReplaceEndBoneWithEndpointPosition)
-                    Tint(badge, physBone[(Size / 2) * Size + Size / 2]);
+                bool solid = id == IconId.ClearEndpointPosition;
+                var endpoint = solid ? LoadArtwork(EndBoneGuid, gray) :
+                    LoadArtwork(EndpointPositionGuid, physBone[(Size / 2) * Size + Size / 2]);
                 var bone = (Color32[])physBone.Clone();
                 MirrorBone(bone, light);
                 // The conversion result crosses in front of the original bone.
-                var front = id == IconId.ClearEndpointPosition ? bone : physBone;
-                var back = id == IconId.ClearEndpointPosition ? physBone : bone;
+                var front = solid ? bone : physBone;
+                var back = solid ? physBone : bone;
                 for (int i = 0; i < front.Length; i++)
                     if (front[i].a == 0) front[i] = back[i];
-                return ComposePair(name, Mark, new Rect(0, 0, Size, Size), front, badge, badgeSize: 32);
+                return ComposePair(name, Mark, new Rect(0, 0, Size, Size), front, endpoint, badgeSize: 32);
             }
-            if (badge != null) return Compose(name, Mark, badge, markSize: Size, badgeSize: 32);
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
 
             // Select Unity's artwork for the preview skin, independent of the active editor theme.
@@ -129,7 +113,7 @@ namespace VRCLearn.VRCIcons
                 case IconId.RemoveZeroSizedPolygon: source = ComponentIcon(typeof(PolygonCollider2D)); break;
                 case IconId.MaxTextureSize: source = ComponentIcon(typeof(Texture)); break;
                 case IconId.RemoveMeshByBlendShape:
-                    return MeshRemoval(name, ComponentIcon(typeof(Mesh)), BlendShape(light));
+                    return MeshRemoval(name, ComponentIcon(typeof(Mesh)), LoadArtwork(BlendShapeGuid, gray));
                 case IconId.RemoveMeshByUVTile:
                 case IconId.RemoveMeshByMask:
                     bool uv = id == IconId.RemoveMeshByUVTile;
@@ -145,7 +129,7 @@ namespace VRCLearn.VRCIcons
                 default: throw new System.ArgumentOutOfRangeException(nameof(id));
             }
             if (source == null) return null;
-            badge = ReadPixels(source);
+            var badge = ReadPixels(source);
             if (id == IconId.MergeBone) MirrorBone(badge, light);
             return Compose(name, Mark, badge, markSize: Size, badgeSize: 32);
         }
@@ -181,64 +165,6 @@ namespace VRCLearn.VRCIcons
         {
             return mesh == null ? null :
                 ComposePair(name, Mark, new Rect(0, 0, Size, Size), ReadPixels(mesh), qualifier);
-        }
-
-        private static Color32[] Symbol(IconId id, bool light)
-        {
-            var p = new Color32[Size * Size];
-            switch (id)
-            {
-                case IconId.RenameBlendShape:
-                    // Leave a gap between the nib and the text baseline at 16 px.
-                    for (int i = 0; i < p.Length; i++)
-                    {
-                        float x = i % Size + 0.5f;
-                        float y = i / Size + 0.5f;
-                        float along = x + y;
-                        float across = Mathf.Abs(x - y);
-                        float edge = Mathf.Min(12 - across, (along - 5) * 0.72f - across);
-                        float cap = Mathf.Max(85 - along, Mathf.Min(along - 96, 111 - along));
-                        p[i].a = (byte)Mathf.RoundToInt(255 * Mathf.Clamp01(0.5f + Mathf.Min(edge, cap) * 0.7071f));
-                    }
-                    Stroke(p, 31, 7, 58, 7, 9);
-                    break;
-                case IconId.FreezeBlendShape:
-                    for (int i = 0; i < 6; i++)
-                    {
-                        float angle = i * Mathf.PI / 3;
-                        var axis = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
-                        var end = new Vector2(32, 32) + axis * 27;
-                        var fork = end - axis * 13;
-                        var side = new Vector2(axis.y, -axis.x) * 8;
-                        var a = end - axis * 4 + side;
-                        var b = end - axis * 4 - side;
-                        Stroke(p, 32, 32, end.x, end.y, 7);
-                        Stroke(p, a.x, a.y, fork.x, fork.y, 6);
-                        Stroke(p, b.x, b.y, fork.x, fork.y, 6);
-                    }
-                    break;
-                case IconId.MakeChildren:
-                    Circle(p, 32, 52, 9, true);
-                    Stroke(p, 32, 52, 32, 32, 7);
-                    Stroke(p, 11, 32, 53, 32, 7);
-                    for (int x = 11; x <= 53; x += 42)
-                    {
-                        Stroke(p, x, 32, x, 12, 7);
-                        Circle(p, x, 12, 9, true);
-                    }
-                    break;
-                case IconId.ClearEndpointPosition:
-                case IconId.ReplaceEndBoneWithEndpointPosition:
-                    // Solid joint for a real end bone, hollow target for a virtual endpoint.
-                    bool bone = id == IconId.ClearEndpointPosition;
-                    Circle(p, 10, 10, 8, true);
-                    Stroke(p, 10, 10, bone ? 40 : 29, bone ? 40 : 29, 8);
-                    Circle(p, 48, 48, 12, bone);
-                    break;
-                default: return null;
-            }
-            if (id != IconId.ReplaceEndBoneWithEndpointPosition) Tint(p, light);
-            return p;
         }
     }
 }
