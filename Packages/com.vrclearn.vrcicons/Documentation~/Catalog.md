@@ -39,8 +39,8 @@ All properties return a shared UnityEngine.Texture2D or null.
 | `Icons.AvatarOptimizer.MergeMaterial` | AAO mark + Unity `Material` |
 | `Icons.AvatarOptimizer.MergeToonLitMaterial` | AAO mark + Unity `Shader` |
 | `Icons.AvatarOptimizer.RemoveMeshByBlendShape` | AAO mark + Unity mesh and shared blend shape symbol |
-| `Icons.AvatarOptimizer.RemoveMeshByMask` | AAO mark + Unity mesh and sprite mask |
-| `Icons.AvatarOptimizer.RemoveMeshByUVTile` | AAO mark + Unity mesh and UV tiles |
+| `Icons.AvatarOptimizer.RemoveMeshByMask` | AAO mark + Unity mesh and `UI/RectMask2D` |
+| `Icons.AvatarOptimizer.RemoveMeshByUVTile` | AAO mark + Unity mesh and `UI/PositionAsUV1` without axes |
 | `Icons.AvatarOptimizer.RemoveMeshInBox` | AAO mark + Unity mesh and box collider |
 | `Icons.AvatarOptimizer.RemoveZeroSizedPolygon` | AAO mark + Unity `PolygonCollider2D` |
 | `Icons.AvatarOptimizer.FreezeBlendShape` | AAO mark + shared blend shape symbol and snowflake |

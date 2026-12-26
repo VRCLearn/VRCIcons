@@ -114,20 +114,40 @@ namespace VRCLearn.VRCIcons
                 case IconId.RemoveMeshByBlendShape:
                     return MeshRemoval(name, ComponentIcon(typeof(Mesh)), BlendShape(light));
                 case IconId.RemoveMeshByUVTile:
-                    var tiles = new Color32[Size * Size];
-                    Color32 tile = Gray(light);
-                    for (int y = 0; y < Size; y++)
-                        for (int x = 0; x < Size; x++)
-                            if ((x < 28 || x >= 36) && (y < 28 || y >= 36)) tiles[y * Size + x] = tile;
-                    return MeshRemoval(name, ComponentIcon(typeof(Mesh)), tiles);
                 case IconId.RemoveMeshByMask:
+                    bool uv = id == IconId.RemoveMeshByUVTile;
+                    string icon = uv ? "PositionAsUV1" : "RectMask2D";
+                    var detail = EditorGUIUtility.Load($"Icons/Processed/UnityEngine/UI/{prefix}{icon} Icon.asset") as Texture2D;
+                    if (detail == null) return null;
+                    var pixels = ReadPixels(detail);
+                    if (uv) RemoveUvAxes(pixels);
+                    return MeshRemoval(name, ComponentIcon(typeof(Mesh)), pixels);
                 case IconId.RemoveMeshInBox:
-                    var type = id == IconId.RemoveMeshByMask ? typeof(SpriteMask) : typeof(BoxCollider);
-                    var detail = ComponentIcon(type);
-                    return detail == null ? null : MeshRemoval(name, ComponentIcon(typeof(Mesh)), ReadPixels(detail));
+                    var box = ComponentIcon(typeof(BoxCollider));
+                    return box == null ? null : MeshRemoval(name, ComponentIcon(typeof(Mesh)), ReadPixels(box));
                 default: throw new System.ArgumentOutOfRangeException(nameof(id));
             }
             return source == null ? null : Compose(name, Mark, ReadPixels(source), markSize: Size, badgeSize: 32);
+        }
+
+        private static void RemoveUvAxes(Color32[] pixels)
+        {
+            // PositionAsUV1 has a 20 x 20 checker starting at (8, 8) on Unity's 32 px canvas.
+            const int start = Size / 4;
+            const int end = Size * 7 / 8;
+            const int corner = Size / 8;
+            for (int y = 0; y < Size; y++)
+                for (int x = 0; x < Size; x++)
+                {
+                    int i = y * Size + x;
+                    if (x < start || y < start || x >= end || y >= end)
+                        pixels[i] = default;
+                    // Extend the two filled tiles into the gaps left by the arrowheads.
+                    else if (x < start + corner && y >= Size * 5 / 8)
+                        pixels[i] = pixels[y * Size + start + corner];
+                    else if (y < start + corner && x >= Size * 5 / 8)
+                        pixels[i] = pixels[(start + corner) * Size + x];
+                }
         }
 
         private static Texture2D MeshRemoval(string name, Texture2D mesh, Color32[] qualifier)
