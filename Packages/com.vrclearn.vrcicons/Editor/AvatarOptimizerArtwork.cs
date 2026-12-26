@@ -105,7 +105,7 @@ namespace VRCLearn.VRCIcons
             switch (id)
             {
                 case IconId.MergeSkinnedMesh: source = ComponentIcon(typeof(SkinnedMeshRenderer)); break;
-                case IconId.MergeBone: source = ComponentIcon(typeof(Transform)); break;
+                case IconId.MergeBone:
                 case IconId.MergePhysBone: source = Icons.Preview(IconId.VRCPhysBone, light); break;
                 case IconId.MergeMaterial: source = ComponentIcon(typeof(Material)); break;
                 case IconId.MergeToonLitMaterial: source = ComponentIcon(typeof(Shader)); break;
@@ -127,7 +127,17 @@ namespace VRCLearn.VRCIcons
                     return box == null ? null : MeshRemoval(name, ComponentIcon(typeof(Mesh)), ReadPixels(box));
                 default: throw new System.ArgumentOutOfRangeException(nameof(id));
             }
-            return source == null ? null : Compose(name, Mark, ReadPixels(source), markSize: Size, badgeSize: 32);
+            if (source == null) return null;
+            badge = ReadPixels(source);
+            if (id == IconId.MergeBone) MirrorBone(badge, light);
+            return Compose(name, Mark, badge, markSize: Size, badgeSize: 32);
+        }
+
+        private static void MirrorBone(Color32[] pixels, bool light)
+        {
+            for (int y = 0; y < Size; y++)
+                System.Array.Reverse(pixels, y * Size, Size);
+            Tint(pixels, light);
         }
 
         private static void RemoveUvAxes(Color32[] pixels)
