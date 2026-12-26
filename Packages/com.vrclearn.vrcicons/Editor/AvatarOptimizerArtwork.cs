@@ -30,28 +30,10 @@ namespace VRCLearn.VRCIcons
         };
 
         private const string AvatarOptimizerGuid = "8fa0565c088d4853b5dab83ea71a7123";
-        private const string BlendShapeGuid = "bbaa26bef460422486d3fa9dd3f65746";
-        private const string PencilGuid = "0c364929f7ad4b3898418f587af7826f";
         private const string SnowflakeGuid = "15cb85f0689e4df2b12e6674d0350e47";
         private const string MakeChildrenGuid = "d03d5926e39241fba6d611ce92aadd12";
         private const string EndBoneGuid = "7f9523111fad42108d0b78bd2ca96c78";
         private const string EndpointPositionGuid = "8e32b8b3387544ecb724986c802752d8";
-
-        private static Color32[] LoadArtwork(string guid, Color32? tint = null)
-        {
-            var path = AssetDatabase.GUIDToAssetPath(guid);
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            if (texture == null || !texture.isReadable || texture.width != Size || texture.height != Size)
-                throw new System.InvalidOperationException($"Expected readable {Size}x{Size} artwork: {guid} ({path})");
-
-            var pixels = texture.GetPixels32();
-            if (tint.HasValue)
-                Tint(pixels, tint.Value);
-            else if (QualitySettings.activeColorSpace == ColorSpace.Linear)
-                for (int i = 0; i < pixels.Length; i++)
-                    pixels[i] = ((Color)pixels[i]).linear;
-            return pixels;
-        }
 
         private static Color32[] mark;
         private static Color32[] Mark => mark ??= LoadArtwork(AvatarOptimizerGuid);
@@ -132,13 +114,6 @@ namespace VRCLearn.VRCIcons
             var badge = ReadPixels(source);
             if (id == IconId.MergeBone) MirrorBone(badge, light);
             return Compose(name, Mark, badge, markSize: Size, badgeSize: 32);
-        }
-
-        private static void MirrorBone(Color32[] pixels, bool light)
-        {
-            for (int y = 0; y < Size; y++)
-                System.Array.Reverse(pixels, y * Size, Size);
-            Tint(pixels, light);
         }
 
         private static void RemoveUvAxes(Color32[] pixels)

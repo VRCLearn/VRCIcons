@@ -1,5 +1,4 @@
 // Copyright (c) 2026 VRCLearn. SPDX-License-Identifier: MIT OR Apache-2.0
-using System;
 using UnityEditor;
 using UnityEngine;
 using static VRCLearn.VRCIcons.IconPixels;
@@ -13,11 +12,13 @@ namespace VRCLearn.VRCIcons
             string assetType;
             switch (id)
             {
+                case IconId.ModularAvatarMenuInstallTarget:
                 case IconId.ModularAvatarMenuInstaller:
                 case IconId.ModularAvatarMenuItem:
                 case IconId.ModularAvatarMenuGroup:
                     assetType = "VRCExpressionsMenu";
                     break;
+                case IconId.ModularAvatarSyncParameterSequence:
                 case IconId.ModularAvatarParameters:
                     assetType = "VRCExpressionParameters";
                     break;
@@ -25,7 +26,7 @@ namespace VRCLearn.VRCIcons
                     assetType = "AnimatorController";
                     break;
                 case IconId.ModularAvatarMergeBlendTree:
-                    assetType = "AnimationClip";
+                    assetType = "BlendTree";
                     break;
                 case IconId.ModularAvatarMaterialSetter:
                 case IconId.ModularAvatarMaterialSwap:
@@ -44,18 +45,27 @@ namespace VRCLearn.VRCIcons
                     assetType = "MergeArmature";
                     break;
                 case IconId.ModularAvatarBlendshapeSync:
-                    assetType = "BlendshapeSync";
-                    break;
                 case IconId.ModularAvatarShapeChanger:
-                    assetType = "ShapeChanger";
+                    assetType = "BlendShape";
+                    break;
+                case IconId.ModularAvatarGlobalCollider:
+                    assetType = "GlobalCollider";
+                    break;
+                case IconId.ModularAvatarConvertConstraints:
+                    assetType = "ConstraintPin";
+                    break;
+                case IconId.ModularAvatarRenameVRChatCollisionTags:
+                    assetType = "Pencil";
                     break;
                 default:
                     return original;
             }
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return original;
-            var badge = GetBadge(assetType);
+            var badge = GetBadge(assetType, light);
             var badgePixels = badge != null ? ReadPixels(badge) : SymbolPixels(assetType, light);
             if (badgePixels == null) return original;
+            if (id == IconId.ModularAvatarConvertConstraints) KeepConstraintPin(badgePixels);
+            if (id == IconId.ModularAvatarBoneProxy) MirrorBone(badgePixels, light);
             var icon = Compose("MA_" + assetType, ReadPixels(original), badgePixels);
             return icon != null ? icon : original;
         }
@@ -66,66 +76,56 @@ namespace VRCLearn.VRCIcons
             return string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
-        private static Texture2D GetBadge(string name)
+        private static Texture2D GetBadge(string name, bool light)
         {
-            Type type;
+            string prefix = light ? "" : "d_";
             switch (name)
             {
+                case "BoneProxy": return Icons.Preview(IconId.VRCPhysBone, light);
+                case "GlobalCollider": return Icons.Preview(IconId.VRCPhysBoneCollider, light);
                 // These are the icons assigned to the SDK's Expressions Menu and Parameters types.
                 case "VRCExpressionsMenu":
                     return BadgeAsset("576142c89b11bc84e974b3740e480a63");
                 case "VRCExpressionParameters":
                     return BadgeAsset("b54460437079b5a4fb73ecebc0aef4dc");
-                case "AnimatorController": type = typeof(UnityEditor.Animations.AnimatorController); break;
-                case "AnimationClip": type = typeof(AnimationClip); break;
-                case "Material": type = typeof(Material); break;
-                case "Mesh": type = typeof(Mesh); break;
-                case "GameObject": type = typeof(GameObject); break;
+                case "AnimatorController":
+                case "BlendTree":
+                    return EditorGUIUtility.Load($"Icons/Processed/UnityEditor/Animations/{prefix}{name} Icon.asset") as Texture2D;
+                case "ConstraintPin":
+                    return EditorGUIUtility.Load($"Icons/Processed/UnityEngine/Animations/{prefix}ParentConstraint Icon.asset") as Texture2D;
+                case "Material":
+                case "Mesh":
+                case "GameObject":
+                    return EditorGUIUtility.Load($"Icons/Processed/UnityEngine/{prefix}{name} Icon.asset") as Texture2D;
                 default: return null;
             }
-            return EditorGUIUtility.ObjectContent(null, type).image as Texture2D;
         }
 
         private static Color32[] SymbolPixels(string name, bool light)
         {
+            if (name == "Pencil") return LoadArtwork(PencilGuid, Gray(light));
+            if (name == "BlendShape") return LoadArtwork(BlendShapeGuid, Gray(light));
+            if (name != "MergeArmature") return null;
             var pixels = new Color32[Size * Size];
-            switch (name)
-            {
-                case "BoneProxy":
-                    Circle(pixels, 18, 46, 12, false);
-                    Circle(pixels, 46, 18, 12, false);
-                    Stroke(pixels, 22, 42, 42, 22);
-                    break;
-                case "MergeArmature":
-                    Stroke(pixels, 10, 52, 32, 28);
-                    Stroke(pixels, 54, 52, 32, 28);
-                    Stroke(pixels, 32, 28, 32, 10);
-                    Circle(pixels, 10, 52, 6, true);
-                    Circle(pixels, 54, 52, 6, true);
-                    Circle(pixels, 32, 28, 6, true);
-                    Circle(pixels, 32, 10, 6, true);
-                    break;
-                case "BlendshapeSync":
-                    Stroke(pixels, 8, 44, 54, 44);
-                    Stroke(pixels, 42, 56, 54, 44);
-                    Stroke(pixels, 42, 32, 54, 44);
-                    Stroke(pixels, 10, 20, 56, 20);
-                    Stroke(pixels, 10, 20, 22, 32);
-                    Stroke(pixels, 10, 20, 22, 8);
-                    break;
-                case "ShapeChanger":
-                    for (int row = 0; row < 3; row++)
-                    {
-                        int y = 13 + row * 19;
-                        int x = row == 1 ? 22 : 42;
-                        Stroke(pixels, 7, y, 57, y);
-                        Stroke(pixels, x, y - 7, x, y + 7, 8);
-                    }
-                    break;
-                default: return null;
-            }
+            Stroke(pixels, 10, 52, 32, 28);
+            Stroke(pixels, 54, 52, 32, 28);
+            Stroke(pixels, 32, 28, 32, 10);
+            Circle(pixels, 10, 52, 6, true);
+            Circle(pixels, 54, 52, 6, true);
+            Circle(pixels, 32, 28, 6, true);
+            Circle(pixels, 32, 10, 6, true);
             Tint(pixels, light);
             return pixels;
+        }
+
+        private static void KeepConstraintPin(Color32[] pixels)
+        {
+            // The bottom quarter contains the gray needle. Above it only the pink head belongs to the pin.
+            for (int i = Size * Size / 4; i < pixels.Length; i++)
+            {
+                var c = pixels[i];
+                if (c.r <= c.g || c.b <= c.g) pixels[i] = default;
+            }
         }
     }
 }

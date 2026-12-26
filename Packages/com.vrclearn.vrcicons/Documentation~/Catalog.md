@@ -23,15 +23,20 @@ All properties return a shared UnityEngine.Texture2D or null.
 | `Icons.ModularAvatar.ModularAvatarMenuGroup` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarParameters` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarMergeAnimator` | MA script icon with native badge when available |
-| `Icons.ModularAvatar.ModularAvatarMergeBlendTree` | MA script icon with native badge when available |
+| `Icons.ModularAvatar.ModularAvatarMergeBlendTree` | MA script icon with theme-aware Unity BlendTree badge |
 | `Icons.ModularAvatar.ModularAvatarMaterialSetter` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarMaterialSwap` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarMeshSettings` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarObjectToggle` | MA script icon with native badge when available |
-| `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with custom function badge |
+| `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with mirrored gray PhysBone badge |
 | `Icons.ModularAvatar.ModularAvatarMergeArmature` | MA script icon with custom function badge |
-| `Icons.ModularAvatar.ModularAvatarBlendshapeSync` | MA script icon with custom function badge |
-| `Icons.ModularAvatar.ModularAvatarShapeChanger` | MA script icon with custom function badge |
+| `Icons.ModularAvatar.ModularAvatarBlendshapeSync` | MA script icon with shared BlendShape badge |
+| `Icons.ModularAvatar.ModularAvatarShapeChanger` | MA script icon with shared BlendShape badge |
+| `Icons.ModularAvatar.ModularAvatarMenuInstallTarget` | MA script icon with VRC Expressions Menu badge |
+| `Icons.ModularAvatar.ModularAvatarSyncParameterSequence` | MA script icon with VRC Expression Parameters badge |
+| `Icons.ModularAvatar.ModularAvatarConvertConstraints` | MA script icon with Unity ParentConstraint pin only |
+| `Icons.ModularAvatar.ModularAvatarGlobalCollider` | MA script icon with VRC PhysBone Collider badge |
+| `Icons.ModularAvatar.ModularAvatarRenameVRChatCollisionTags` | MA script icon with shared pencil badge |
 | `Icons.AvatarOptimizer.TraceAndOptimize` | Centered AAO mark |
 | `Icons.AvatarOptimizer.MergeSkinnedMesh` | AAO mark + Unity `SkinnedMeshRenderer` |
 | `Icons.AvatarOptimizer.MergeBone` | AAO mark + horizontally mirrored, theme-gray `VRCPhysBone` |

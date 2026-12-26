@@ -46,6 +46,11 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarMergeArmature, "nadena.dev.modular_avatar.core.ModularAvatarMergeArmature, nadena.dev.modular-avatar.core");
             Register(IconId.ModularAvatarBlendshapeSync, "nadena.dev.modular_avatar.core.ModularAvatarBlendshapeSync, nadena.dev.modular-avatar.core");
             Register(IconId.ModularAvatarShapeChanger, "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger, nadena.dev.modular-avatar.core");
+            Register(IconId.ModularAvatarMenuInstallTarget, "nadena.dev.modular_avatar.core.ModularAvatarMenuInstallTarget, nadena.dev.modular-avatar.core");
+            Register(IconId.ModularAvatarSyncParameterSequence, "nadena.dev.modular_avatar.core.ModularAvatarSyncParameterSequence, nadena.dev.modular-avatar.core");
+            Register(IconId.ModularAvatarConvertConstraints, "nadena.dev.modular_avatar.core.ModularAvatarConvertConstraints, nadena.dev.modular-avatar.core");
+            Register(IconId.ModularAvatarGlobalCollider, "nadena.dev.modular_avatar.core.ModularAvatarGlobalCollider, nadena.dev.modular-avatar.core");
+            Register(IconId.ModularAvatarRenameVRChatCollisionTags, "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags, nadena.dev.modular-avatar.core");
             foreach (var id in AvatarOptimizerArtwork.Labels.Keys)
                 Register(id, $"Anatawa12.AvatarOptimizer.{id}, com.anatawa12.avatar-optimizer.runtime");
         }
@@ -92,6 +97,11 @@ namespace VRCLearn.VRCIcons
             public static Texture2D ModularAvatarMergeArmature => Get(IconId.ModularAvatarMergeArmature);
             public static Texture2D ModularAvatarBlendshapeSync => Get(IconId.ModularAvatarBlendshapeSync);
             public static Texture2D ModularAvatarShapeChanger => Get(IconId.ModularAvatarShapeChanger);
+            public static Texture2D ModularAvatarMenuInstallTarget => Get(IconId.ModularAvatarMenuInstallTarget);
+            public static Texture2D ModularAvatarSyncParameterSequence => Get(IconId.ModularAvatarSyncParameterSequence);
+            public static Texture2D ModularAvatarConvertConstraints => Get(IconId.ModularAvatarConvertConstraints);
+            public static Texture2D ModularAvatarGlobalCollider => Get(IconId.ModularAvatarGlobalCollider);
+            public static Texture2D ModularAvatarRenameVRChatCollisionTags => Get(IconId.ModularAvatarRenameVRChatCollisionTags);
         }
 
         public static class AvatarOptimizer
@@ -220,6 +230,32 @@ namespace VRCLearn.VRCIcons
         {
             AssemblyReloadEvents.beforeAssemblyReload += Clear;
             EditorApplication.quitting += Clear;
+        }
+
+        internal const string BlendShapeGuid = "bbaa26bef460422486d3fa9dd3f65746";
+        internal const string PencilGuid = "0c364929f7ad4b3898418f587af7826f";
+
+        internal static Color32[] LoadArtwork(string guid, Color32? tint = null)
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (texture == null || !texture.isReadable || texture.width != Size || texture.height != Size)
+                throw new System.InvalidOperationException($"Expected readable {Size}x{Size} artwork: {guid} ({path})");
+
+            var pixels = texture.GetPixels32();
+            if (tint.HasValue)
+                Tint(pixels, tint.Value);
+            else if (QualitySettings.activeColorSpace == ColorSpace.Linear)
+                for (int i = 0; i < pixels.Length; i++)
+                    pixels[i] = ((Color)pixels[i]).linear;
+            return pixels;
+        }
+
+        internal static void MirrorBone(Color32[] pixels, bool light)
+        {
+            for (int y = 0; y < Size; y++)
+                System.Array.Reverse(pixels, y * Size, Size);
+            Tint(pixels, light);
         }
 
         internal static Color32 Gray(bool light)
