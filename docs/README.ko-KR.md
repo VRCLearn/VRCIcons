@@ -94,6 +94,9 @@ static class ComponentLabels
     public static GUIContent Merge() =>
         new GUIContent("Merge animator", Icons.ModularAvatar.ModularAvatarMergeAnimator);
 
+    public static GUIContent Optimize() =>
+        new GUIContent("AAO Trace And Optimize", Icons.AvatarOptimizer.TraceAndOptimize);
+
     public static Texture2D Find(Component component) =>
         Icons.TryGet(component, out var icon) ? icon : null;
 }
@@ -116,7 +119,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>아이콘 출처 및 캐시</summary>
 
-VRChat 컴포넌트 6종은 스크립트 아이콘을 우선 사용하며 없으면 내장 PNG를 사용합니다. 제약 아이콘은 Unity 이미지에 핀을 합성하므로 그래픽 장치가 필요합니다. Modular Avatar 배지는 원본 텍스처 또는 자체 디자인을 사용합니다.
+VRChat 컴포넌트 6종은 스크립트 아이콘을 우선 사용하며 없으면 내장 PNG를 사용합니다. 제약 아이콘은 Unity 이미지에 핀을 합성하므로 그래픽 장치가 필요합니다. Modular Avatar 배지는 원본 텍스처 또는 자체 디자인을 사용합니다. AAO는 공통 로고에 Unity 아이콘이나 VRCIcons의 PhysBone 아이콘을 조합합니다.
 
 텍스처는 필요할 때 불러오며 도메인을 다시 로드할 때까지 메모리에 보관합니다. 디스크 캐시를 만들거나 인스펙터, 스크립트, 컴포넌트, 에셋을 변경하지 않습니다.
 

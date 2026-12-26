@@ -88,6 +88,9 @@ static class ComponentLabels
     public static GUIContent Merge() =>
         new GUIContent("Merge animator", Icons.ModularAvatar.ModularAvatarMergeAnimator);
 
+    public static GUIContent Optimize() =>
+        new GUIContent("AAO Trace And Optimize", Icons.AvatarOptimizer.TraceAndOptimize);
+
     public static Texture2D Find(Component component) =>
         Icons.TryGet(component, out var icon) ? icon : null;
 }
@@ -110,7 +113,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>Icon sources and caching</summary>
 
-Six VRChat components prefer the icon assigned to their script and use a bundled PNG if needed. Constraint icons combine Unity artwork with a pin and require a graphics device. Modular Avatar badges use native textures or custom designs.
+Six VRChat components prefer the icon assigned to their script and use a bundled PNG if needed. Constraint icons combine Unity artwork with a pin and require a graphics device. Modular Avatar badges use native textures or custom designs. AAO pairs a shared mark with Unity icons or the VRCIcons PhysBone icon.
 
 Textures load on demand and stay in memory until a domain reload. VRCIcons writes no disk cache and leaves the Inspector, scripts, components and assets unchanged.
 

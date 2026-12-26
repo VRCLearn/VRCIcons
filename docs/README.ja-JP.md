@@ -94,6 +94,9 @@ static class ComponentLabels
     public static GUIContent Merge() =>
         new GUIContent("Merge animator", Icons.ModularAvatar.ModularAvatarMergeAnimator);
 
+    public static GUIContent Optimize() =>
+        new GUIContent("AAO Trace And Optimize", Icons.AvatarOptimizer.TraceAndOptimize);
+
     public static Texture2D Find(Component component) =>
         Icons.TryGet(component, out var icon) ? icon : null;
 }
@@ -116,7 +119,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>アイコンの出典とキャッシュ</summary>
 
-VRChat の 6 種のコンポーネントはスクリプトのアイコンを優先し、ない場合は同梱 PNG を使います。制約アイコンは Unity の画像にピンを重ねるため、グラフィックスデバイスが必要です。Modular Avatar のバッジは元のテクスチャか独自の図案を使います。
+VRChat の 6 種のコンポーネントはスクリプトのアイコンを優先し、ない場合は同梱 PNG を使います。制約アイコンは Unity の画像にピンを重ねるため、グラフィックスデバイスが必要です。Modular Avatar のバッジは元のテクスチャか独自の図案を使います。 AAO は共通のマークに Unity のアイコンまたは VRCIcons の PhysBone アイコンを重ねます。
 
 テクスチャは必要なときに読み込み、ドメインの再読み込みまでメモリに保持します。ディスクキャッシュを作成せず、インスペクター、スクリプト、コンポーネント、アセットは変更しません。
 

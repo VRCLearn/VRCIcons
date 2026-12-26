@@ -32,3 +32,20 @@ All properties return a shared UnityEngine.Texture2D or null.
 | `Icons.ModularAvatar.ModularAvatarMergeArmature` | MA script icon with custom function badge |
 | `Icons.ModularAvatar.ModularAvatarBlendshapeSync` | MA script icon with custom function badge |
 | `Icons.ModularAvatar.ModularAvatarShapeChanger` | MA script icon with custom function badge |
+| `Icons.AvatarOptimizer.TraceAndOptimize` | Centered AAO mark |
+| `Icons.AvatarOptimizer.MergeSkinnedMesh` | AAO mark + Unity `SkinnedMeshRenderer` |
+| `Icons.AvatarOptimizer.MergeBone` | AAO mark + Unity `Transform` |
+| `Icons.AvatarOptimizer.MergePhysBone` | AAO mark + VRCIcons `VRCPhysBone` |
+| `Icons.AvatarOptimizer.MergeMaterial` | AAO mark + Unity `Material` |
+| `Icons.AvatarOptimizer.MergeToonLitMaterial` | AAO mark + Unity `Shader` |
+| `Icons.AvatarOptimizer.RemoveMeshByBlendShape` | AAO mark + Unity mesh and shared blend shape symbol |
+| `Icons.AvatarOptimizer.RemoveMeshByMask` | AAO mark + Unity mesh and sprite mask |
+| `Icons.AvatarOptimizer.RemoveMeshByUVTile` | AAO mark + Unity mesh and UV tiles |
+| `Icons.AvatarOptimizer.RemoveMeshInBox` | AAO mark + Unity mesh and box collider |
+| `Icons.AvatarOptimizer.RemoveZeroSizedPolygon` | AAO mark + Unity `PolygonCollider2D` |
+| `Icons.AvatarOptimizer.FreezeBlendShape` | AAO mark + shared blend shape symbol and snowflake |
+| `Icons.AvatarOptimizer.RenameBlendShape` | AAO mark + shared blend shape symbol and pencil |
+| `Icons.AvatarOptimizer.MakeChildren` | AAO mark + parent and child nodes |
+| `Icons.AvatarOptimizer.MaxTextureSize` | AAO mark + Unity `Texture` |
+| `Icons.AvatarOptimizer.ClearEndpointPosition` | AAO mark + solid end bone |
+| `Icons.AvatarOptimizer.ReplaceEndBoneWithEndpointPosition` | AAO mark + hollow endpoint |

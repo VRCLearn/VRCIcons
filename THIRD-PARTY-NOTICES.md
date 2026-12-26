@@ -5,7 +5,7 @@ packages. The distribution does not include the original third-party textures.
 
 | Source | Use | Terms to consult |
 | --- | --- | --- |
-| Unity Editor | Constraint icons with a tinted pin and built-in asset or object badges | [Unity terms](https://unity.com/legal) applicable to the installed editor |
+| Unity Editor | Constraint icons with a tinted pin and built-in asset, component and toolbar icons for MA and AAO badges | [Unity terms](https://unity.com/legal) applicable to the installed editor |
 | VRChat SDK | Assigned script icons, Expressions Menu and Expression Parameters badges | [VRChat SDK license](https://hello.vrchat.com/legal/sdk) and applicable folder license files |
 | Modular Avatar | Component script icons used as the base of composites | [Modular Avatar repository](https://github.com/bdunderscore/modular-avatar) and notices for the installed version |
 

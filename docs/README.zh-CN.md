@@ -94,6 +94,9 @@ static class ComponentLabels
     public static GUIContent Merge() =>
         new GUIContent("Merge animator", Icons.ModularAvatar.ModularAvatarMergeAnimator);
 
+    public static GUIContent Optimize() =>
+        new GUIContent("AAO Trace And Optimize", Icons.AvatarOptimizer.TraceAndOptimize);
+
     public static Texture2D Find(Component component) =>
         Icons.TryGet(component, out var icon) ? icon : null;
 }
@@ -116,7 +119,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>图标来源与缓存</summary>
 
-六种 VRChat 组件优先使用脚本图标，未指定时使用内置 PNG。约束图标在 Unity 图标上叠加图钉，合成需要图形设备。Modular Avatar 徽章使用原生纹理或原创设计。
+六种 VRChat 组件优先使用脚本图标，未指定时使用内置 PNG。约束图标在 Unity 图标上叠加图钉，合成需要图形设备。Modular Avatar 徽章使用原生纹理或原创设计。 AAO 共用一个主标，右下角搭配 Unity 图标或 VRCIcons 的 PhysBone 图标。
 
 纹理按需加载，缓存在内存中，直到域重载。VRCIcons 不写入磁盘缓存，也不修改检查器、脚本、组件或资源。
 
