@@ -141,9 +141,12 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ### Original artwork
 
+Edit the [SVG sources](Artwork/src) and [export the PNGs](Artwork/README.md) before packaging.
+The Unity package uses the exported textures without any SVG tooling.
+
 VRCLearn applies [CC0 1.0 Universal](https://github.com/VRCLearn/VRCIcons/blob/main/Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt) to its rights in
 
-- all original graphic assets under `Icons/`, including its subdirectories
+- all original graphic assets under `Artwork/src/` and `Icons/`, including its subdirectories
 - original graphic designs drawn programmatically by VRCIcons, including standalone badges
 
 You may reuse these graphics without attribution, including in commercial projects.
