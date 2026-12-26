@@ -74,6 +74,23 @@ namespace HierarchyDecoratorCI
                         !t.IsAbstract && t.BaseType?.FullName == "VRC.SDKBase.VRC_MirrorReflection");
                     types = new[] { "VRC.SDK3.Components.VRCSceneDescriptor", mirror.FullName, "VRC.Core.PipelineManager" };
                 }
+                if (!world && Type.GetType("Anatawa12.AvatarOptimizer.TraceAndOptimize, com.anatawa12.avatar-optimizer.runtime") != null)
+                {
+                    var properties = typeof(VRCLearn.VRCIcons.Icons.AvatarOptimizer).GetProperties(Flags);
+                    if (properties.Length != 17) throw new InvalidOperationException("Unexpected AAO catalog size.");
+                    foreach (var property in properties)
+                    {
+                        var type = Type.GetType("Anatawa12.AvatarOptimizer." + property.Name +
+                            ", com.anatawa12.avatar-optimizer.runtime", true);
+                        var icon = property.GetValue(null) as Texture2D;
+                        var provider = EditorType("ComponentIconProviders").GetMethod("Get", Flags)
+                            .Invoke(null, new object[] { type });
+                        if (icon == null || !ReferenceEquals(icon, provider) ||
+                            !ReferenceEquals(icon, VRCLearn.VRCIcons.Icons.Get(type)))
+                            throw new InvalidOperationException("Lookup mismatch for " + property.Name);
+                        log.Add("PASS AAO " + property.Name);
+                    }
+                }
                 foreach (string name in types)
                 {
                     Type type = AppDomain.CurrentDomain.GetAssemblies()

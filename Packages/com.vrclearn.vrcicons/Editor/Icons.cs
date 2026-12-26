@@ -46,6 +46,8 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarMergeArmature, "nadena.dev.modular_avatar.core.ModularAvatarMergeArmature, nadena.dev.modular-avatar.core");
             Register(IconId.ModularAvatarBlendshapeSync, "nadena.dev.modular_avatar.core.ModularAvatarBlendshapeSync, nadena.dev.modular-avatar.core");
             Register(IconId.ModularAvatarShapeChanger, "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger, nadena.dev.modular-avatar.core");
+            foreach (var id in AvatarOptimizerArtwork.Labels.Keys)
+                Register(id, $"Anatawa12.AvatarOptimizer.{id}, com.anatawa12.avatar-optimizer.runtime");
         }
 
         private static void Register(IconId id, string qualifiedName)
@@ -90,6 +92,27 @@ namespace VRCLearn.VRCIcons
             public static Texture2D ModularAvatarMergeArmature => Get(IconId.ModularAvatarMergeArmature);
             public static Texture2D ModularAvatarBlendshapeSync => Get(IconId.ModularAvatarBlendshapeSync);
             public static Texture2D ModularAvatarShapeChanger => Get(IconId.ModularAvatarShapeChanger);
+        }
+
+        public static class AvatarOptimizer
+        {
+            public static Texture2D TraceAndOptimize => Get(IconId.TraceAndOptimize);
+            public static Texture2D MergeSkinnedMesh => Get(IconId.MergeSkinnedMesh);
+            public static Texture2D MergeBone => Get(IconId.MergeBone);
+            public static Texture2D MergePhysBone => Get(IconId.MergePhysBone);
+            public static Texture2D MergeMaterial => Get(IconId.MergeMaterial);
+            public static Texture2D MergeToonLitMaterial => Get(IconId.MergeToonLitMaterial);
+            public static Texture2D RemoveMeshByBlendShape => Get(IconId.RemoveMeshByBlendShape);
+            public static Texture2D RemoveMeshByMask => Get(IconId.RemoveMeshByMask);
+            public static Texture2D RemoveMeshByUVTile => Get(IconId.RemoveMeshByUVTile);
+            public static Texture2D RemoveMeshInBox => Get(IconId.RemoveMeshInBox);
+            public static Texture2D RemoveZeroSizedPolygon => Get(IconId.RemoveZeroSizedPolygon);
+            public static Texture2D FreezeBlendShape => Get(IconId.FreezeBlendShape);
+            public static Texture2D RenameBlendShape => Get(IconId.RenameBlendShape);
+            public static Texture2D MakeChildren => Get(IconId.MakeChildren);
+            public static Texture2D MaxTextureSize => Get(IconId.MaxTextureSize);
+            public static Texture2D ClearEndpointPosition => Get(IconId.ClearEndpointPosition);
+            public static Texture2D ReplaceEndBoneWithEndpointPosition => Get(IconId.ReplaceEndBoneWithEndpointPosition);
         }
 
         public static Texture2D Get(Component component) => component != null ? Get(component.GetType()) : null;
@@ -156,6 +179,7 @@ namespace VRCLearn.VRCIcons
 
         private static Texture2D Load(IconId id, Type type, bool light)
         {
+            if (AvatarOptimizerArtwork.Labels.ContainsKey(id)) return AvatarOptimizerArtwork.Get(id, light);
             if (id == IconId.PipelineManager) return IconPixels.PipelineManager();
             if (type == null) return BundledPreview(id, light);
             switch (id)
@@ -337,6 +361,72 @@ namespace VRCLearn.VRCIcons
             byte alpha = (byte)Mathf.RoundToInt(Mathf.Clamp01(coverage) * 255);
             if (alpha <= pixels[y * Size + x].a) return;
             pixels[y * Size + x].a = alpha;
+        }
+
+        private static readonly Color32[] DarkShape = ShapeLayers(false);
+        private static readonly Color32[] LightShape = ShapeLayers(true);
+
+        internal static Color32[] BlendShape(bool light) => light ? LightShape : DarkShape;
+
+        private static Color32[] ShapeLayers(bool light)
+        {
+            Color ink = Gray(light);
+            var pixels = new Color32[Size * Size];
+            // Work on a 16-unit grid. The key sits one unit above and right of center.
+            const float scale = Size / 16f;
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                float x = (i % Size + 0.5f) / scale - 8f;
+                float y = (i / Size + 0.5f) / scale - 8f;
+                float outline = Mathf.Abs(ShapeDistance(x, y, 6.5f, 4.75f, 1f));
+                // The half-unit coverage expansion below brings the key radius to 0.625.
+                float key = ShapeDistance(x - 1f, y - 1f, 3.5f, 2f, 0.125f);
+                // Full opacity on both shapes, with coverage only at the edges.
+                ink.a = Mathf.Clamp01(0.5f + scale * (0.5f - Mathf.Min(outline, key)));
+                pixels[i] = ink;
+            }
+            return pixels;
+        }
+
+        private static float ShapeDistance(float x, float y, float halfSize, float cut, float radius)
+        {
+            // Inset each edge by the same distance before rounding, including the 45-degree cuts.
+            halfSize -= radius;
+            cut -= (2f - Mathf.Sqrt(2f)) * radius;
+
+            // Fold both clipped corners onto the same diagonal segment.
+            float limit = 2f * halfSize - cut;
+            float diagonal = Mathf.Abs(x - y) - limit;
+            float box = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y)) - halfSize;
+            if (box <= 0f && diagonal <= 0f) return Mathf.Max(box, diagonal * 0.70710678f) - radius;
+
+            float dx = x - Mathf.Clamp(x, -halfSize, halfSize);
+            float dy = y - Mathf.Clamp(y, -halfSize, halfSize);
+            if (Mathf.Abs((x - dx) - (y - dy)) <= limit) return Mathf.Sqrt(dx * dx + dy * dy) - radius;
+
+            float beyondEnd = Mathf.Max(0f, Mathf.Abs(x + y) - cut);
+            return Mathf.Sqrt(0.5f * (diagonal * diagonal + beyondEnd * beyondEnd)) - radius;
+        }
+
+        // Keep both symbols at the same scale, in separate cells below the package mark.
+        internal static Texture2D ComposePair(string name, Color32[] mark, Rect markRect,
+            Color32[] left, Color32[] right)
+        {
+            var first = BadgeRect(left, 28);
+            var second = BadgeRect(right, 28);
+            if (first.width <= 0 || second.width <= 0) return null;
+            first.position += new Vector2(-34, 2);
+            second.position += new Vector2(-2, 2);
+            var pixels = new Color[Size * Size];
+            for (int y = 0; y < Size; y++)
+                for (int x = 0; x < Size; x++)
+                {
+                    if (y >= Size / 2)
+                        pixels[y * Size + x] = Sample(mark, markRect, x, y);
+                    else
+                        pixels[y * Size + x] = x < Size / 2 ? Sample(left, first, x, y) : Sample(right, second, x, y);
+                }
+            return Create(name, pixels);
         }
 
         internal static Texture2D Compose(string name, Color32[] mainPixels, Color32[] badgePixels,

@@ -9,7 +9,7 @@ namespace VRCLearn.VRCIcons
     internal sealed class IconBrowser : EditorWindow
     {
         private static readonly IconId[] Entries = (IconId[])Enum.GetValues(typeof(IconId));
-        private static readonly string[] Groups = { "All", "Avatars", "Worlds", "Dynamics", "Constraints", "Modular Avatar", "Shared" };
+        private static readonly string[] Groups = { "All", "Avatars", "Worlds", "Dynamics", "Constraints", "Modular Avatar", "Shared", "AAO" };
         private static readonly string[] Sizes = { "16", "32", "64" };
         private readonly Dictionary<IconId, string> labels = new Dictionary<IconId, string>();
         private Vector2 scroll;
@@ -29,6 +29,7 @@ namespace VRCLearn.VRCIcons
 
         private static int Category(IconId id)
         {
+            if (AvatarOptimizerArtwork.Labels.ContainsKey(id)) return 7;
             switch (id)
             {
                 case IconId.VRCAvatarDescriptor: return 1;
@@ -46,6 +47,7 @@ namespace VRCLearn.VRCIcons
         private string DisplayName(IconId id)
         {
             if (labels.TryGetValue(id, out var label)) return label;
+            if (AvatarOptimizerArtwork.Labels.TryGetValue(id, out label)) return label;
             var type = Icons.ComponentType(id);
             var menu = type == null ? null : Attribute.GetCustomAttribute(type, typeof(AddComponentMenu)) as AddComponentMenu;
             string path = menu?.componentMenu;
@@ -87,7 +89,7 @@ namespace VRCLearn.VRCIcons
                 bool shared = category == 6;
                 if (group != 0 && group != category && !(shared && (group == 1 || group == 2))) continue;
                 string label = DisplayName(id);
-                string provider = category == 5 ? "ModularAvatar" : "VRChat";
+                string provider = category == 7 ? "AvatarOptimizer" : category == 5 ? "ModularAvatar" : "VRChat";
                 string categoryName = shared ? "Avatars & Worlds" : Groups[category];
                 if ((key + " " + label + " " + categoryName + " " + provider).Replace(" ", "")
                     .IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
