@@ -16,11 +16,12 @@ namespace VRCLearn.VRCIcons
             EditorApplication.quitting += ClearConstraintIcons;
         }
 
-        internal static Texture2D Get(string name)
+        internal static Texture2D Get(string name, bool light)
         {
             // Icon recoloring requires a graphics context; headless runs keep the existing icon path.
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
-            var source = EditorGUIUtility.IconContent(name).image as Texture2D;
+            string prefix = light ? "" : "d_";
+            var source = EditorGUIUtility.Load($"Icons/Processed/UnityEngine/Animations/{prefix}{name} Icon.asset") as Texture2D;
             if (source == null) return null;
             Texture2D icon;
             if (ConstraintIcons.TryGetValue(source, out icon) && icon != null) return icon;
@@ -46,7 +47,7 @@ namespace VRCLearn.VRCIcons
                 }
                 icon.SetPixels32(pixels);
                 icon.Apply(false, true);
-                icon.name = "VRC" + name.Replace(" Icon", "");
+                icon.name = "VRC" + name;
                 icon.hideFlags = HideFlags.HideAndDontSave;
                 icon.filterMode = source.filterMode;
                 icon.wrapMode = TextureWrapMode.Clamp;

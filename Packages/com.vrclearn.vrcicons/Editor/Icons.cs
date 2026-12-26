@@ -196,12 +196,12 @@ namespace VRCLearn.VRCIcons
             if (type == null) return BundledPreview(id, light);
             switch (id)
             {
-                case IconId.VRCAimConstraint: return ConstraintArtwork.Get("AimConstraint Icon");
-                case IconId.VRCLookAtConstraint: return ConstraintArtwork.Get("LookAtConstraint Icon");
-                case IconId.VRCParentConstraint: return ConstraintArtwork.Get("ParentConstraint Icon");
-                case IconId.VRCPositionConstraint: return ConstraintArtwork.Get("PositionConstraint Icon");
-                case IconId.VRCRotationConstraint: return ConstraintArtwork.Get("RotationConstraint Icon");
-                case IconId.VRCScaleConstraint: return ConstraintArtwork.Get("ScaleConstraint Icon");
+                case IconId.VRCAimConstraint: return ConstraintArtwork.Get("AimConstraint", light);
+                case IconId.VRCLookAtConstraint: return ConstraintArtwork.Get("LookAtConstraint", light);
+                case IconId.VRCParentConstraint: return ConstraintArtwork.Get("ParentConstraint", light);
+                case IconId.VRCPositionConstraint: return ConstraintArtwork.Get("PositionConstraint", light);
+                case IconId.VRCRotationConstraint: return ConstraintArtwork.Get("RotationConstraint", light);
+                case IconId.VRCScaleConstraint: return ConstraintArtwork.Get("ScaleConstraint", light);
             }
 
             var original = ScriptIcon(type);
