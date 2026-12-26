@@ -6,7 +6,7 @@
   <strong>English</strong> &nbsp; · &nbsp; <a href="docs/README.ja-JP.md">日本語</a> &nbsp; · &nbsp; <a href="docs/README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="docs/README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="docs/README.zh-TW.md">繁體中文</a>
 </p>
 
-<h1 align="center"><img src="docs/assets/demos/en-US/overview.svg" width="100%" alt="VRCIcons · VRChat and Modular Avatar icons for the Unity Editor and C#."></h1>
+<h1 align="center"><img src="docs/assets/demos/en-US/overview.svg" width="100%" alt="VRCIcons · VRChat, Modular Avatar and Avatar Optimizer icons for the Unity Editor and C#."></h1>
 
 <p align="center">
   <a href="https://vrclearn.github.io/VRCIcons/"><img src="docs/assets/buttons/en-US/vpm.svg" alt="Install with VPM"></a>
@@ -113,7 +113,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>Icon sources and caching</summary>
 
-Six VRChat components prefer the icon assigned to their script and use a bundled PNG if needed. Constraint icons combine Unity artwork with a pin and require a graphics device. Modular Avatar badges use native textures or custom designs. AAO pairs a shared mark with Unity icons or the VRCIcons PhysBone icon.
+Seven VRChat components prefer the icon assigned to their script and use a bundled PNG if needed. Constraint icons combine Unity artwork with a pin and require a graphics device. Modular Avatar badges use native textures or custom designs. AAO pairs a shared mark with Unity icons or the VRCIcons PhysBone icon.
 
 Textures load on demand and stay in memory until a domain reload. VRCIcons writes no disk cache and leaves the Inspector, scripts, components and assets unchanged.
 

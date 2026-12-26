@@ -4,13 +4,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
 ### Added
 
 - Add 17 theme-aware Avatar Optimizer icons, an AAO browser filter and `Icons.AvatarOptimizer` properties.
 - Show Pipeline Manager in both Avatars and Worlds with an ID card icon and expose `Icons.VRChat.PipelineManager`.
 - Add a theme-aware globe for VRC Scene Descriptor in the Worlds category and expose `Icons.VRChat.VRCSceneDescriptor`.
+- Add Modular Avatar icons for Menu Install Target, Sync Parameter Sequence, Convert Constraints, Global Collider and Rename VRChat Collision Tags. The catalog now covers 50 components.
+
+### Changed
+
+- Use the native Blend Tree badge, mirrored bone and shared blend shape artwork for Modular Avatar.
+- Maintain original icons as editable SVGs and export PNGs for Unity without adding package dependencies.
 
 ### Fixed
+
+- Match Modular Avatar badges and VRChat constraint bodies to the selected preview theme while keeping constraint pins teal.
 
 - Show bundled icon previews, including Mirror Reflection, when the corresponding component is unavailable.
 
@@ -31,6 +41,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 Choose MIT or Apache-2.0 for the code. Original artwork is available under CC0-1.0. Third-party textures retain their own terms.
 
-[Unreleased]: https://github.com/VRCLearn/VRCIcons/compare/1.0.1...HEAD
+[Unreleased]: https://github.com/VRCLearn/VRCIcons/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/VRCLearn/VRCIcons/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/VRCLearn/VRCIcons/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/VRCLearn/VRCIcons/releases/tag/1.0.0

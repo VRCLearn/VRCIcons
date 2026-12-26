@@ -6,7 +6,7 @@
   <a href="../README.md">English</a> &nbsp; · &nbsp; <a href="README.ja-JP.md">日本語</a> &nbsp; · &nbsp; <strong>한국어</strong> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-<h1 align="center"><img src="assets/demos/ko-KR/overview.svg" width="100%" alt="VRCIcons · VRChat 및 Modular Avatar 아이콘 Unity 에디터에서 검색하고 C#에서 사용"></h1>
+<h1 align="center"><img src="assets/demos/ko-KR/overview.svg" width="100%" alt="VRCIcons · VRChat, Modular Avatar 및 Avatar Optimizer 아이콘 Unity 에디터에서 검색하고 C#에서 사용"></h1>
 
 <p align="center">
   <a href="https://vrclearn.github.io/VRCIcons/"><img src="assets/buttons/ko-KR/vpm.svg" alt="VPM으로 설치"></a>
@@ -119,7 +119,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>아이콘 출처 및 캐시</summary>
 
-VRChat 컴포넌트 6종은 스크립트 아이콘을 우선 사용하며 없으면 내장 PNG를 사용합니다. 제약 아이콘은 Unity 이미지에 핀을 합성하므로 그래픽 장치가 필요합니다. Modular Avatar 배지는 원본 텍스처 또는 자체 디자인을 사용합니다. AAO는 공통 로고에 Unity 아이콘이나 VRCIcons의 PhysBone 아이콘을 조합합니다.
+VRChat 컴포넌트 7종은 스크립트 아이콘을 우선 사용하며 없으면 내장 PNG를 사용합니다. 제약 아이콘은 Unity 이미지에 핀을 합성하므로 그래픽 장치가 필요합니다. Modular Avatar 배지는 원본 텍스처 또는 자체 디자인을 사용합니다. AAO는 공통 로고에 Unity 아이콘이나 VRCIcons의 PhysBone 아이콘을 조합합니다.
 
 텍스처는 필요할 때 불러오며 도메인을 다시 로드할 때까지 메모리에 보관합니다. 디스크 캐시를 만들거나 인스펙터, 스크립트, 컴포넌트, 에셋을 변경하지 않습니다.
 

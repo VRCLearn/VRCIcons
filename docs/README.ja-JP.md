@@ -6,7 +6,7 @@
   <a href="../README.md">English</a> &nbsp; · &nbsp; <strong>日本語</strong> &nbsp; · &nbsp; <a href="README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-<h1 align="center"><img src="assets/demos/ja-JP/overview.svg" width="100%" alt="VRCIcons · VRChat と Modular Avatar のアイコン Unity エディターで検索して C# で利用"></h1>
+<h1 align="center"><img src="assets/demos/ja-JP/overview.svg" width="100%" alt="VRCIcons · VRChat、Modular Avatar、Avatar Optimizer のアイコン Unity エディターで検索して C# で利用"></h1>
 
 <p align="center">
   <a href="https://vrclearn.github.io/VRCIcons/"><img src="assets/buttons/ja-JP/vpm.svg" alt="VPM でインストール"></a>
@@ -119,7 +119,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>アイコンの出典とキャッシュ</summary>
 
-VRChat の 6 種のコンポーネントはスクリプトのアイコンを優先し、ない場合は同梱 PNG を使います。制約アイコンは Unity の画像にピンを重ねるため、グラフィックスデバイスが必要です。Modular Avatar のバッジは元のテクスチャか独自の図案を使います。 AAO は共通のマークに Unity のアイコンまたは VRCIcons の PhysBone アイコンを重ねます。
+VRChat の 7 種のコンポーネントはスクリプトのアイコンを優先し、ない場合は同梱 PNG を使います。制約アイコンは Unity の画像にピンを重ねるため、グラフィックスデバイスが必要です。Modular Avatar のバッジは元のテクスチャか独自の図案を使います。 AAO は共通のマークに Unity のアイコンまたは VRCIcons の PhysBone アイコンを重ねます。
 
 テクスチャは必要なときに読み込み、ドメインの再読み込みまでメモリに保持します。ディスクキャッシュを作成せず、インスペクター、スクリプト、コンポーネント、アセットは変更しません。
 

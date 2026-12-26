@@ -6,7 +6,7 @@
   <a href="../README.md">English</a> &nbsp; · &nbsp; <a href="README.ja-JP.md">日本語</a> &nbsp; · &nbsp; <a href="README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <strong>繁體中文</strong>
 </p>
 
-<h1 align="center"><img src="assets/demos/zh-TW/overview.svg" width="100%" alt="VRCIcons · VRChat 與 Modular Avatar 圖示 在 Unity 中搜尋，在 C# 中使用"></h1>
+<h1 align="center"><img src="assets/demos/zh-TW/overview.svg" width="100%" alt="VRCIcons · VRChat、Modular Avatar 與 Avatar Optimizer 圖示 在 Unity 中搜尋，在 C# 中使用"></h1>
 
 <p align="center">
   <a href="https://vrclearn.github.io/VRCIcons/"><img src="assets/buttons/zh-TW/vpm.svg" alt="透過 VPM 安裝"></a>
@@ -119,7 +119,7 @@ static UnityEngine.Texture2D FindAimIcon()
 <details>
 <summary>圖示來源與快取</summary>
 
-六種 VRChat 元件優先使用指令碼圖示，未指定時使用內建 PNG。約束圖示在 Unity 圖示上疊加圖釘，合成需要圖形裝置。Modular Avatar 徽章使用原生紋理或原創設計。 AAO 共用一個主標，右下角搭配 Unity 圖示或 VRCIcons 的 PhysBone 圖示。
+七種 VRChat 元件優先使用指令碼圖示，未指定時使用內建 PNG。約束圖示在 Unity 圖示上疊加圖釘，合成需要圖形裝置。Modular Avatar 徽章使用原生紋理或原創設計。 AAO 共用一個主標，右下角搭配 Unity 圖示或 VRCIcons 的 PhysBone 圖示。
 
 紋理按需載入，快取於記憶體中，直到網域重新載入。VRCIcons 不寫入磁碟快取，也不修改檢視器、指令碼、元件或資源。
 
