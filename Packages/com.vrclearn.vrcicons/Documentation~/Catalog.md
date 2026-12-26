@@ -5,6 +5,7 @@ All properties return a shared UnityEngine.Texture2D or null.
 | Property | Source |
 | --- | --- |
 | `Icons.VRChat.VRCAvatarDescriptor` | Assigned script icon or bundled PNG |
+| `Icons.VRChat.VRCSceneDescriptor` | Assigned script icon or theme-aware globe |
 | `Icons.VRChat.VRCMirrorReflection` | Assigned script icon or bundled PNG |
 | `Icons.VRChat.VRCPhysBone` | Assigned script icon or bundled PNG |
 | `Icons.VRChat.VRCPhysBoneCollider` | Assigned script icon or bundled PNG |

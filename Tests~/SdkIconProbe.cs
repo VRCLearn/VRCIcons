@@ -71,7 +71,7 @@ namespace HierarchyDecoratorCI
                 {
                     Type mirror = TypeCache.GetTypesDerivedFrom<MonoBehaviour>().Single(t =>
                         !t.IsAbstract && t.BaseType?.FullName == "VRC.SDKBase.VRC_MirrorReflection");
-                    types = new[] { mirror.FullName };
+                    types = new[] { "VRC.SDK3.Components.VRCSceneDescriptor", mirror.FullName };
                 }
                 foreach (string name in types)
                 {

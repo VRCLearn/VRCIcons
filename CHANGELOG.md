@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Added
+
+- Add a theme-aware globe for VRC Scene Descriptor in the Worlds category and expose `Icons.VRChat.VRCSceneDescriptor`.
+
 ### Fixed
 
 - Show bundled icon previews, including Mirror Reflection, when the corresponding component is unavailable.

@@ -32,6 +32,7 @@ namespace VRCLearn.VRCIcons
             switch (id)
             {
                 case IconId.VRCAvatarDescriptor: return 1;
+                case IconId.VRCSceneDescriptor:
                 case IconId.VRCMirrorReflection: return 2;
                 case IconId.VRCPhysBone:
                 case IconId.VRCPhysBoneCollider:

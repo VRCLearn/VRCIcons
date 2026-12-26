@@ -4,6 +4,7 @@ namespace VRCLearn.VRCIcons
     internal enum IconId
     {
         VRCAvatarDescriptor,
+        VRCSceneDescriptor,
         VRCMirrorReflection,
         VRCPhysBone,
         VRCPhysBoneCollider,

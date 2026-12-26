@@ -19,6 +19,7 @@ namespace VRCLearn.VRCIcons
         static Icons()
         {
             Register(IconId.VRCAvatarDescriptor, "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor, VRCSDK3A");
+            Register(IconId.VRCSceneDescriptor, "VRC.SDK3.Components.VRCSceneDescriptor, VRCSDK3");
             Register(IconId.VRCMirrorReflection, "VRC.SDK3.Components.VRCMirrorReflection, VRCSDK3");
             Register(IconId.VRCPhysBone, "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone, VRC.SDK3.Dynamics.PhysBone");
             Register(IconId.VRCPhysBoneCollider, "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBoneCollider, VRC.SDK3.Dynamics.PhysBone");
@@ -57,6 +58,7 @@ namespace VRCLearn.VRCIcons
         public static class VRChat
         {
             public static Texture2D VRCAvatarDescriptor => Get(IconId.VRCAvatarDescriptor);
+            public static Texture2D VRCSceneDescriptor => Get(IconId.VRCSceneDescriptor);
             public static Texture2D VRCMirrorReflection => Get(IconId.VRCMirrorReflection);
             public static Texture2D VRCPhysBone => Get(IconId.VRCPhysBone);
             public static Texture2D VRCPhysBoneCollider => Get(IconId.VRCPhysBoneCollider);
@@ -170,6 +172,7 @@ namespace VRCLearn.VRCIcons
 
         private static Texture2D BundledPreview(IconId id, bool light)
         {
+            if (id == IconId.VRCSceneDescriptor) return IconPixels.SceneDescriptor(light);
             var bundled = BundledIcon(id);
             // Both bundled masks already use the dark editor gray (#C4C4C4).
             if (light && bundled != null && (id == IconId.VRCAvatarDescriptor || id == IconId.VRCMirrorReflection) &&
@@ -195,6 +198,28 @@ namespace VRCLearn.VRCIcons
             byte value = light ? (byte)85 : (byte)196;
             Color color = new Color32(value, value, value, 255);
             return QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color;
+        }
+
+        internal static Texture2D SceneDescriptor(bool light)
+        {
+            var pixels = new Color[Size * Size];
+            Color ink = Gray(light);
+            // A single equator and two circular meridian arcs stay distinct at 16 px.
+            const float radius = 26f;
+            const float offset = 24f;
+            float arcRadius = Mathf.Sqrt(radius * radius + offset * offset);
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                float x = Mathf.Abs(i % Size + 0.5f - Size / 2f);
+                float y = Mathf.Abs(i / Size + 0.5f - Size / 2f);
+                float rim = Mathf.Sqrt(x * x + y * y) - radius;
+                float arc = Mathf.Sqrt((x + offset) * (x + offset) + y * y) - arcRadius;
+                float grid = Mathf.Min(y, Mathf.Abs(arc));
+                float stroke = Mathf.Min(Mathf.Abs(rim) - 2.5f, grid - 2f);
+                ink.a = Mathf.Clamp01(0.5f - Mathf.Max(rim - 2.5f, stroke));
+                pixels[i] = ink;
+            }
+            return Create(nameof(IconId.VRCSceneDescriptor), pixels);
         }
 
         internal static Texture2D LightMask(Texture2D source)
