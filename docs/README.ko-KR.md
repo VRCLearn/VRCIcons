@@ -32,7 +32,7 @@
 
 <p align="center"><img src="assets/demos/ko-KR/preview.svg" alt="크기와 배경 미리 보기"></p>
 
-VRCIcons는 독립적으로 실행됩니다. 아이콘을 표시하려면 해당 컴포넌트 타입이 설치되어 있어야 하며 원본 패키지의 텍스처도 필요할 수 있습니다. 누락된 항목도 검색할 수 있고 누락 사유가 표시됩니다.
+VRCIcons는 독립적으로 실행됩니다. 해당 컴포넌트 없이도 내장 아이콘을 미리 볼 수 있습니다. C# API에는 해당 컴포넌트 타입이 필요하며 일부 아이콘에는 원본 패키지의 텍스처도 필요합니다.
 
 <a id="installation" name="installation"></a>
 

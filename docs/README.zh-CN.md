@@ -32,7 +32,7 @@
 
 <p align="center"><img src="assets/demos/zh-CN/preview.svg" alt="预览尺寸和背景"></p>
 
-VRCIcons 可以独立运行。显示图标需要安装对应的组件类型，部分图标还需要原包的纹理。不可用的条目仍可搜索，浏览器会提示缺少组件还是纹理。
+VRCIcons 可以独立运行。无需安装对应组件即可预览内置图标。C# API 需要对应的组件类型，部分图标还需要原包的纹理。
 
 <a id="installation" name="installation"></a>
 

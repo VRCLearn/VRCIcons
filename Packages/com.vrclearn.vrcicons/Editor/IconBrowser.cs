@@ -106,7 +106,8 @@ namespace VRCLearn.VRCIcons
                 EditorGUI.LabelField(new Rect(x, y - 7, width, 16), new GUIContent(key, key), EditorStyles.miniLabel);
                 string status = Groups[category];
                 if (Icons.ComponentType(id) == null)
-                    status = (category == 5 ? "Modular Avatar" : category == 1 ? "Avatars SDK" :
+                    status = icon != null ? "Preview only (component unavailable)" :
+                        (category == 5 ? "Modular Avatar" : category == 1 ? "Avatars SDK" :
                         category == 2 ? "Worlds SDK" : "VRChat SDK") + " not installed or type unavailable";
                 else if (icon == null)
                     status = "No native icon available";

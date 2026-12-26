@@ -102,11 +102,11 @@ namespace VRCLearn.VRCIcons
 
         internal static Type ComponentType(IconId id) => Components.TryGetValue(id, out var type) ? type : null;
 
-        internal static Texture2D Get(IconId id) => Preview(id, !EditorGUIUtility.isProSkin);
+        internal static Texture2D Get(IconId id) => Components.ContainsKey(id) ? Preview(id, !EditorGUIUtility.isProSkin) : null;
 
         internal static Texture2D Preview(IconId id, bool light)
         {
-            if (!Components.TryGetValue(id, out var type)) return null;
+            var type = ComponentType(id);
             var key = (id, light);
             // Cache a missing source, but rebuild a Unity texture that was destroyed.
             if (Cache.TryGetValue(key, out var icon) && (ReferenceEquals(icon, null) || icon != null))
@@ -152,6 +152,7 @@ namespace VRCLearn.VRCIcons
 
         private static Texture2D Load(IconId id, Type type, bool light)
         {
+            if (type == null) return BundledPreview(id, light);
             switch (id)
             {
                 case IconId.VRCAimConstraint: return ConstraintArtwork.Get("AimConstraint Icon");
@@ -164,6 +165,11 @@ namespace VRCLearn.VRCIcons
 
             var original = ScriptIcon(type);
             if (original != null) return ModularAvatarArtwork.Get(id, original, light);
+            return BundledPreview(id, light);
+        }
+
+        private static Texture2D BundledPreview(IconId id, bool light)
+        {
             var bundled = BundledIcon(id);
             // Both bundled masks already use the dark editor gray (#C4C4C4).
             if (light && bundled != null && (id == IconId.VRCAvatarDescriptor || id == IconId.VRCMirrorReflection) &&

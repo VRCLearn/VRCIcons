@@ -32,7 +32,7 @@ Switch between 16, 32 and 64 px. Use **Light** to compare backgrounds. The API f
 
 <p align="center"><img src="docs/assets/demos/en-US/preview.svg" alt="Preview sizes and backgrounds"></p>
 
-VRCIcons runs independently. An icon needs its component type installed and may also need the package’s native texture. Missing entries remain searchable and the browser explains what is missing.
+VRCIcons runs independently. The browser can preview bundled images without the component. The C# API requires the component type and, for some icons, the original package texture.
 
 ## Installation
 

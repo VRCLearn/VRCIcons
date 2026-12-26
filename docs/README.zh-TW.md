@@ -32,7 +32,7 @@
 
 <p align="center"><img src="assets/demos/zh-TW/preview.svg" alt="預覽尺寸與背景"></p>
 
-VRCIcons 可獨立執行。顯示圖示需要安裝對應的元件類型，部分圖示還需要原套件的紋理。無法使用的項目仍可搜尋，瀏覽器會提示缺少元件或紋理。
+VRCIcons 可獨立執行。無須安裝對應元件即可預覽內建圖示。C# API 需要對應的元件類型，部分圖示還需要原套件的紋理。
 
 <a id="installation" name="installation"></a>
 
