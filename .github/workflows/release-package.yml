@@ -18,8 +18,9 @@ jobs:
         permissions:
             contents: write
             actions: write
-        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@main
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@86280ba91c8036e5ce24d9c934bb9c305a662568
         with:
+            package: Packages/com.vrclearn.vrcicons
             refresh-listing: true
             unity-root: "Assets/VRCLearn/VRCIcons"
             root-guid: "68017833807f56ddb4449a657d2a1dd2"
