@@ -39,6 +39,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.VertexFilterByUVTileComponent:
                     assetType = "VertexFilter";
                     break;
+                case IconId.ModularAvatarMeshCutter:
+                    assetType = "MeshCutter";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -68,10 +71,11 @@ namespace VRCLearn.VRCIcons
                     return original;
             }
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return original;
-            var badge = GetBadge(assetType, light);
+            var badge = GetBadge(id == IconId.ModularAvatarMeshCutter ? "Mesh" : assetType, light);
             var badgePixels = badge != null ? ReadPixels(badge) : SymbolPixels(assetType, light);
             if (badgePixels == null) return original;
             if (id == IconId.ModularAvatarConvertConstraints) KeepConstraintPin(badgePixels);
+            if (id == IconId.ModularAvatarMeshCutter) CutMesh(badgePixels, light);
             if (id == IconId.ModularAvatarBoneProxy) MirrorBone(badgePixels, light);
             var icon = Compose("MA_" + assetType, ReadPixels(original), new Rect(0, Size - 48, 48, 48), badgePixels);
             return icon != null ? icon : original;
@@ -124,6 +128,26 @@ namespace VRCLearn.VRCIcons
             Circle(pixels, 32, 10, 6, true);
             Tint(pixels, light);
             return pixels;
+        }
+
+        private static void CutMesh(Color32[] pixels, bool light)
+        {
+            var blade = Gray(light);
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                // Keep the upper-left mesh and leave a gap before the parallel blade.
+                int diagonal = i % Size - i / Size;
+                if (diagonal < -7) continue;
+                if (diagonal == -7)
+                    pixels[i].a = (byte)((pixels[i].a * 10 + 8) / 16);
+                else if (diagonal >= 7 && diagonal <= 13)
+                {
+                    pixels[i] = blade;
+                    if (diagonal == 7) pixels[i].a = 159;
+                    if (diagonal == 13) pixels[i].a = 96;
+                }
+                else pixels[i] = default;
+            }
         }
 
         private static void KeepConstraintPin(Color32[] pixels)

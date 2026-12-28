@@ -49,6 +49,7 @@ namespace VRCLearn.VRCIcons
             Register(IconId.VertexFilterByMaskComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByMaskComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.VertexFilterByShapeComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByShapeComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.VertexFilterByUVTileComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByUVTileComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMeshCutter, "nadena.dev.modular_avatar.core.ModularAvatarMeshCutter, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
@@ -137,6 +138,7 @@ namespace VRCLearn.VRCIcons
             public static Texture2D VertexFilterByMaskComponent => Get(IconId.VertexFilterByMaskComponent);
             public static Texture2D VertexFilterByShapeComponent => Get(IconId.VertexFilterByShapeComponent);
             public static Texture2D VertexFilterByUVTileComponent => Get(IconId.VertexFilterByUVTileComponent);
+            public static Texture2D ModularAvatarMeshCutter => Get(IconId.ModularAvatarMeshCutter);
             public static Texture2D ModularAvatarMeshSettings => Get(IconId.ModularAvatarMeshSettings);
             public static Texture2D ModularAvatarObjectToggle => Get(IconId.ModularAvatarObjectToggle);
             public static Texture2D ModularAvatarBoneProxy => Get(IconId.ModularAvatarBoneProxy);

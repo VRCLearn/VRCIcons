@@ -47,6 +47,7 @@ namespace HierarchyDecoratorCI
             "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByMaskComponent",
             "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByShapeComponent",
             "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByUVTileComponent",
+            "nadena.dev.modular_avatar.core.ModularAvatarMeshCutter",
             "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings",
             "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle",
             "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy",
@@ -82,7 +83,7 @@ namespace HierarchyDecoratorCI
                     if (actual == null || actual != expected)
                         throw new InvalidOperationException("Incorrect MA badge for skin " + skin + ": " + badge);
                 }
-                foreach (string name in new[] { "MergeAnimator", "MaterialSetter", "MaterialSwap", "MeshSettings",
+                foreach (string name in new[] { "MergeAnimator", "MaterialSetter", "MaterialSwap", "MeshCutter", "MeshSettings",
                     "ObjectToggle", "RenameVRChatCollisionTags" })
                 {
                     var key = Enum.Parse(id, "ModularAvatar" + name);
@@ -230,6 +231,7 @@ namespace HierarchyDecoratorCI
                                 "VertexFilterByMaskComponent" => "VertexFilter",
                                 "VertexFilterByShapeComponent" => "VertexFilter",
                                 "VertexFilterByUVTileComponent" => "VertexFilter",
+                                "ModularAvatarMeshCutter" => "MeshCutter",
                                 "ModularAvatarBoneProxy" => "BoneProxy",
                                 "ModularAvatarMergeArmature" => "MergeArmature",
                                 "ModularAvatarBlendshapeSync" or "ModularAvatarShapeChanger" => "BlendShape",

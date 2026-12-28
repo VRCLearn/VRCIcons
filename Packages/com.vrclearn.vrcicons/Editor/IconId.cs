@@ -30,6 +30,7 @@ namespace VRCLearn.VRCIcons
         VertexFilterByMaskComponent,
         VertexFilterByShapeComponent,
         VertexFilterByUVTileComponent,
+        ModularAvatarMeshCutter,
         ModularAvatarMeshSettings,
         ModularAvatarObjectToggle,
         ModularAvatarBoneProxy,
