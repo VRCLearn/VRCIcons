@@ -48,6 +48,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarMoveTo:
                     assetType = "MoveTool";
                     break;
+                case IconId.ModularAvatarVRChatSettings:
+                    assetType = "Settings";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -100,6 +103,7 @@ namespace VRCLearn.VRCIcons
             {
                 case "ScaleTool":
                 case "MoveTool":
+                case "Settings":
                     return EditorGUIUtility.Load($"Icons/{prefix}{name}@2x.png") as Texture2D;
                 case "BoneProxy": return Icons.Preview(IconId.VRCPhysBone, light);
                 case "GlobalCollider": return Icons.Preview(IconId.VRCPhysBoneCollider, light);
