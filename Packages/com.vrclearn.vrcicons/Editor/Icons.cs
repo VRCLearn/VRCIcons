@@ -373,10 +373,9 @@ namespace VRCLearn.VRCIcons
             return Create(name, pixels);
         }
 
-        internal static Texture2D Compose(string name, Color32[] mainPixels, Color32[] badgePixels,
-            float markSize = 48f, float badgeSize = Size * (40f / 66f))
+        internal static Texture2D Compose(string name, Color32[] mainPixels, Rect markRect, Color32[] badgePixels,
+            float badgeSize = Size * (40f / 66f))
         {
-            var markRect = new Rect(0, Size - markSize, markSize, markSize);
             var badgeRect = BadgeRect(badgePixels, badgeSize);
             if (badgeRect.width <= 0f) return null;
             var pixels = new Color[Size * Size];

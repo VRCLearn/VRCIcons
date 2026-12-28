@@ -35,6 +35,8 @@ namespace VRCLearn.VRCIcons
         private const string EndBoneGuid = "7f9523111fad42108d0b78bd2ca96c78";
         private const string EndpointPositionGuid = "8e32b8b3387544ecb724986c802752d8";
 
+        // Move the centered mark up and slightly left only when adding badges.
+        private static readonly Rect BadgeMarkRect = new Rect(-4, Size / 4, Size, Size);
         private static Color32[] mark;
         private static Color32[] Mark => mark ??= LoadArtwork(AvatarOptimizerGuid);
 
@@ -42,21 +44,15 @@ namespace VRCLearn.VRCIcons
         {
             string name = "AAO_" + id;
             if (id == IconId.TraceAndOptimize)
-            {
-                var centered = new Color[Size * Size];
-                for (int y = 0; y < Size / 2; y++)
-                    for (int x = 0; x < Size - 4; x++)
-                        centered[(y + Size / 4) * Size + x + 4] = Mark[(y + Size / 2) * Size + x];
-                return Create(name, centered);
-            }
+                return Create(name, System.Array.ConvertAll(Mark, pixel => (Color)pixel));
 
             var gray = Gray(light);
             if (id == IconId.MakeChildren)
-                return Compose(name, Mark, LoadArtwork(MakeChildrenGuid, gray), markSize: Size, badgeSize: 32);
+                return Compose(name, Mark, BadgeMarkRect, LoadArtwork(MakeChildrenGuid, gray), badgeSize: 32);
             if (id == IconId.FreezeBlendShape || id == IconId.RenameBlendShape)
             {
                 string symbol = id == IconId.FreezeBlendShape ? SnowflakeGuid : PencilGuid;
-                return ComposePair(name, Mark, new Rect(0, 0, Size, Size),
+                return ComposePair(name, Mark, BadgeMarkRect,
                     LoadArtwork(BlendShapeGuid, gray), LoadArtwork(symbol, gray));
             }
             if (id == IconId.ClearEndpointPosition || id == IconId.ReplaceEndBoneWithEndpointPosition)
@@ -75,7 +71,7 @@ namespace VRCLearn.VRCIcons
                 var back = solid ? physBone : bone;
                 for (int i = 0; i < front.Length; i++)
                     if (front[i].a == 0) front[i] = back[i];
-                return ComposePair(name, Mark, new Rect(0, 0, Size, Size), front, endpoint, badgeSize: 32);
+                return ComposePair(name, Mark, BadgeMarkRect, front, endpoint, badgeSize: 32);
             }
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return null;
 
@@ -113,7 +109,7 @@ namespace VRCLearn.VRCIcons
             if (source == null) return null;
             var badge = ReadPixels(source);
             if (id == IconId.MergeBone) MirrorBone(badge, light);
-            return Compose(name, Mark, badge, markSize: Size, badgeSize: 32);
+            return Compose(name, Mark, BadgeMarkRect, badge, badgeSize: 32);
         }
 
         private static void RemoveUvAxes(Color32[] pixels)
@@ -139,7 +135,7 @@ namespace VRCLearn.VRCIcons
         private static Texture2D MeshRemoval(string name, Texture2D mesh, Color32[] qualifier)
         {
             return mesh == null ? null :
-                ComposePair(name, Mark, new Rect(0, 0, Size, Size), ReadPixels(mesh), qualifier);
+                ComposePair(name, Mark, BadgeMarkRect, ReadPixels(mesh), qualifier);
         }
     }
 }

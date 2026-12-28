@@ -66,7 +66,7 @@ namespace VRCLearn.VRCIcons
             if (badgePixels == null) return original;
             if (id == IconId.ModularAvatarConvertConstraints) KeepConstraintPin(badgePixels);
             if (id == IconId.ModularAvatarBoneProxy) MirrorBone(badgePixels, light);
-            var icon = Compose("MA_" + assetType, ReadPixels(original), badgePixels);
+            var icon = Compose("MA_" + assetType, ReadPixels(original), new Rect(0, Size - 48, 48, 48), badgePixels);
             return icon != null ? icon : original;
         }
 
