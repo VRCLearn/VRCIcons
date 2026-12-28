@@ -4,6 +4,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- Add a Gesture Manager icon for the original BlackStartX component. Search for GM under Tools or use `Icons.Tools.GestureManager`. The browser can preview the icon without Gesture Manager installed.
+
+### Changed
+
+- Center the standalone Avatar Optimizer mark and position it during badge composition to preserve existing component layouts.
+- Separate installation and usage guides in five languages.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added
@@ -41,7 +52,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 Choose MIT or Apache-2.0 for the code. Original artwork is available under CC0-1.0. Third-party textures retain their own terms.
 
-[Unreleased]: https://github.com/VRCLearn/VRCIcons/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/VRCLearn/VRCIcons/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/VRCLearn/VRCIcons/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/VRCLearn/VRCIcons/compare/1.0.1...1.1.0
 [1.0.1]: https://github.com/VRCLearn/VRCIcons/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/VRCLearn/VRCIcons/releases/tag/1.0.0
