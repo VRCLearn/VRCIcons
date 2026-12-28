@@ -51,6 +51,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarVRChatSettings:
                     assetType = "Settings";
                     break;
+                case IconId.ModularAvatarOutfitRoot:
+                    assetType = "Cloth";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -117,6 +120,7 @@ namespace VRCLearn.VRCIcons
                     return EditorGUIUtility.Load($"Icons/Processed/UnityEditor/Animations/{prefix}{name} Icon.asset") as Texture2D;
                 case "ConstraintPin":
                     return EditorGUIUtility.Load($"Icons/Processed/UnityEngine/Animations/{prefix}ParentConstraint Icon.asset") as Texture2D;
+                case "Cloth":
                 case "Material":
                 case "Mesh":
                 case "GameObject":

@@ -42,6 +42,7 @@ EditorIcons reads `Icons.RegisterPack`, `Icons.RegisterIcons` and `Icons.Registe
 | `Icons.ModularAvatar.ModularAvatarScaleAdjuster` | MA script icon with Unity scale tool badge |
 | `Icons.ModularAvatar.ModularAvatarMoveTo` | MA script icon with Unity move tool badge |
 | `Icons.ModularAvatar.ModularAvatarVRChatSettings` | MA script icon with Unity settings gear badge |
+| `Icons.ModularAvatar.ModularAvatarOutfitRoot` | MA script icon with Unity Cloth T-shirt badge |
 | `Icons.ModularAvatar.ModularAvatarMeshSettings` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarObjectToggle` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with mirrored gray PhysBone badge |

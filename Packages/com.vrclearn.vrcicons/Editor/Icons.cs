@@ -53,6 +53,7 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarScaleAdjuster, "nadena.dev.modular_avatar.core.ModularAvatarScaleAdjuster, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMoveTo, "nadena.dev.modular_avatar.core.ModularAvatarMoveTo, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarVRChatSettings, "nadena.dev.modular_avatar.core.ModularAvatarVRChatSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarOutfitRoot, "nadena.dev.modular_avatar.core.ModularAvatarOutfitRoot, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
@@ -145,6 +146,7 @@ namespace VRCLearn.VRCIcons
             public static Texture2D ModularAvatarScaleAdjuster => Get(IconId.ModularAvatarScaleAdjuster);
             public static Texture2D ModularAvatarMoveTo => Get(IconId.ModularAvatarMoveTo);
             public static Texture2D ModularAvatarVRChatSettings => Get(IconId.ModularAvatarVRChatSettings);
+            public static Texture2D ModularAvatarOutfitRoot => Get(IconId.ModularAvatarOutfitRoot);
             public static Texture2D ModularAvatarMeshSettings => Get(IconId.ModularAvatarMeshSettings);
             public static Texture2D ModularAvatarObjectToggle => Get(IconId.ModularAvatarObjectToggle);
             public static Texture2D ModularAvatarBoneProxy => Get(IconId.ModularAvatarBoneProxy);

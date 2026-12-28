@@ -51,6 +51,7 @@ namespace HierarchyDecoratorCI
             "nadena.dev.modular_avatar.core.ModularAvatarScaleAdjuster",
             "nadena.dev.modular_avatar.core.ModularAvatarMoveTo",
             "nadena.dev.modular_avatar.core.ModularAvatarVRChatSettings",
+            "nadena.dev.modular_avatar.core.ModularAvatarOutfitRoot",
             "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings",
             "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle",
             "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy",
@@ -73,7 +74,7 @@ namespace HierarchyDecoratorCI
             var read = assembly.GetType("VRCLearn.VRCIcons.IconPixels", true).GetMethod("ReadPixels", Flags);
             var getBadge = assembly.GetType("VRCLearn.VRCIcons.ModularAvatarArtwork", true).GetMethod("GetBadge", Flags);
             var native = typeof(EditorGUIUtility).GetMethod("LoadIconForSkin", Flags);
-            Color accent = new Color32(40, 170, 193, 255);
+            Color accent = new Color32(41, 170, 193, 255);
             Color32 pin = QualitySettings.activeColorSpace == ColorSpace.Linear ? accent.linear : accent;
             foreach (bool light in new[] { false, true })
             {
@@ -87,7 +88,7 @@ namespace HierarchyDecoratorCI
                         throw new InvalidOperationException("Incorrect MA badge for skin " + skin + ": " + badge);
                 }
                 foreach (string name in new[] { "MergeAnimator", "MaterialSetter", "MaterialSwap", "MeshCutter", "MeshSettings",
-                    "ObjectToggle", "RenameVRChatCollisionTags", "ScaleAdjuster", "MoveTo", "VRChatSettings" })
+                    "ObjectToggle", "RenameVRChatCollisionTags", "ScaleAdjuster", "MoveTo", "VRChatSettings", "OutfitRoot" })
                 {
                     var key = Enum.Parse(id, "ModularAvatar" + name);
                     var icon = preview.Invoke(null, new object[] { key, light }) as Texture2D;
@@ -237,6 +238,7 @@ namespace HierarchyDecoratorCI
                                 "ModularAvatarScaleAdjuster" => "ScaleTool",
                                 "ModularAvatarMoveTo" => "MoveTool",
                                 "ModularAvatarVRChatSettings" => "Settings",
+                                "ModularAvatarOutfitRoot" => "Cloth",
                                 "ModularAvatarMeshCutter" => "MeshCutter",
                                 "ModularAvatarBoneProxy" => "BoneProxy",
                                 "ModularAvatarMergeArmature" => "MergeArmature",
