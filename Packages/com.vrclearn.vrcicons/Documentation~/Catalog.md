@@ -1,20 +1,22 @@
 # Component properties
 
-All properties return a shared UnityEngine.Texture2D or null.
+All properties return a shared UnityEngine.Texture2D or null. `Icons.Get` and `Icons.TryGet` look up catalog artwork by type, including base types.
+
+HierarchyDecorator and InspectorDecorator evaluate `Icons.RegisterRules` separately. Modular Avatar rules require the MA script texture (GUID `a8edd5bd1a0a64a40aa99cc09fb5f198`, local file ID `2800000`). Other rules require a script with no assigned icon. Changing a script icon does not change the catalog.
 
 | Property | Source |
 | --- | --- |
 | `Icons.Tools.LACTextureCompressor` | Theme-aware LAC lettermark for Limitex Avatar Compressor |
 | `Icons.Tools.VRCFury` | Bundled VRCF lettermark shared by VRCFury components, including haptics, gizmos and Udon behaviours |
 | `Icons.Tools.GestureManager` | Bundled speech bubble with a gray play button |
-| `Icons.VRChat.VRCAvatarDescriptor` | Assigned script icon or bundled PNG |
-| `Icons.VRChat.VRCSceneDescriptor` | Assigned script icon or bundled theme-aware globe PNG |
+| `Icons.VRChat.VRCAvatarDescriptor` | Bundled PNG |
+| `Icons.VRChat.VRCSceneDescriptor` | Bundled theme-aware globe PNG |
 | `Icons.VRChat.PipelineManager` | Bundled teal ID card PNG for avatars and worlds |
-| `Icons.VRChat.VRCMirrorReflection` | Assigned script icon or bundled PNG |
-| `Icons.VRChat.VRCPhysBone` | Assigned script icon or bundled PNG |
-| `Icons.VRChat.VRCPhysBoneCollider` | Assigned script icon or bundled PNG |
-| `Icons.VRChat.VRCContactReceiver` | Assigned script icon or bundled PNG |
-| `Icons.VRChat.VRCContactSender` | Assigned script icon or bundled PNG |
+| `Icons.VRChat.VRCMirrorReflection` | Bundled PNG |
+| `Icons.VRChat.VRCPhysBone` | Bundled PNG |
+| `Icons.VRChat.VRCPhysBoneCollider` | Bundled PNG |
+| `Icons.VRChat.VRCContactReceiver` | Bundled PNG |
+| `Icons.VRChat.VRCContactSender` | Bundled PNG |
 | `Icons.VRChat.VRCAimConstraint` | Tinted Unity constraint icon |
 | `Icons.VRChat.VRCLookAtConstraint` | Tinted Unity constraint icon |
 | `Icons.VRChat.VRCParentConstraint` | Tinted Unity constraint icon |

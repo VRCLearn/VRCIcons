@@ -38,6 +38,7 @@ namespace VRCLearn.VRCIcons
         // Move the centered mark up and slightly left only when adding badges.
         private static readonly Rect BadgeMarkRect = new Rect(-4, Size / 4, Size, Size);
         private static Color32[] mark;
+        internal static void Clear() => mark = null;
         private static Color32[] Mark => mark ??= LoadArtwork(AvatarOptimizerGuid);
 
         internal static Texture2D Get(IconId id, bool light)

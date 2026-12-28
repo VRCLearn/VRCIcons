@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Add a theme-aware LAC Texture Compressor icon under Tools and `Icons.Tools.LACTextureCompressor`.
 - Add a shared icon for all VRCFury components in the Tools category and `Icons.Tools.VRCFury`.
 
+### Changed
+
+- Publish source-specific component rules for HierarchyDecorator and InspectorDecorator. The catalog returns artwork independently of script icon assignments. Update both consumers alongside this package.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

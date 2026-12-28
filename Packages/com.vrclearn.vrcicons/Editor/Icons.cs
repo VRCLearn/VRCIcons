@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-[assembly: System.Reflection.AssemblyMetadata("UnityDecorator.ComponentIconProvider", "VRCLearn.VRCIcons.Icons")]
+[assembly: System.Reflection.AssemblyMetadata("UnityDecorator.ComponentIconRules", "VRCLearn.VRCIcons.Icons")]
 
 namespace VRCLearn.VRCIcons
 {
@@ -14,10 +14,12 @@ namespace VRCLearn.VRCIcons
         private static readonly Dictionary<(IconId, bool), Texture2D> Cache = new Dictionary<(IconId, bool), Texture2D>();
         private static readonly Dictionary<Type, IconId> Matches = new Dictionary<Type, IconId>();
         private static readonly Dictionary<IconId, Type> Components = new Dictionary<IconId, Type>();
-        private static Dictionary<Type, MonoScript> scripts;
+        private const string ModularAvatarIcon = "a8edd5bd1a0a64a40aa99cc09fb5f198";
+        private static readonly Dictionary<IconId, string> SourceIcons = new Dictionary<IconId, string>();
 
         static Icons()
         {
+            EditorApplication.projectChanged += InvalidateArtwork;
             Register(IconId.VRCAvatarDescriptor, "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor, VRCSDK3A");
             Register(IconId.VRCSceneDescriptor, "VRC.SDK3.Components.VRCSceneDescriptor, VRCSDK3");
             Register(IconId.PipelineManager, "VRC.Core.PipelineManager, VRCCore-Editor");
@@ -32,25 +34,25 @@ namespace VRCLearn.VRCIcons
             Register(IconId.VRCPositionConstraint, "VRC.SDK3.Dynamics.Constraint.Components.VRCPositionConstraint, VRC.SDK3.Dynamics.Constraint");
             Register(IconId.VRCRotationConstraint, "VRC.SDK3.Dynamics.Constraint.Components.VRCRotationConstraint, VRC.SDK3.Dynamics.Constraint");
             Register(IconId.VRCScaleConstraint, "VRC.SDK3.Dynamics.Constraint.Components.VRCScaleConstraint, VRC.SDK3.Dynamics.Constraint");
-            Register(IconId.ModularAvatarMenuInstaller, "nadena.dev.modular_avatar.core.ModularAvatarMenuInstaller, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMenuItem, "nadena.dev.modular_avatar.core.ModularAvatarMenuItem, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMenuGroup, "nadena.dev.modular_avatar.core.ModularAvatarMenuGroup, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarParameters, "nadena.dev.modular_avatar.core.ModularAvatarParameters, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMergeAnimator, "nadena.dev.modular_avatar.core.ModularAvatarMergeAnimator, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMergeBlendTree, "nadena.dev.modular_avatar.core.ModularAvatarMergeBlendTree, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMaterialSetter, "nadena.dev.modular_avatar.core.ModularAvatarMaterialSetter, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMaterialSwap, "nadena.dev.modular_avatar.core.ModularAvatarMaterialSwap, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMergeArmature, "nadena.dev.modular_avatar.core.ModularAvatarMergeArmature, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarBlendshapeSync, "nadena.dev.modular_avatar.core.ModularAvatarBlendshapeSync, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarShapeChanger, "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarMenuInstallTarget, "nadena.dev.modular_avatar.core.ModularAvatarMenuInstallTarget, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarSyncParameterSequence, "nadena.dev.modular_avatar.core.ModularAvatarSyncParameterSequence, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarConvertConstraints, "nadena.dev.modular_avatar.core.ModularAvatarConvertConstraints, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarGlobalCollider, "nadena.dev.modular_avatar.core.ModularAvatarGlobalCollider, nadena.dev.modular-avatar.core");
-            Register(IconId.ModularAvatarRenameVRChatCollisionTags, "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags, nadena.dev.modular-avatar.core");
+            Register(IconId.ModularAvatarMenuInstaller, "nadena.dev.modular_avatar.core.ModularAvatarMenuInstaller, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMenuItem, "nadena.dev.modular_avatar.core.ModularAvatarMenuItem, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMenuGroup, "nadena.dev.modular_avatar.core.ModularAvatarMenuGroup, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarParameters, "nadena.dev.modular_avatar.core.ModularAvatarParameters, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMergeAnimator, "nadena.dev.modular_avatar.core.ModularAvatarMergeAnimator, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMergeBlendTree, "nadena.dev.modular_avatar.core.ModularAvatarMergeBlendTree, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMaterialSetter, "nadena.dev.modular_avatar.core.ModularAvatarMaterialSetter, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMaterialSwap, "nadena.dev.modular_avatar.core.ModularAvatarMaterialSwap, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMergeArmature, "nadena.dev.modular_avatar.core.ModularAvatarMergeArmature, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarBlendshapeSync, "nadena.dev.modular_avatar.core.ModularAvatarBlendshapeSync, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarShapeChanger, "nadena.dev.modular_avatar.core.ModularAvatarShapeChanger, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMenuInstallTarget, "nadena.dev.modular_avatar.core.ModularAvatarMenuInstallTarget, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarSyncParameterSequence, "nadena.dev.modular_avatar.core.ModularAvatarSyncParameterSequence, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarConvertConstraints, "nadena.dev.modular_avatar.core.ModularAvatarConvertConstraints, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarGlobalCollider, "nadena.dev.modular_avatar.core.ModularAvatarGlobalCollider, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarRenameVRChatCollisionTags, "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.GestureManager, "BlackStartX.GestureManager.GestureManager, vrchat.blackstartx.gesture-manager");
             Register(IconId.LACTextureCompressor, "dev.limitex.avatar.compressor.TextureCompressor, dev.limitex.avatar-compressor");
             Register(IconId.VRCFury, "VF.Model.VRCFury, VRCFury");
@@ -66,12 +68,31 @@ namespace VRCLearn.VRCIcons
                 Register(id, $"Anatawa12.AvatarOptimizer.{id}, com.anatawa12.avatar-optimizer.runtime");
         }
 
-        private static void Register(IconId id, string qualifiedName)
+        private static void Register(IconId id, string qualifiedName, string sourceGuid = null)
         {
             var type = Type.GetType(qualifiedName, false);
             if (type == null) return;
             Matches.Add(type, id);
             Components.Add(id, type);
+            if (sourceGuid != null) SourceIcons.Add(id, sourceGuid);
+        }
+
+        /// <summary>Publish original script icon requirements separately from the artwork catalog.</summary>
+        public static void RegisterRules(Action<Type, string, long, Func<Texture2D>> add)
+        {
+            foreach (var entry in Matches)
+            {
+                var id = entry.Value;
+                SourceIcons.TryGetValue(id, out var guid);
+                add(entry.Key, guid, guid == null ? 0L : 2800000L, () => Get(id));
+            }
+        }
+
+        private static void InvalidateArtwork()
+        {
+            Cache.Clear();
+            AvatarOptimizerArtwork.Clear();
+            IconPixels.Clear();
         }
 
         public static class VRChat
@@ -169,26 +190,6 @@ namespace VRCLearn.VRCIcons
             return Cache[key] = Load(id, type, light);
         }
 
-        private static Texture2D ScriptIcon(Type type)
-        {
-            if (scripts == null)
-            {
-                scripts = new Dictionary<Type, MonoScript>();
-                foreach (var script in MonoImporter.GetAllRuntimeMonoScripts())
-                {
-                    if (script == null || (!script.name.StartsWith("VRC", StringComparison.Ordinal) &&
-                        !script.name.StartsWith("ModularAvatar", StringComparison.Ordinal))) continue;
-                    var componentType = script.GetClass();
-                    if (componentType != null && Matches.ContainsKey(componentType))
-                        scripts[componentType] = script;
-                }
-            }
-
-            // A DLL thumbnail identifies the assembly, not the component.
-            if (!scripts.TryGetValue(type, out var source) || source == null) return null;
-            return EditorGUIUtility.GetIconForObject(source) as Texture2D;
-        }
-
         private static bool UsesFixedArtwork(IconId id) =>
             id == IconId.PipelineManager || id == IconId.GestureManager || id == IconId.VRCFury;
 
@@ -232,8 +233,12 @@ namespace VRCLearn.VRCIcons
                 case IconId.VRCScaleConstraint: return ConstraintArtwork.Get("ScaleConstraint", light);
             }
 
-            var original = ScriptIcon(type);
-            if (original != null) return ModularAvatarArtwork.Get(id, original, light);
+            if (SourceIcons.TryGetValue(id, out var sourceGuid))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(sourceGuid);
+                var original = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                return original == null ? null : ModularAvatarArtwork.Get(id, original, light);
+            }
             return BundledPreview(id, light);
         }
 
@@ -487,7 +492,7 @@ namespace VRCLearn.VRCIcons
             }
         }
 
-        private static void Clear()
+        internal static void Clear()
         {
             foreach (Texture2D icon in Generated)
                 if (icon != null) UnityEngine.Object.DestroyImmediate(icon);
