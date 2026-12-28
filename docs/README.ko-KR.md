@@ -24,7 +24,9 @@
 
 ### 아이콘 검색 및 C# 프로퍼티 복사
 
-브라우저를 사용하려면 [EditorIcons](https://github.com/VRCLearn/EditorIcons)를 설치하세요. **Tools → EditorIcons**를 엽니다. 카테고리로 필터링하거나 메뉴 이름 또는 C# 클래스 이름을 입력하세요. **Copy**를 누르면 전체 프로퍼티 표현식이 복사됩니다.
+VPM은 [EditorIcons](https://github.com/VRCLearn/EditorIcons) 1.0.0 이상을 자동으로 설치합니다. Git 또는 UnityPackage로 설치한 경우 브라우저를 사용하려면 EditorIcons를 별도로 설치하세요.
+
+**Tools → EditorIcons**를 엽니다. 카테고리로 필터링하거나 메뉴 이름 또는 C# 클래스 이름을 입력하세요. **Copy**를 누르면 전체 프로퍼티 표현식이 복사됩니다.
 
 ### 크기와 배경 미리 보기
 

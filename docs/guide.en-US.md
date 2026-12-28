@@ -92,6 +92,10 @@ Textures load on demand and stay in memory until a domain reload. VRCIcons write
 
 ### Sample and integrations
 
-With UPM or VPM, import **Icon button** under **Package Manager → VRCIcons → Samples** and open **Tools → VRCLearn → Samples → Icon button**. Install [EditorIcons](https://github.com/VRCLearn/EditorIcons) to browse icons under **Tools → EditorIcons** and use VRCIcons with these extensions.
+With UPM or VPM, import **Icon button** under **Package Manager → VRCIcons → Samples** and open **Tools → VRCLearn → Samples → Icon button**.
+
+VPM installs [EditorIcons](https://github.com/VRCLearn/EditorIcons) 1.0.0 or later automatically. For Git or UnityPackage installs, add it separately to use the browser.
+
+Open **Tools → EditorIcons** to browse icons. These extensions use EditorIcons to display them.
 
 [HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) · [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator)

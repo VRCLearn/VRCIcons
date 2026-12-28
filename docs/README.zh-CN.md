@@ -24,7 +24,9 @@
 
 ### 查找图标，复制 C# 属性
 
-需要浏览器时请安装 [EditorIcons](https://github.com/VRCLearn/EditorIcons)。 打开 **Tools → EditorIcons**，按类别筛选，或输入组件菜单名称、C# 类名。点击 **Copy** 即可复制包含命名空间的完整属性表达式。
+VPM 会自动安装 [EditorIcons](https://github.com/VRCLearn/EditorIcons) 1.0.0 或更高版本。通过 Git 或 UnityPackage 安装时，如需浏览器，请另行安装 EditorIcons。
+
+打开 **Tools → EditorIcons**，按类别筛选，或输入组件菜单名称、C# 类名。点击 **Copy** 即可复制包含命名空间的完整属性表达式。
 
 ### 预览尺寸和背景
 

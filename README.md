@@ -24,7 +24,9 @@
 
 ### Find an icon and copy its C# property
 
-Install [EditorIcons](https://github.com/VRCLearn/EditorIcons) for the optional browser. Open **Tools → EditorIcons**. Filter by category or type a menu label or C# class name. Click **Copy** to copy the full property expression.
+VPM installs [EditorIcons](https://github.com/VRCLearn/EditorIcons) 1.0.0 or later automatically. For Git or UnityPackage installs, add it separately to use the browser.
+
+Open **Tools → EditorIcons**. Filter by category or type a menu label or C# class name. Click **Copy** to copy the full property expression.
 
 ### Preview sizes and backgrounds
 

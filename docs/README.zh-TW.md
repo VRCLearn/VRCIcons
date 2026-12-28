@@ -24,7 +24,9 @@
 
 ### 搜尋圖示並複製 C# 屬性
 
-需要瀏覽器時請安裝 [EditorIcons](https://github.com/VRCLearn/EditorIcons)。 開啟 **Tools → EditorIcons**，依類別篩選，或輸入元件選單名稱、C# 類別名稱。點選 **Copy** 即可複製包含命名空間的完整屬性運算式。
+VPM 會自動安裝 [EditorIcons](https://github.com/VRCLearn/EditorIcons) 1.0.0 或更新版本。透過 Git 或 UnityPackage 安裝時，如需瀏覽器，請另行安裝 EditorIcons。
+
+開啟 **Tools → EditorIcons**，依類別篩選，或輸入元件選單名稱、C# 類別名稱。點選 **Copy** 即可複製包含命名空間的完整屬性運算式。
 
 ### 預覽尺寸與背景
 

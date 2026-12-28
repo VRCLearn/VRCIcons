@@ -17,7 +17,13 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("licensesUrl", manifest)
         self.assertIn("## License", (ROOT / "README.md").read_text(encoding="utf-8").splitlines())
         self.assertTrue(manifest["author"]["email"])
-        self.assertEqual(set(manifest.get("vpmDependencies", {})), set([]))
+        self.assertEqual(manifest["vpmDependencies"], {"com.vrclearn.editoricons": ">=1.0.0"})
+        self.assertNotIn("com.vrclearn.editoricons", manifest["dependencies"])
+        listing = json.loads((ROOT / "source.json").read_bytes())
+        self.assertIn({
+            "url": "https://vrclearn.github.io/EditorIcons/index.json",
+            "packages": ["com.vrclearn.editoricons"],
+        }, listing["vpmRepos"])
         self.assertEqual(json.loads((ROOT / "source.json").read_bytes())["githubRepos"][0]["packages"], ["com.vrclearn.vrcicons"])
 
     def test_standalone_editor_assembly(self):

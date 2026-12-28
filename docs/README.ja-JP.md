@@ -24,7 +24,9 @@
 
 ### アイコンを検索して C# のプロパティをコピー
 
-ブラウザーを使うには [EditorIcons](https://github.com/VRCLearn/EditorIcons) をインストールしてください。 **Tools → EditorIcons** を開きます。カテゴリで絞り込むか、メニュー名や C# のクラス名を入力します。**Copy** で完全修飾されたプロパティ式をコピーできます。
+VPM は [EditorIcons](https://github.com/VRCLearn/EditorIcons) 1.0.0 以降を自動でインストールします。Git または UnityPackage でブラウザーを使う場合は EditorIcons を別途インストールしてください。
+
+**Tools → EditorIcons** を開きます。カテゴリで絞り込むか、メニュー名や C# のクラス名を入力します。**Copy** で完全修飾されたプロパティ式をコピーできます。
 
 ### サイズと背景を切り替える
 
