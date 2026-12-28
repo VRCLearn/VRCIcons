@@ -48,6 +48,7 @@ namespace HierarchyDecoratorCI
             "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByShapeComponent",
             "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByUVTileComponent",
             "nadena.dev.modular_avatar.core.ModularAvatarMeshCutter",
+            "nadena.dev.modular_avatar.core.ModularAvatarScaleAdjuster",
             "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings",
             "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle",
             "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy",
@@ -70,7 +71,7 @@ namespace HierarchyDecoratorCI
             var read = assembly.GetType("VRCLearn.VRCIcons.IconPixels", true).GetMethod("ReadPixels", Flags);
             var getBadge = assembly.GetType("VRCLearn.VRCIcons.ModularAvatarArtwork", true).GetMethod("GetBadge", Flags);
             var native = typeof(EditorGUIUtility).GetMethod("LoadIconForSkin", Flags);
-            Color accent = new Color32(43, 170, 193, 255);
+            Color accent = new Color32(38, 170, 193, 255);
             Color32 pin = QualitySettings.activeColorSpace == ColorSpace.Linear ? accent.linear : accent;
             foreach (bool light in new[] { false, true })
             {
@@ -84,7 +85,7 @@ namespace HierarchyDecoratorCI
                         throw new InvalidOperationException("Incorrect MA badge for skin " + skin + ": " + badge);
                 }
                 foreach (string name in new[] { "MergeAnimator", "MaterialSetter", "MaterialSwap", "MeshCutter", "MeshSettings",
-                    "ObjectToggle", "RenameVRChatCollisionTags" })
+                    "ObjectToggle", "RenameVRChatCollisionTags", "ScaleAdjuster" })
                 {
                     var key = Enum.Parse(id, "ModularAvatar" + name);
                     var icon = preview.Invoke(null, new object[] { key, light }) as Texture2D;
@@ -231,6 +232,7 @@ namespace HierarchyDecoratorCI
                                 "VertexFilterByMaskComponent" => "VertexFilter",
                                 "VertexFilterByShapeComponent" => "VertexFilter",
                                 "VertexFilterByUVTileComponent" => "VertexFilter",
+                                "ModularAvatarScaleAdjuster" => "ScaleTool",
                                 "ModularAvatarMeshCutter" => "MeshCutter",
                                 "ModularAvatarBoneProxy" => "BoneProxy",
                                 "ModularAvatarMergeArmature" => "MergeArmature",

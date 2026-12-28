@@ -42,6 +42,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarMeshCutter:
                     assetType = "MeshCutter";
                     break;
+                case IconId.ModularAvatarScaleAdjuster:
+                    assetType = "ScaleTool";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -92,6 +95,8 @@ namespace VRCLearn.VRCIcons
             string prefix = light ? "" : "d_";
             switch (name)
             {
+                case "ScaleTool":
+                    return EditorGUIUtility.Load($"Icons/{prefix}{name}@2x.png") as Texture2D;
                 case "BoneProxy": return Icons.Preview(IconId.VRCPhysBone, light);
                 case "GlobalCollider": return Icons.Preview(IconId.VRCPhysBoneCollider, light);
                 // These are the icons assigned to the SDK's Expressions Menu and Parameters types.
