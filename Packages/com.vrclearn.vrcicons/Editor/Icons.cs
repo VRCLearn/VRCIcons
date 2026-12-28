@@ -51,6 +51,7 @@ namespace VRCLearn.VRCIcons
             Register(IconId.VertexFilterByUVTileComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByUVTileComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshCutter, "nadena.dev.modular_avatar.core.ModularAvatarMeshCutter, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarScaleAdjuster, "nadena.dev.modular_avatar.core.ModularAvatarScaleAdjuster, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarMoveTo, "nadena.dev.modular_avatar.core.ModularAvatarMoveTo, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
@@ -141,6 +142,7 @@ namespace VRCLearn.VRCIcons
             public static Texture2D VertexFilterByUVTileComponent => Get(IconId.VertexFilterByUVTileComponent);
             public static Texture2D ModularAvatarMeshCutter => Get(IconId.ModularAvatarMeshCutter);
             public static Texture2D ModularAvatarScaleAdjuster => Get(IconId.ModularAvatarScaleAdjuster);
+            public static Texture2D ModularAvatarMoveTo => Get(IconId.ModularAvatarMoveTo);
             public static Texture2D ModularAvatarMeshSettings => Get(IconId.ModularAvatarMeshSettings);
             public static Texture2D ModularAvatarObjectToggle => Get(IconId.ModularAvatarObjectToggle);
             public static Texture2D ModularAvatarBoneProxy => Get(IconId.ModularAvatarBoneProxy);

@@ -40,6 +40,7 @@ EditorIcons reads `Icons.RegisterPack`, `Icons.RegisterIcons` and `Icons.Registe
 | `Icons.ModularAvatar.VertexFilterByUVTileComponent` | MA script icon with shared triangle vertex badge |
 | `Icons.ModularAvatar.ModularAvatarMeshCutter` | MA script icon with diagonally cut Unity mesh badge |
 | `Icons.ModularAvatar.ModularAvatarScaleAdjuster` | MA script icon with Unity scale tool badge |
+| `Icons.ModularAvatar.ModularAvatarMoveTo` | MA script icon with Unity move tool badge |
 | `Icons.ModularAvatar.ModularAvatarMeshSettings` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarObjectToggle` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with mirrored gray PhysBone badge |
