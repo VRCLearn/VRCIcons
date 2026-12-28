@@ -55,5 +55,6 @@ namespace VRCLearn.VRCIcons
         ReplaceEndBoneWithEndpointPosition,
         GestureManager,
         VRCFury,
+        LACTextureCompressor,
     }
 }

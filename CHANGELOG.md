@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Added
 
+- Add a theme-aware LAC Texture Compressor icon under Tools and `Icons.Tools.LACTextureCompressor`.
 - Add a shared icon for all VRCFury components in the Tools category and `Icons.Tools.VRCFury`.
 
 ## [1.2.0] - 2026-12-28

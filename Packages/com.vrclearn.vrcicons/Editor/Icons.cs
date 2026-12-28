@@ -52,6 +52,7 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarGlobalCollider, "nadena.dev.modular_avatar.core.ModularAvatarGlobalCollider, nadena.dev.modular-avatar.core");
             Register(IconId.ModularAvatarRenameVRChatCollisionTags, "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags, nadena.dev.modular-avatar.core");
             Register(IconId.GestureManager, "BlackStartX.GestureManager.GestureManager, vrchat.blackstartx.gesture-manager");
+            Register(IconId.LACTextureCompressor, "dev.limitex.avatar.compressor.TextureCompressor, dev.limitex.avatar-compressor");
             Register(IconId.VRCFury, "VF.Model.VRCFury, VRCFury");
             if (Components.ContainsKey(IconId.VRCFury))
             {
@@ -139,6 +140,7 @@ namespace VRCLearn.VRCIcons
         {
             public static Texture2D GestureManager => Get(IconId.GestureManager);
             public static Texture2D VRCFury => Get(IconId.VRCFury);
+            public static Texture2D LACTextureCompressor => Get(IconId.LACTextureCompressor);
         }
 
         public static Texture2D Get(Component component) => component != null ? Get(component.GetType()) : null;
@@ -213,6 +215,11 @@ namespace VRCLearn.VRCIcons
         private static Texture2D Load(IconId id, Type type, bool light)
         {
             if (AvatarOptimizerArtwork.Labels.ContainsKey(id)) return AvatarOptimizerArtwork.Get(id, light);
+            if (id == IconId.LACTextureCompressor)
+            {
+                var guid = light ? "1e603a94367f4d7ba77af42dc4270a04" : "0852d63656be41b480c579850543d894";
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(guid));
+            }
             if (UsesFixedArtwork(id)) return BundledIcon(id);
             if (type == null) return BundledPreview(id, light);
             switch (id)

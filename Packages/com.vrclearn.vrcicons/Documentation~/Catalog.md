@@ -4,6 +4,7 @@ All properties return a shared UnityEngine.Texture2D or null.
 
 | Property | Source |
 | --- | --- |
+| `Icons.Tools.LACTextureCompressor` | Theme-aware LAC lettermark for Limitex Avatar Compressor |
 | `Icons.Tools.VRCFury` | Bundled VRCF lettermark shared by VRCFury components, including haptics, gizmos and Udon behaviours |
 | `Icons.Tools.GestureManager` | Bundled speech bubble with a gray play button |
 | `Icons.VRChat.VRCAvatarDescriptor` | Assigned script icon or bundled PNG |

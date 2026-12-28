@@ -8,4 +8,6 @@ Use Node.js 22 or newer. From this directory run `npm ci --ignore-scripts` once,
 
 Use self-contained SVG paths and shapes with a 64 × 64 px canvas. Keep the AAO mark centered. The editor shifts it up 16 px and left 4 px when composing badges. Common symbols use alpha as a mask, with color supplied by the editor. Keep these PNGs and the AAO mark readable and uncompressed. The Unity package only needs the PNGs.
 
+The LAC lettermark uses Noto Mono Regular converted to paths. The exporter does not require a font installation.
+
 The SVG artwork is released under [CC0 1.0](../Packages/com.vrclearn.vrcicons/Icons/LICENSE.txt). Unity-supplied constraint icons are tinted in the editor and are not part of this source set.

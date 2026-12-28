@@ -1,0 +1,21 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <title>LAC Texture Compressor</title>
+    <g>
+        <path fill="none" stroke="#65dbc1" stroke-width="5" stroke-linejoin="round" d="M 4.5 17 L 4.5 6.5 L 25 6.5 L 29 10.5"/>
+        <g transform="matrix(-1 0 0 1 64 0)">
+            <path fill="none" stroke="#65dbc1" stroke-width="5" stroke-linejoin="round" d="M 4.5 17 L 4.5 6.5 L 25 6.5 L 29 10.5"/>
+        </g>
+        <g transform="matrix(1 0 0 -1 0 64)">
+            <path fill="none" stroke="#65dbc1" stroke-width="5" stroke-linejoin="round" d="M 4.5 17 L 4.5 6.5 L 25 6.5 L 29 10.5"/>
+        </g>
+        <g transform="matrix(-1 0 0 -1 64 64)">
+            <path fill="none" stroke="#65dbc1" stroke-width="5" stroke-linejoin="round" d="M 4.5 17 L 4.5 6.5 L 25 6.5 L 29 10.5"/>
+        </g>
+    </g>
+    <g fill="#c4c4c4" stroke="#c4c4c4" stroke-width="1.65" stroke-linejoin="round">
+        <path transform="translate(-1 0)" d="M 6.0495605 44 L 6.0495605 20.442383 L 9.062744 20.442383 L 9.062744 41.325195 L 19.294678 41.325195 L 19.294678 44 L 6.0495605 44 Z"/>
+        <path fill-rule="evenodd" d="M 38.292 44 L 35.956 36.701 H 28.044 L 25.708 44 H 22.63 L 30.429 20.346 H 33.571 L 41.37 44 Z
+            M 35.102 34.042 L 32.88 26.864 Q 32.35 25.18 32 23.568 Q 31.65 25.18 31.12 26.864 L 28.898 34.042 Z"/>
+        <path transform="translate(-1 0)" d="M 60.01294 40.76123 L 60.01294 43.371582 Q 57.660397 44.32227 54.244385 44.32227 Q 49.26538 44.32227 46.622803 41.164063 Q 43.980225 38.00586 43.980225 32.188965 Q 43.980225 26.61377 46.864506 23.358887 Q 49.74878 20.104004 54.743896 20.104004 Q 58.28882 20.104004 60.915283 21.489746 L 59.658447 24.003418 Q 57.177002 22.746584 54.743896 22.746584 Q 51.27954 22.746584 49.21704 25.300537 Q 47.15454 27.854492 47.15454 32.22119 Q 47.15454 36.845703 49.088135 39.270752 Q 51.02173 41.6958 54.743896 41.6958 Q 56.838623 41.6958 60.01294 40.76123 Z"/>
+    </g>
+</svg>
