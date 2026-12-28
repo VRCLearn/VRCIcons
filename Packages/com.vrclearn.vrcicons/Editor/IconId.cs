@@ -38,6 +38,8 @@ namespace VRCLearn.VRCIcons
         ModularAvatarPBBlocker,
         ModularAvatarRemoveVertexColor,
         ModularAvatarFloorAdjuster,
+        ModularAvatarWorldFixedObject,
+        ModularAvatarWorldScaleObject,
         ModularAvatarMeshSettings,
         ModularAvatarObjectToggle,
         ModularAvatarBoneProxy,

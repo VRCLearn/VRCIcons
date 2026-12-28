@@ -63,6 +63,10 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarFloorAdjuster:
                     assetType = "FloorAdjuster";
                     break;
+                case IconId.ModularAvatarWorldFixedObject:
+                case IconId.ModularAvatarWorldScaleObject:
+                    assetType = "VRCSceneDescriptor";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -124,6 +128,7 @@ namespace VRCLearn.VRCIcons
             string prefix = light ? "" : "d_";
             switch (name)
             {
+                case "VRCSceneDescriptor": return Icons.Preview(IconId.VRCSceneDescriptor, light);
                 case "ScaleTool":
                 case "MoveTool":
                 case "Settings":

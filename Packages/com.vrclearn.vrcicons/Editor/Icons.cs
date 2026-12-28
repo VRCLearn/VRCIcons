@@ -57,6 +57,8 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarPBBlocker, "nadena.dev.modular_avatar.core.ModularAvatarPBBlocker, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarRemoveVertexColor, "nadena.dev.modular_avatar.core.ModularAvatarRemoveVertexColor, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarFloorAdjuster, "nadena.dev.modular_avatar.core.ModularAvatarFloorAdjuster, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarWorldFixedObject, "nadena.dev.modular_avatar.core.ModularAvatarWorldFixedObject, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarWorldScaleObject, "nadena.dev.modular_avatar.core.ModularAvatarWorldScaleObject, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
@@ -153,6 +155,8 @@ namespace VRCLearn.VRCIcons
             public static Texture2D ModularAvatarPBBlocker => Get(IconId.ModularAvatarPBBlocker);
             public static Texture2D ModularAvatarRemoveVertexColor => Get(IconId.ModularAvatarRemoveVertexColor);
             public static Texture2D ModularAvatarFloorAdjuster => Get(IconId.ModularAvatarFloorAdjuster);
+            public static Texture2D ModularAvatarWorldFixedObject => Get(IconId.ModularAvatarWorldFixedObject);
+            public static Texture2D ModularAvatarWorldScaleObject => Get(IconId.ModularAvatarWorldScaleObject);
             public static Texture2D ModularAvatarMeshSettings => Get(IconId.ModularAvatarMeshSettings);
             public static Texture2D ModularAvatarObjectToggle => Get(IconId.ModularAvatarObjectToggle);
             public static Texture2D ModularAvatarBoneProxy => Get(IconId.ModularAvatarBoneProxy);
