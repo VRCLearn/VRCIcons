@@ -9,7 +9,7 @@ namespace VRCLearn.VRCIcons
     internal sealed class IconBrowser : EditorWindow
     {
         private static readonly IconId[] Entries = (IconId[])Enum.GetValues(typeof(IconId));
-        private static readonly string[] Groups = { "All", "Avatars", "Worlds", "Dynamics", "Constraints", "Modular Avatar", "Shared", "AAO" };
+        private static readonly string[] Groups = { "All", "Avatars", "Worlds", "Dynamics", "Constraints", "Modular Avatar", "Shared", "AAO", "Tools" };
         private static readonly string[] Sizes = { "16", "32", "64" };
         private readonly Dictionary<IconId, string> labels = new Dictionary<IconId, string>();
         private Vector2 scroll;
@@ -33,6 +33,7 @@ namespace VRCLearn.VRCIcons
             switch (id)
             {
                 case IconId.VRCAvatarDescriptor: return 1;
+                case IconId.GestureManager: return 8;
                 case IconId.PipelineManager: return 6;
                 case IconId.VRCSceneDescriptor:
                 case IconId.VRCMirrorReflection: return 2;
@@ -89,9 +90,10 @@ namespace VRCLearn.VRCIcons
                 bool shared = category == 6;
                 if (group != 0 && group != category && !(shared && (group == 1 || group == 2))) continue;
                 string label = DisplayName(id);
-                string provider = category == 7 ? "AvatarOptimizer" : category == 5 ? "ModularAvatar" : "VRChat";
+                string provider = category == 8 ? "Tools" : category == 7 ? "AvatarOptimizer" : category == 5 ? "ModularAvatar" : "VRChat";
                 string categoryName = shared ? "Avatars & Worlds" : Groups[category];
-                if ((key + " " + label + " " + categoryName + " " + provider).Replace(" ", "")
+                string alias = id == IconId.GestureManager ? "GM" : "";
+                if ((alias + " " + key + " " + label + " " + categoryName + " " + provider).Replace(" ", "")
                     .IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
                     continue;
 
@@ -113,7 +115,7 @@ namespace VRCLearn.VRCIcons
                 string status = categoryName;
                 if (Icons.ComponentType(id) == null)
                     status = icon != null ? "Preview only (component unavailable)" :
-                        (category == 5 ? "Modular Avatar" : category == 1 ? "Avatars SDK" :
+                        (category == 8 ? label : category == 5 ? "Modular Avatar" : category == 1 ? "Avatars SDK" :
                         category == 2 ? "Worlds SDK" : "VRChat SDK") + " not installed or type unavailable";
                 else if (icon == null)
                     status = "No native icon available";

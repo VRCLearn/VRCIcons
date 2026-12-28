@@ -53,5 +53,6 @@ namespace VRCLearn.VRCIcons
         MaxTextureSize,
         ClearEndpointPosition,
         ReplaceEndBoneWithEndpointPosition,
+        GestureManager,
     }
 }

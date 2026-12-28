@@ -4,6 +4,7 @@ All properties return a shared UnityEngine.Texture2D or null.
 
 | Property | Source |
 | --- | --- |
+| `Icons.Tools.GestureManager` | Bundled speech bubble with a gray play button |
 | `Icons.VRChat.VRCAvatarDescriptor` | Assigned script icon or bundled PNG |
 | `Icons.VRChat.VRCSceneDescriptor` | Assigned script icon or bundled theme-aware globe PNG |
 | `Icons.VRChat.PipelineManager` | Bundled teal ID card PNG for avatars and worlds |

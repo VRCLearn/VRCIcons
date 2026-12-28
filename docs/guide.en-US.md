@@ -59,6 +59,9 @@ static class ComponentLabels
     public static GUIContent Optimize() =>
         new GUIContent("AAO Trace And Optimize", Icons.AvatarOptimizer.TraceAndOptimize);
 
+    public static GUIContent Simulate() =>
+        new GUIContent("Gesture Manager", Icons.Tools.GestureManager);
+
     public static Texture2D Find(Component component) =>
         Icons.TryGet(component, out var icon) ? icon : null;
 }
