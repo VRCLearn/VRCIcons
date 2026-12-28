@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Added
+
+- Add a VRCFury icon for the main component in the Tools category and `Icons.Tools.VRCFury`.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

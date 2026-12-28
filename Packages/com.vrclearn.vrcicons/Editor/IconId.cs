@@ -54,5 +54,6 @@ namespace VRCLearn.VRCIcons
         ClearEndpointPosition,
         ReplaceEndBoneWithEndpointPosition,
         GestureManager,
+        VRCFury,
     }
 }

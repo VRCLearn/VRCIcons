@@ -33,7 +33,8 @@ namespace VRCLearn.VRCIcons
             switch (id)
             {
                 case IconId.VRCAvatarDescriptor: return 1;
-                case IconId.GestureManager: return 8;
+                case IconId.GestureManager:
+                case IconId.VRCFury: return 8;
                 case IconId.PipelineManager: return 6;
                 case IconId.VRCSceneDescriptor:
                 case IconId.VRCMirrorReflection: return 2;
@@ -47,6 +48,7 @@ namespace VRCLearn.VRCIcons
 
         private string DisplayName(IconId id)
         {
+            if (id == IconId.VRCFury) return "VRCFury";
             if (labels.TryGetValue(id, out var label)) return label;
             if (AvatarOptimizerArtwork.Labels.TryGetValue(id, out label)) return label;
             var type = Icons.ComponentType(id);

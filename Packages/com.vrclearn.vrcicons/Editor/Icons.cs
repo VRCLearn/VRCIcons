@@ -52,6 +52,7 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarGlobalCollider, "nadena.dev.modular_avatar.core.ModularAvatarGlobalCollider, nadena.dev.modular-avatar.core");
             Register(IconId.ModularAvatarRenameVRChatCollisionTags, "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags, nadena.dev.modular-avatar.core");
             Register(IconId.GestureManager, "BlackStartX.GestureManager.GestureManager, vrchat.blackstartx.gesture-manager");
+            Register(IconId.VRCFury, "VF.Model.VRCFury, VRCFury");
             foreach (var id in AvatarOptimizerArtwork.Labels.Keys)
                 Register(id, $"Anatawa12.AvatarOptimizer.{id}, com.anatawa12.avatar-optimizer.runtime");
         }
@@ -129,6 +130,7 @@ namespace VRCLearn.VRCIcons
         public static class Tools
         {
             public static Texture2D GestureManager => Get(IconId.GestureManager);
+            public static Texture2D VRCFury => Get(IconId.VRCFury);
         }
 
         public static Texture2D Get(Component component) => component != null ? Get(component.GetType()) : null;
@@ -150,7 +152,7 @@ namespace VRCLearn.VRCIcons
         internal static Texture2D Preview(IconId id, bool light)
         {
             var type = ComponentType(id);
-            var key = (id, light && id != IconId.PipelineManager && id != IconId.GestureManager);
+            var key = (id, light && !UsesFixedArtwork(id));
             // Cache a missing source, but rebuild a Unity texture that was destroyed.
             if (Cache.TryGetValue(key, out var icon) && (ReferenceEquals(icon, null) || icon != null))
                 return icon;
@@ -177,6 +179,9 @@ namespace VRCLearn.VRCIcons
             return EditorGUIUtility.GetIconForObject(source) as Texture2D;
         }
 
+        private static bool UsesFixedArtwork(IconId id) =>
+            id == IconId.PipelineManager || id == IconId.GestureManager || id == IconId.VRCFury;
+
         private static Texture2D BundledIcon(IconId id)
         {
             string path;
@@ -184,6 +189,7 @@ namespace VRCLearn.VRCIcons
             {
                 case IconId.VRCAvatarDescriptor: path = AssetDatabase.GUIDToAssetPath("c192d5342fd24148a2cc53986cc7532e"); break;
                 case IconId.VRCSceneDescriptor: path = AssetDatabase.GUIDToAssetPath("c50aaab8ea1c48e29061b85c8c7c85ac"); break;
+                case IconId.VRCFury: path = AssetDatabase.GUIDToAssetPath("639f11b5f194499887a997c47de4135f"); break;
                 case IconId.GestureManager: path = AssetDatabase.GUIDToAssetPath("2ac47d3c97ec4040a4431d4933e19ab1"); break;
                 case IconId.PipelineManager: path = AssetDatabase.GUIDToAssetPath("4737e377a0a64b0ba44e4023d5d49444"); break;
                 case IconId.VRCMirrorReflection: path = AssetDatabase.GUIDToAssetPath("4a2b4e16df2e4cfd93e5772865c6e610"); break;
@@ -199,7 +205,7 @@ namespace VRCLearn.VRCIcons
         private static Texture2D Load(IconId id, Type type, bool light)
         {
             if (AvatarOptimizerArtwork.Labels.ContainsKey(id)) return AvatarOptimizerArtwork.Get(id, light);
-            if (id == IconId.PipelineManager || id == IconId.GestureManager) return BundledIcon(id);
+            if (UsesFixedArtwork(id)) return BundledIcon(id);
             if (type == null) return BundledPreview(id, light);
             switch (id)
             {
