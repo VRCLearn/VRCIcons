@@ -98,6 +98,6 @@ static UnityEngine.Texture2D FindAimIcon()
 
 ### 範例與整合
 
-透過 UPM 或 VPM 安裝後，在 **Package Manager → VRCIcons → Samples** 匯入 **Icon button**，再開啟 **Tools → VRCLearn → Samples → Icon button**。以下擴充功能也會自動偵測 VRCIcons。
+透過 UPM 或 VPM 安裝後，在 **Package Manager → VRCIcons → Samples** 匯入 **Icon button**，再開啟 **Tools → VRCLearn → Samples → Icon button**。安裝 [EditorIcons](https://github.com/VRCLearn/EditorIcons) 後，可透過 **Tools → EditorIcons** 瀏覽圖示，並在以下擴充功能中使用 VRCIcons。
 
 [HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) · [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator)

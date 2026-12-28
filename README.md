@@ -24,15 +24,11 @@
 
 ### Find an icon and copy its C# property
 
-Open **Tools → VRCLearn → VRCIcons**. Filter by category or type a menu label or C# class name. Click **Copy** to copy the full property expression.
-
-<p align="center"><img src="docs/assets/demos/en-US/search.svg" alt="Search for PhysBone · Copy"></p>
+Install [EditorIcons](https://github.com/VRCLearn/EditorIcons) for the optional browser. Open **Tools → EditorIcons**. Filter by category or type a menu label or C# class name. Click **Copy** to copy the full property expression.
 
 ### Preview sizes and backgrounds
 
 Switch between 16, 32 and 64 px. Use **Light** to compare backgrounds. The API follows the editor theme.
-
-<p align="center"><img src="docs/assets/demos/en-US/preview.svg" alt="Preview sizes and backgrounds"></p>
 
 VRCIcons runs independently. The browser can preview bundled images without the component. The C# API requires the component type and, for some icons, the original package texture.
 

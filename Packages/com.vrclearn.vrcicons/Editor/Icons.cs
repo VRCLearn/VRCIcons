@@ -9,7 +9,7 @@ using UnityEngine;
 namespace VRCLearn.VRCIcons
 {
     /// <summary>Editor-only, shared textures. Call on the main thread. Do not modify or destroy returned textures.</summary>
-    public static class Icons
+    public static partial class Icons
     {
         private static readonly Dictionary<(IconId, bool), Texture2D> Cache = new Dictionary<(IconId, bool), Texture2D>();
         private static readonly Dictionary<Type, IconId> Matches = new Dictionary<Type, IconId>();
@@ -80,13 +80,13 @@ namespace VRCLearn.VRCIcons
         }
 
         /// <summary>Publish original script icon requirements separately from the artwork catalog.</summary>
-        public static void RegisterComponentRules(Action<Type, string, long, Func<Texture2D>> add)
+        public static void RegisterComponentRules(Action<Type, string, long, string> add)
         {
             foreach (var entry in Matches)
             {
                 var id = entry.Value;
                 SourceIcons.TryGetValue(id, out var guid);
-                add(entry.Key, guid, guid == null ? 0L : 2800000L, () => Get(id));
+                add(entry.Key, guid, guid == null ? 0L : 2800000L, CatalogId(id));
             }
         }
 

@@ -98,6 +98,6 @@ VRChat 컴포넌트 7종은 스크립트 아이콘을 우선 사용하며 없으
 
 ### 샘플 및 연동
 
-UPM 또는 VPM으로 설치한 경우 **Package Manager → VRCIcons → Samples**에서 **Icon button**을 가져온 뒤 **Tools → VRCLearn → Samples → Icon button**을 엽니다. 다음 확장 기능도 VRCIcons를 자동으로 감지합니다.
+UPM 또는 VPM으로 설치한 경우 **Package Manager → VRCIcons → Samples**에서 **Icon button**을 가져온 뒤 **Tools → VRCLearn → Samples → Icon button**을 엽니다. [EditorIcons](https://github.com/VRCLearn/EditorIcons)를 설치하면 **Tools → EditorIcons**에서 아이콘을 찾아보고 다음 확장 기능에서 VRCIcons를 사용할 수 있습니다.
 
 [HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) · [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator)

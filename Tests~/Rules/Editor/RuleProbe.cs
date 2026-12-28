@@ -14,12 +14,22 @@ public static class RuleProbe
     public const string C = "2ac47d3c97ec4040a4431d4933e19ab1";
     private const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Static;
 
-    public static void RegisterComponentRules(Action<Type, string, long, Func<Texture2D>> add)
+    public static void RegisterPack(Action<string, string, string, string> add) =>
+        add("RuleProbe", "RuleProbe", "Tests", null);
+
+    public static void RegisterIcons(Action<string, string, string[], string, string, bool, Func<bool, Texture2D>> add)
     {
-        add(typeof(IconParent), null, 0, () => Asset(C));
-        add(typeof(IconParent), A, 2800000, () => Asset(B));
-        add(typeof(IconParent), B, 2800000, () => Asset(A));
-        add(typeof(IconChild), B, 123, () => Asset(A));
+        add("icon0", "icon0", new[] { "Tests" }, null, null, false, light => Asset(A));
+        add("icon1", "icon1", new[] { "Tests" }, null, null, false, light => Asset(B));
+        add("icon2", "icon2", new[] { "Tests" }, null, null, false, light => Asset(C));
+    }
+
+    public static void RegisterComponentRules(Action<Type, string, long, string> add)
+    {
+        add(typeof(IconParent), null, 0, "icon2");
+        add(typeof(IconParent), A, 2800000, "icon1");
+        add(typeof(IconParent), B, 2800000, "icon0");
+        add(typeof(IconChild), B, 123, "icon0");
     }
 
     public static Texture2D Asset(string guid) =>
@@ -65,6 +75,14 @@ public static class RuleProbe
 
 public static class SecondPack
 {
-    public static void RegisterComponentRules(Action<Type, string, long, Func<Texture2D>> add) =>
-        add(typeof(IconChild), RuleProbe.B, 2800000, () => RuleProbe.Asset(RuleProbe.C));
+    public static void RegisterPack(Action<string, string, string, string> add) =>
+        add("SecondPack", "SecondPack", "Tests", null);
+
+    public static void RegisterIcons(Action<string, string, string[], string, string, bool, Func<bool, Texture2D>> add)
+    {
+        add("icon0", "icon0", new[] { "Tests" }, null, null, false, light => RuleProbe.Asset(RuleProbe.C));
+    }
+
+    public static void RegisterComponentRules(Action<Type, string, long, string> add) =>
+        add(typeof(IconChild), RuleProbe.B, 2800000, "icon0");
 }

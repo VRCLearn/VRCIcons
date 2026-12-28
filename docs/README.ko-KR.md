@@ -24,15 +24,11 @@
 
 ### 아이콘 검색 및 C# 프로퍼티 복사
 
-**Tools → VRCLearn → VRCIcons**를 엽니다. 카테고리로 필터링하거나 메뉴 이름 또는 C# 클래스 이름을 입력하세요. **Copy**를 누르면 전체 프로퍼티 표현식이 복사됩니다.
-
-<p align="center"><img src="assets/demos/ko-KR/search.svg" alt="PhysBone 검색 → Copy"></p>
+브라우저를 사용하려면 [EditorIcons](https://github.com/VRCLearn/EditorIcons)를 설치하세요. **Tools → EditorIcons**를 엽니다. 카테고리로 필터링하거나 메뉴 이름 또는 C# 클래스 이름을 입력하세요. **Copy**를 누르면 전체 프로퍼티 표현식이 복사됩니다.
 
 ### 크기와 배경 미리 보기
 
 16, 32, 64px 중에서 선택하고 **Light**로 배경을 전환하세요. API는 에디터 테마를 따릅니다.
-
-<p align="center"><img src="assets/demos/ko-KR/preview.svg" alt="크기와 배경 미리 보기"></p>
 
 VRCIcons는 독립적으로 실행됩니다. 해당 컴포넌트 없이도 내장 아이콘을 미리 볼 수 있습니다. C# API에는 해당 컴포넌트 타입이 필요하며 일부 아이콘에는 원본 패키지의 텍스처도 필요합니다.
 

@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Changed
 
+- Move browsing to Tools → EditorIcons in the optional EditorIcons package. Keep the standalone VRCIcons C# API.
+
 - Publish source-specific component rules for HierarchyDecorator and InspectorDecorator. The catalog returns artwork independently of script icon assignments. Update both consumers alongside this package.
 
 ## [1.2.0] - 2026-12-28

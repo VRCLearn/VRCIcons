@@ -98,6 +98,6 @@ VRChat の 7 種のコンポーネントはスクリプトのアイコンを優�
 
 ### サンプルと連携
 
-UPM または VPM で導入した場合は **Package Manager → VRCIcons → Samples** から **Icon button** をインポートし、**Tools → VRCLearn → Samples → Icon button** を開きます。次の拡張機能も VRCIcons を自動検出します。
+UPM または VPM で導入した場合は **Package Manager → VRCIcons → Samples** から **Icon button** をインポートし、**Tools → VRCLearn → Samples → Icon button** を開きます。[EditorIcons](https://github.com/VRCLearn/EditorIcons) をインストールすると **Tools → EditorIcons** でプレビューでき、次の拡張機能で VRCIcons を利用できます。
 
 [HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) · [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator)

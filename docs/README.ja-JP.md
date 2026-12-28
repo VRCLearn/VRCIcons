@@ -24,15 +24,11 @@
 
 ### アイコンを検索して C# のプロパティをコピー
 
-**Tools → VRCLearn → VRCIcons** を開きます。カテゴリで絞り込むか、メニュー名や C# のクラス名を入力します。**Copy** で完全修飾されたプロパティ式をコピーできます。
-
-<p align="center"><img src="assets/demos/ja-JP/search.svg" alt="PhysBone を検索 → Copy"></p>
+ブラウザーを使うには [EditorIcons](https://github.com/VRCLearn/EditorIcons) をインストールしてください。 **Tools → EditorIcons** を開きます。カテゴリで絞り込むか、メニュー名や C# のクラス名を入力します。**Copy** で完全修飾されたプロパティ式をコピーできます。
 
 ### サイズと背景を切り替える
 
 16、32、64 px から選び、**Light** で背景を切り替えます。API はエディターのテーマに従います。
-
-<p align="center"><img src="assets/demos/ja-JP/preview.svg" alt="サイズと背景を切り替える"></p>
 
 VRCIcons は単独で動作します。同梱のアイコンはコンポーネントがなくてもプレビューできます。C# API には対応するコンポーネントが必要です。一部のアイコンには元のパッケージのテクスチャも必要です。
 

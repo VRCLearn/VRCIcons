@@ -24,15 +24,11 @@
 
 ### 搜尋圖示並複製 C# 屬性
 
-開啟 **Tools → VRCLearn → VRCIcons**，依類別篩選，或輸入元件選單名稱、C# 類別名稱。點選 **Copy** 即可複製包含命名空間的完整屬性運算式。
-
-<p align="center"><img src="assets/demos/zh-TW/search.svg" alt="搜尋 PhysBone → Copy"></p>
+需要瀏覽器時請安裝 [EditorIcons](https://github.com/VRCLearn/EditorIcons)。 開啟 **Tools → EditorIcons**，依類別篩選，或輸入元件選單名稱、C# 類別名稱。點選 **Copy** 即可複製包含命名空間的完整屬性運算式。
 
 ### 預覽尺寸與背景
 
 切換 16、32、64 像素預覽，用 **Light** 比較深淺背景。API 傳回的圖示會跟隨編輯器佈景主題。
-
-<p align="center"><img src="assets/demos/zh-TW/preview.svg" alt="預覽尺寸與背景"></p>
 
 VRCIcons 可獨立執行。無須安裝對應元件即可預覽內建圖示。C# API 需要對應的元件類型，部分圖示還需要原套件的紋理。
 

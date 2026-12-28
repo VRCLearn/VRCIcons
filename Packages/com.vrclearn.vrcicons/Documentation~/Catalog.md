@@ -2,7 +2,7 @@
 
 All properties return a shared UnityEngine.Texture2D or null. `Icons.Get` and `Icons.TryGet` look up catalog artwork by type, including base types.
 
-HierarchyDecorator and InspectorDecorator evaluate `Icons.RegisterComponentRules` separately. Modular Avatar rules require the MA script texture (GUID `a8edd5bd1a0a64a40aa99cc09fb5f198`, local file ID `2800000`). Other rules require a script with no assigned icon. Changing a script icon does not change the catalog.
+EditorIcons reads `Icons.RegisterPack`, `Icons.RegisterIcons` and `Icons.RegisterComponentRules` for all consumers. Open **Tools → EditorIcons** with both packages installed. The catalog ID is the property path without `Icons.`, for example `IconCatalog.Get("com.vrclearn.vrcicons", "VRChat.VRCPhysBone")`. Modular Avatar rules require the MA script texture (GUID `a8edd5bd1a0a64a40aa99cc09fb5f198`, local file ID `2800000`). Other rules require a script with no assigned icon. Changing a script icon does not change the catalog.
 
 | Property | Source |
 | --- | --- |

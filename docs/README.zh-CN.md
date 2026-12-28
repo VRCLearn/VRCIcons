@@ -24,15 +24,11 @@
 
 ### 查找图标，复制 C# 属性
 
-打开 **Tools → VRCLearn → VRCIcons**，按类别筛选，或输入组件菜单名称、C# 类名。点击 **Copy** 即可复制包含命名空间的完整属性表达式。
-
-<p align="center"><img src="assets/demos/zh-CN/search.svg" alt="搜索 PhysBone → Copy"></p>
+需要浏览器时请安装 [EditorIcons](https://github.com/VRCLearn/EditorIcons)。 打开 **Tools → EditorIcons**，按类别筛选，或输入组件菜单名称、C# 类名。点击 **Copy** 即可复制包含命名空间的完整属性表达式。
 
 ### 预览尺寸和背景
 
 切换 16、32、64 像素预览，用 **Light** 对比深浅背景。API 返回的图标跟随编辑器主题。
-
-<p align="center"><img src="assets/demos/zh-CN/preview.svg" alt="预览尺寸和背景"></p>
 
 VRCIcons 可以独立运行。无需安装对应组件即可预览内置图标。C# API 需要对应的组件类型，部分图标还需要原包的纹理。
 
