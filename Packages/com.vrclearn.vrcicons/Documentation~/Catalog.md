@@ -44,6 +44,7 @@ EditorIcons reads `Icons.RegisterPack`, `Icons.RegisterIcons` and `Icons.Registe
 | `Icons.ModularAvatar.ModularAvatarVRChatSettings` | MA script icon with Unity settings gear badge |
 | `Icons.ModularAvatar.ModularAvatarOutfitRoot` | MA script icon with Unity Cloth T-shirt badge |
 | `Icons.ModularAvatar.ModularAvatarPBBlocker` | MA script icon with crossed-out VRC PhysBone badge |
+| `Icons.ModularAvatar.ModularAvatarRemoveVertexColor` | MA script icon with crossed-out Unity color picker badge |
 | `Icons.ModularAvatar.ModularAvatarMeshSettings` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarObjectToggle` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with mirrored gray PhysBone badge |

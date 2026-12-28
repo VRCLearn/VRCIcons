@@ -36,6 +36,7 @@ namespace VRCLearn.VRCIcons
         ModularAvatarVRChatSettings,
         ModularAvatarOutfitRoot,
         ModularAvatarPBBlocker,
+        ModularAvatarRemoveVertexColor,
         ModularAvatarMeshSettings,
         ModularAvatarObjectToggle,
         ModularAvatarBoneProxy,

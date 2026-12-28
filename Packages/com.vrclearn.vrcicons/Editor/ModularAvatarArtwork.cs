@@ -57,6 +57,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarPBBlocker:
                     assetType = "PBBlocker";
                     break;
+                case IconId.ModularAvatarRemoveVertexColor:
+                    assetType = "RemoveVertexColor";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -101,6 +104,7 @@ namespace VRCLearn.VRCIcons
                 badgePixels = bone;
                 StrikeThrough(badgePixels, light, 3);
             }
+            if (id == IconId.ModularAvatarRemoveVertexColor) StrikeThrough(badgePixels, light, 5);
             if (id == IconId.ModularAvatarBoneProxy) MirrorBone(badgePixels, light);
             var icon = Compose("MA_" + assetType, ReadPixels(original), new Rect(0, Size - 48, 48, 48), badgePixels);
             return icon != null ? icon : original;
@@ -121,6 +125,8 @@ namespace VRCLearn.VRCIcons
                 case "MoveTool":
                 case "Settings":
                     return EditorGUIUtility.Load($"Icons/{prefix}{name}@2x.png") as Texture2D;
+                case "RemoveVertexColor":
+                    return EditorGUIUtility.Load($"Icons/{prefix}ColorPicker.CycleColor.png") as Texture2D;
                 case "PBBlocker":
                 case "BoneProxy": return Icons.Preview(IconId.VRCPhysBone, light);
                 case "GlobalCollider": return Icons.Preview(IconId.VRCPhysBoneCollider, light);
