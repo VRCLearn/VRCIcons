@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-[assembly: System.Reflection.AssemblyMetadata("UnityDecorator.ComponentIconRules", "VRCLearn.VRCIcons.Icons")]
+[assembly: System.Reflection.AssemblyMetadata("VRCLearn.EditorIconRules", "VRCLearn.VRCIcons.Icons")]
 
 namespace VRCLearn.VRCIcons
 {
@@ -80,7 +80,7 @@ namespace VRCLearn.VRCIcons
         }
 
         /// <summary>Publish original script icon requirements separately from the artwork catalog.</summary>
-        public static void RegisterRules(Action<Type, string, long, Func<Texture2D>> add)
+        public static void RegisterComponentRules(Action<Type, string, long, Func<Texture2D>> add)
         {
             foreach (var entry in Matches)
             {

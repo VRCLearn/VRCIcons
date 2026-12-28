@@ -4,8 +4,8 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-[assembly: AssemblyMetadata("UnityDecorator.ComponentIconRules", "RuleProbe")]
-[assembly: AssemblyMetadata("UnityDecorator.ComponentIconRules", "SecondPack")]
+[assembly: AssemblyMetadata("VRCLearn.EditorIconRules", "RuleProbe")]
+[assembly: AssemblyMetadata("VRCLearn.EditorIconRules", "SecondPack")]
 
 public static class RuleProbe
 {
@@ -14,7 +14,7 @@ public static class RuleProbe
     public const string C = "2ac47d3c97ec4040a4431d4933e19ab1";
     private const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Static;
 
-    public static void RegisterRules(Action<Type, string, long, Func<Texture2D>> add)
+    public static void RegisterComponentRules(Action<Type, string, long, Func<Texture2D>> add)
     {
         add(typeof(IconParent), null, 0, () => Asset(C));
         add(typeof(IconParent), A, 2800000, () => Asset(B));
@@ -65,6 +65,6 @@ public static class RuleProbe
 
 public static class SecondPack
 {
-    public static void RegisterRules(Action<Type, string, long, Func<Texture2D>> add) =>
+    public static void RegisterComponentRules(Action<Type, string, long, Func<Texture2D>> add) =>
         add(typeof(IconChild), RuleProbe.B, 2800000, () => RuleProbe.Asset(RuleProbe.C));
 }
