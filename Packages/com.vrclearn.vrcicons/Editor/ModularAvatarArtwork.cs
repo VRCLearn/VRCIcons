@@ -67,6 +67,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarWorldScaleObject:
                     assetType = "VRCSceneDescriptor";
                     break;
+                case IconId.ModularAvatarNativeFT:
+                    assetType = "NativeFT";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -161,6 +164,7 @@ namespace VRCLearn.VRCIcons
         {
             if (name == "Pencil") return LoadArtwork(PencilGuid, Gray(light));
             if (name == "FloorAdjuster") return LoadArtwork(FloorAdjusterGuid, Gray(light));
+            if (name == "NativeFT") return LoadArtwork(NativeFTGuid, Gray(light));
             if (name == "VertexFilter") return LoadArtwork(VertexFilterGuid, Gray(light));
             if (name == "BlendShape") return LoadArtwork(BlendShapeGuid, Gray(light));
             if (name != "MergeArmature") return null;

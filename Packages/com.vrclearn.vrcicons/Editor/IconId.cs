@@ -40,6 +40,7 @@ namespace VRCLearn.VRCIcons
         ModularAvatarFloorAdjuster,
         ModularAvatarWorldFixedObject,
         ModularAvatarWorldScaleObject,
+        ModularAvatarNativeFT,
         ModularAvatarMeshSettings,
         ModularAvatarObjectToggle,
         ModularAvatarBoneProxy,

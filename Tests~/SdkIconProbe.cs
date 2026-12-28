@@ -57,6 +57,7 @@ namespace HierarchyDecoratorCI
             "nadena.dev.modular_avatar.core.ModularAvatarFloorAdjuster",
             "nadena.dev.modular_avatar.core.ModularAvatarWorldFixedObject",
             "nadena.dev.modular_avatar.core.ModularAvatarWorldScaleObject",
+            "nadena.dev.modular_avatar.core.ModularAvatarNativeFT",
             "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings",
             "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle",
             "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy",
@@ -95,7 +96,7 @@ namespace HierarchyDecoratorCI
                 foreach (string name in new[] { "MergeAnimator", "MaterialSetter", "MaterialSwap", "MeshCutter", "MeshSettings",
                     "ObjectToggle", "RenameVRChatCollisionTags", "ScaleAdjuster", "MoveTo", "VRChatSettings",
                     "OutfitRoot", "PBBlocker", "RemoveVertexColor",
-                    "FloorAdjuster", "WorldFixedObject", "WorldScaleObject" })
+                    "FloorAdjuster", "WorldFixedObject", "WorldScaleObject", "NativeFT" })
                 {
                     var key = Enum.Parse(id, "ModularAvatar" + name);
                     var icon = preview.Invoke(null, new object[] { key, light }) as Texture2D;
@@ -251,6 +252,7 @@ namespace HierarchyDecoratorCI
                                 "ModularAvatarFloorAdjuster" => "FloorAdjuster",
                                 "ModularAvatarWorldFixedObject" => "VRCSceneDescriptor",
                                 "ModularAvatarWorldScaleObject" => "VRCSceneDescriptor",
+                                "ModularAvatarNativeFT" => "NativeFT",
                                 "ModularAvatarMeshCutter" => "MeshCutter",
                                 "ModularAvatarBoneProxy" => "BoneProxy",
                                 "ModularAvatarMergeArmature" => "MergeArmature",

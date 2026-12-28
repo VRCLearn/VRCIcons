@@ -48,6 +48,7 @@ EditorIcons reads `Icons.RegisterPack`, `Icons.RegisterIcons` and `Icons.Registe
 | `Icons.ModularAvatar.ModularAvatarFloorAdjuster` | MA script icon with ground line and vertical double arrow badge |
 | `Icons.ModularAvatar.ModularAvatarWorldFixedObject` | MA script icon with shared VRC Scene Descriptor globe badge |
 | `Icons.ModularAvatar.ModularAvatarWorldScaleObject` | MA script icon with shared VRC Scene Descriptor globe badge |
+| `Icons.ModularAvatar.ModularAvatarNativeFT` | MA script icon with facial tracking frame badge |
 | `Icons.ModularAvatar.ModularAvatarMeshSettings` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarObjectToggle` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with mirrored gray PhysBone badge |
