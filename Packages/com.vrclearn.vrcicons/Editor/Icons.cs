@@ -56,6 +56,7 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarOutfitRoot, "nadena.dev.modular_avatar.core.ModularAvatarOutfitRoot, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarPBBlocker, "nadena.dev.modular_avatar.core.ModularAvatarPBBlocker, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarRemoveVertexColor, "nadena.dev.modular_avatar.core.ModularAvatarRemoveVertexColor, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.ModularAvatarFloorAdjuster, "nadena.dev.modular_avatar.core.ModularAvatarFloorAdjuster, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
@@ -151,6 +152,7 @@ namespace VRCLearn.VRCIcons
             public static Texture2D ModularAvatarOutfitRoot => Get(IconId.ModularAvatarOutfitRoot);
             public static Texture2D ModularAvatarPBBlocker => Get(IconId.ModularAvatarPBBlocker);
             public static Texture2D ModularAvatarRemoveVertexColor => Get(IconId.ModularAvatarRemoveVertexColor);
+            public static Texture2D ModularAvatarFloorAdjuster => Get(IconId.ModularAvatarFloorAdjuster);
             public static Texture2D ModularAvatarMeshSettings => Get(IconId.ModularAvatarMeshSettings);
             public static Texture2D ModularAvatarObjectToggle => Get(IconId.ModularAvatarObjectToggle);
             public static Texture2D ModularAvatarBoneProxy => Get(IconId.ModularAvatarBoneProxy);
@@ -300,6 +302,7 @@ namespace VRCLearn.VRCIcons
             EditorApplication.quitting += Clear;
         }
 
+        internal const string FloorAdjusterGuid = "395af4d02cd44a8992884f81233ef312";
         internal const string VertexFilterGuid = "8660e7084ae64e3d9375e65137fe63ff";
         internal const string BlendShapeGuid = "bbaa26bef460422486d3fa9dd3f65746";
         internal const string PencilGuid = "0c364929f7ad4b3898418f587af7826f";
