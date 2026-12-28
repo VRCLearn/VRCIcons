@@ -53,6 +53,14 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarRenameVRChatCollisionTags, "nadena.dev.modular_avatar.core.ModularAvatarRenameVRChatCollisionTags, nadena.dev.modular-avatar.core");
             Register(IconId.GestureManager, "BlackStartX.GestureManager.GestureManager, vrchat.blackstartx.gesture-manager");
             Register(IconId.VRCFury, "VF.Model.VRCFury, VRCFury");
+            if (Components.ContainsKey(IconId.VRCFury))
+            {
+                // Gizmos and SPS behaviours do not share the main component's base class.
+                foreach (var assembly in new[] { "VRCFury", "com.vrcfury.udon", "com.vrcfury.udonbehaviours" })
+                    foreach (var type in TypeCache.GetTypesDerivedFrom<MonoBehaviour>(assembly))
+                        if (!type.IsAbstract && !type.ContainsGenericParameters)
+                            Matches[type] = IconId.VRCFury;
+            }
             foreach (var id in AvatarOptimizerArtwork.Labels.Keys)
                 Register(id, $"Anatawa12.AvatarOptimizer.{id}, com.anatawa12.avatar-optimizer.runtime");
         }

@@ -4,7 +4,7 @@ All properties return a shared UnityEngine.Texture2D or null.
 
 | Property | Source |
 | --- | --- |
-| `Icons.Tools.VRCFury` | Bundled VRCF lettermark for the main VRCFury component |
+| `Icons.Tools.VRCFury` | Bundled VRCF lettermark shared by VRCFury components, including haptics, gizmos and Udon behaviours |
 | `Icons.Tools.GestureManager` | Bundled speech bubble with a gray play button |
 | `Icons.VRChat.VRCAvatarDescriptor` | Assigned script icon or bundled PNG |
 | `Icons.VRChat.VRCSceneDescriptor` | Assigned script icon or bundled theme-aware globe PNG |

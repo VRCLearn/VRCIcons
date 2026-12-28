@@ -154,6 +154,21 @@ namespace HierarchyDecoratorCI
                 }
                 if (!world)
                 {
+                    if (Type.GetType("VF.Model.VRCFury, VRCFury") != null)
+                    {
+                        var icon = VRCLearn.VRCIcons.Icons.Tools.VRCFury;
+                        if (icon == null) throw new InvalidOperationException("Missing VRCFury icon");
+                        foreach (var type in TypeCache.GetTypesDerivedFrom<MonoBehaviour>())
+                        {
+                            if (type.IsAbstract || type.ContainsGenericParameters) continue;
+                            var assembly = type.Assembly.GetName().Name;
+                            if (assembly != "VRCFury" && !assembly.StartsWith("com.vrcfury.", StringComparison.Ordinal))
+                                continue;
+                            if (!ReferenceEquals(icon, VRCLearn.VRCIcons.Icons.Get(type)))
+                                throw new InvalidOperationException("VRCFury lookup mismatch: " + type);
+                            log.Add("PASS VRCFury " + type);
+                        }
+                    }
                     VerifyPreviewThemes();
                     log.Add("PASS MA and VRC constraint preview themes");
                 }
