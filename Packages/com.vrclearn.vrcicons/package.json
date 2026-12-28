@@ -1,6 +1,6 @@
 {
     "name": "com.vrclearn.vrcicons",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "displayName": "VRCIcons",
     "description": "A shared Unity Editor icon library for VRChat, Modular Avatar, Avatar Optimizer and Gesture Manager, with EditorIcons integration and a C# API for component icon lookup.",
     "localizations": {

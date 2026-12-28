@@ -4,6 +4,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
+### Added
+
+- Add icons and C# lookup properties for 16 Modular Avatar components, bringing coverage to 35 components.
+- Give the five Vertex Filters (Axis, Bone, Mask, Shape and UV Tile) a shared triangle badge. Add distinct badges for Mesh Cutter and Remove Vertex Color.
+- Add badges for Scale Adjuster, Move To and Floor Adjuster. World Fixed Object and World Scale Object share the VRC Scene Descriptor globe.
+- Add badges for VRChat Settings, Outfit Root, PhysBone Blocker and Native Facial Tracking.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added
