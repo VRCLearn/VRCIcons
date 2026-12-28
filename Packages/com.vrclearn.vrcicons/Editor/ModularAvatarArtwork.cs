@@ -54,6 +54,9 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarOutfitRoot:
                     assetType = "Cloth";
                     break;
+                case IconId.ModularAvatarPBBlocker:
+                    assetType = "PBBlocker";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -88,6 +91,16 @@ namespace VRCLearn.VRCIcons
             if (badgePixels == null) return original;
             if (id == IconId.ModularAvatarConvertConstraints) KeepConstraintPin(badgePixels);
             if (id == IconId.ModularAvatarMeshCutter) CutMesh(badgePixels, light);
+            if (id == IconId.ModularAvatarPBBlocker)
+            {
+                // Fit the bone before adding the slash so its transparent margins don't shrink it.
+                var rect = BadgeRect(badgePixels, Size);
+                var bone = new Color32[badgePixels.Length];
+                for (int i = 0; i < bone.Length; i++)
+                    bone[i] = Sample(badgePixels, rect, i % Size, i / Size);
+                badgePixels = bone;
+                StrikeThrough(badgePixels, light, 3);
+            }
             if (id == IconId.ModularAvatarBoneProxy) MirrorBone(badgePixels, light);
             var icon = Compose("MA_" + assetType, ReadPixels(original), new Rect(0, Size - 48, 48, 48), badgePixels);
             return icon != null ? icon : original;
@@ -108,6 +121,7 @@ namespace VRCLearn.VRCIcons
                 case "MoveTool":
                 case "Settings":
                     return EditorGUIUtility.Load($"Icons/{prefix}{name}@2x.png") as Texture2D;
+                case "PBBlocker":
                 case "BoneProxy": return Icons.Preview(IconId.VRCPhysBone, light);
                 case "GlobalCollider": return Icons.Preview(IconId.VRCPhysBoneCollider, light);
                 // These are the icons assigned to the SDK's Expressions Menu and Parameters types.
@@ -145,6 +159,22 @@ namespace VRCLearn.VRCIcons
             Circle(pixels, 32, 10, 6, true);
             Tint(pixels, light);
             return pixels;
+        }
+
+        private static void StrikeThrough(Color32[] pixels, bool light, int gap)
+        {
+            var slash = Gray(light);
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                int distance = Mathf.Abs(i % Size + i / Size + 1 - Size);
+                if (distance > 5 + gap) continue;
+                if (distance > 5) pixels[i] = default;
+                else
+                {
+                    pixels[i] = slash;
+                    if (distance == 5) pixels[i].a = 128;
+                }
+            }
         }
 
         private static void CutMesh(Color32[] pixels, bool light)
