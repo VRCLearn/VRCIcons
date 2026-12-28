@@ -37,6 +37,8 @@ namespace VRCLearn.VRCIcons
                 case IconId.VRCFury:
                 case IconId.LACTextureCompressor: return 8;
                 case IconId.PipelineManager: return 6;
+                case IconId.UdonBehaviour:
+                case IconId.UdonSharpBehaviour:
                 case IconId.VRCSceneDescriptor:
                 case IconId.VRCMirrorReflection: return 2;
                 case IconId.VRCPhysBone:
@@ -49,6 +51,7 @@ namespace VRCLearn.VRCIcons
 
         private string DisplayName(IconId id)
         {
+            if (id == IconId.UdonSharpBehaviour) return "UdonSharp Behaviour";
             if (id == IconId.VRCFury) return "VRCFury";
             if (id == IconId.LACTextureCompressor) return "LAC Texture Compressor";
             if (labels.TryGetValue(id, out var label)) return label;
@@ -96,7 +99,7 @@ namespace VRCLearn.VRCIcons
                 string label = DisplayName(id);
                 string provider = category == 8 ? "Tools" : category == 7 ? "AvatarOptimizer" : category == 5 ? "ModularAvatar" : "VRChat";
                 string categoryName = shared ? "Avatars & Worlds" : Groups[category];
-                string alias = id == IconId.GestureManager ? "GM" : "";
+                string alias = id == IconId.GestureManager ? "GM" : id == IconId.UdonSharpBehaviour ? "U#" : "";
                 if ((alias + " " + key + " " + label + " " + categoryName + " " + provider).Replace(" ", "")
                     .IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
                     continue;

@@ -23,6 +23,8 @@ namespace VRCLearn.VRCIcons
             Register(IconId.VRCAvatarDescriptor, "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor, VRCSDK3A");
             Register(IconId.VRCSceneDescriptor, "VRC.SDK3.Components.VRCSceneDescriptor, VRCSDK3");
             Register(IconId.PipelineManager, "VRC.Core.PipelineManager, VRCCore-Editor");
+            Register(IconId.UdonBehaviour, "VRC.Udon.UdonBehaviour, VRC.Udon");
+            Register(IconId.UdonSharpBehaviour, "UdonSharp.UdonSharpBehaviour, UdonSharp.Runtime");
             Register(IconId.VRCMirrorReflection, "VRC.SDK3.Components.VRCMirrorReflection, VRCSDK3");
             Register(IconId.VRCPhysBone, "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBone, VRC.SDK3.Dynamics.PhysBone");
             Register(IconId.VRCPhysBoneCollider, "VRC.SDK3.Dynamics.PhysBone.Components.VRCPhysBoneCollider, VRC.SDK3.Dynamics.PhysBone");
@@ -100,6 +102,8 @@ namespace VRCLearn.VRCIcons
             public static Texture2D VRCAvatarDescriptor => Get(IconId.VRCAvatarDescriptor);
             public static Texture2D VRCSceneDescriptor => Get(IconId.VRCSceneDescriptor);
             public static Texture2D PipelineManager => Get(IconId.PipelineManager);
+            public static Texture2D UdonBehaviour => Get(IconId.UdonBehaviour);
+            public static Texture2D UdonSharpBehaviour => Get(IconId.UdonSharpBehaviour);
             public static Texture2D VRCMirrorReflection => Get(IconId.VRCMirrorReflection);
             public static Texture2D VRCPhysBone => Get(IconId.VRCPhysBone);
             public static Texture2D VRCPhysBoneCollider => Get(IconId.VRCPhysBoneCollider);
@@ -203,6 +207,7 @@ namespace VRCLearn.VRCIcons
                 case IconId.VRCFury: path = AssetDatabase.GUIDToAssetPath("639f11b5f194499887a997c47de4135f"); break;
                 case IconId.GestureManager: path = AssetDatabase.GUIDToAssetPath("2ac47d3c97ec4040a4431d4933e19ab1"); break;
                 case IconId.PipelineManager: path = AssetDatabase.GUIDToAssetPath("4737e377a0a64b0ba44e4023d5d49444"); break;
+                case IconId.UdonBehaviour: path = AssetDatabase.GUIDToAssetPath("b143b9f466914550a2e995d8252bc7a4"); break;
                 case IconId.VRCMirrorReflection: path = AssetDatabase.GUIDToAssetPath("4a2b4e16df2e4cfd93e5772865c6e610"); break;
                 case IconId.VRCPhysBone: path = AssetDatabase.GUIDToAssetPath("50d1897da169479dbe6fb24f9b62518c"); break;
                 case IconId.VRCPhysBoneCollider: path = AssetDatabase.GUIDToAssetPath("e7e07e06f34c4f2e96fa17cd3b47a9c8"); break;
@@ -216,6 +221,11 @@ namespace VRCLearn.VRCIcons
         private static Texture2D Load(IconId id, Type type, bool light)
         {
             if (AvatarOptimizerArtwork.Labels.ContainsKey(id)) return AvatarOptimizerArtwork.Get(id, light);
+            if (id == IconId.UdonSharpBehaviour)
+            {
+                var guid = light ? "f1463e0782594068930924a9e76e4fd1" : "29bf2b883d704d90bbc03beb69bae127";
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(guid));
+            }
             if (id == IconId.LACTextureCompressor)
             {
                 var guid = light ? "1e603a94367f4d7ba77af42dc4270a04" : "0852d63656be41b480c579850543d894";
@@ -247,7 +257,8 @@ namespace VRCLearn.VRCIcons
             var bundled = BundledIcon(id);
             // Bundled masks already use the dark editor gray (#C4C4C4).
             if (light && bundled != null &&
-                (id == IconId.VRCAvatarDescriptor || id == IconId.VRCSceneDescriptor || id == IconId.VRCMirrorReflection) &&
+                (id == IconId.VRCAvatarDescriptor || id == IconId.VRCSceneDescriptor || id == IconId.VRCMirrorReflection ||
+                 id == IconId.UdonBehaviour) &&
                 SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
                 return IconPixels.LightMask(bundled);
             return bundled;

@@ -56,5 +56,7 @@ namespace VRCLearn.VRCIcons
         GestureManager,
         VRCFury,
         LACTextureCompressor,
+        UdonBehaviour,
+        UdonSharpBehaviour,
     }
 }

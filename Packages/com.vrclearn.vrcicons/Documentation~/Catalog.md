@@ -12,6 +12,8 @@ HierarchyDecorator and InspectorDecorator evaluate `Icons.RegisterRules` separat
 | `Icons.VRChat.VRCAvatarDescriptor` | Bundled PNG |
 | `Icons.VRChat.VRCSceneDescriptor` | Bundled theme-aware globe PNG |
 | `Icons.VRChat.PipelineManager` | Bundled teal ID card PNG for avatars and worlds |
+| `Icons.VRChat.UdonBehaviour` | Bundled two-row Udon mark |
+| `Icons.VRChat.UdonSharpBehaviour` | Theme-aware U# mark for UdonSharp scripts. |
 | `Icons.VRChat.VRCMirrorReflection` | Bundled PNG |
 | `Icons.VRChat.VRCPhysBone` | Bundled PNG |
 | `Icons.VRChat.VRCPhysBoneCollider` | Bundled PNG |

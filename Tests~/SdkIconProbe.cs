@@ -134,6 +134,16 @@ namespace HierarchyDecoratorCI
                     Type mirror = TypeCache.GetTypesDerivedFrom<MonoBehaviour>().Single(t =>
                         !t.IsAbstract && t.BaseType?.FullName == "VRC.SDKBase.VRC_MirrorReflection");
                     types = new[] { "VRC.SDK3.Components.VRCSceneDescriptor", mirror.FullName, "VRC.Core.PipelineManager" };
+                    foreach (var name in new[] { "VRC.Udon.UdonBehaviour, VRC.Udon", "UdonSharp.UdonSharpBehaviour, UdonSharp.Runtime" })
+                    {
+                        var type = Type.GetType(name, true);
+                        var icon = VRCLearn.VRCIcons.Icons.Get(type);
+                        var resolved = EditorType("ComponentIconProviders").GetMethod("Get", Flags)
+                            .Invoke(null, new object[] { type });
+                        if (icon == null || !ReferenceEquals(icon, resolved))
+                            throw new InvalidOperationException("Udon lookup mismatch: " + name);
+                        log.Add("PASS " + name);
+                    }
                 }
                 if (!world && Type.GetType("Anatawa12.AvatarOptimizer.TraceAndOptimize, com.anatawa12.avatar-optimizer.runtime") != null)
                 {
