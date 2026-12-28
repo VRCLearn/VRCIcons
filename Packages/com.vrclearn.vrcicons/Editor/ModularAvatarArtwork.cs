@@ -32,6 +32,13 @@ namespace VRCLearn.VRCIcons
                 case IconId.ModularAvatarMaterialSwap:
                     assetType = "Material";
                     break;
+                case IconId.VertexFilterByAxisComponent:
+                case IconId.VertexFilterByBoneComponent:
+                case IconId.VertexFilterByMaskComponent:
+                case IconId.VertexFilterByShapeComponent:
+                case IconId.VertexFilterByUVTileComponent:
+                    assetType = "VertexFilter";
+                    break;
                 case IconId.ModularAvatarMeshSettings:
                     assetType = "Mesh";
                     break;
@@ -104,6 +111,7 @@ namespace VRCLearn.VRCIcons
         private static Color32[] SymbolPixels(string name, bool light)
         {
             if (name == "Pencil") return LoadArtwork(PencilGuid, Gray(light));
+            if (name == "VertexFilter") return LoadArtwork(VertexFilterGuid, Gray(light));
             if (name == "BlendShape") return LoadArtwork(BlendShapeGuid, Gray(light));
             if (name != "MergeArmature") return null;
             var pixels = new Color32[Size * Size];

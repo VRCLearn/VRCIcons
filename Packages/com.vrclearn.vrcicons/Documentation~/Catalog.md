@@ -33,6 +33,11 @@ EditorIcons reads `Icons.RegisterPack`, `Icons.RegisterIcons` and `Icons.Registe
 | `Icons.ModularAvatar.ModularAvatarMergeBlendTree` | MA script icon with theme-aware Unity BlendTree badge |
 | `Icons.ModularAvatar.ModularAvatarMaterialSetter` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarMaterialSwap` | MA script icon with native badge when available |
+| `Icons.ModularAvatar.VertexFilterByAxisComponent` | MA script icon with shared triangle vertex badge |
+| `Icons.ModularAvatar.VertexFilterByBoneComponent` | MA script icon with shared triangle vertex badge |
+| `Icons.ModularAvatar.VertexFilterByMaskComponent` | MA script icon with shared triangle vertex badge |
+| `Icons.ModularAvatar.VertexFilterByShapeComponent` | MA script icon with shared triangle vertex badge |
+| `Icons.ModularAvatar.VertexFilterByUVTileComponent` | MA script icon with shared triangle vertex badge |
 | `Icons.ModularAvatar.ModularAvatarMeshSettings` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarObjectToggle` | MA script icon with native badge when available |
 | `Icons.ModularAvatar.ModularAvatarBoneProxy` | MA script icon with mirrored gray PhysBone badge |

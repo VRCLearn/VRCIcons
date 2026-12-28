@@ -53,6 +53,12 @@ namespace VRCLearn.VRCIcons
                 case IconId.VRCPhysBoneCollider:
                 case IconId.VRCContactReceiver:
                 case IconId.VRCContactSender: return "Dynamics";
+                case IconId.VertexFilterByAxisComponent:
+                case IconId.VertexFilterByBoneComponent:
+                case IconId.VertexFilterByMaskComponent:
+                case IconId.VertexFilterByShapeComponent:
+                case IconId.VertexFilterByUVTileComponent:
+                    return "Modular Avatar";
                 default: return id.ToString().StartsWith("ModularAvatar", StringComparison.Ordinal) ? "Modular Avatar" : "Constraints";
             }
         }

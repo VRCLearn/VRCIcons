@@ -44,6 +44,11 @@ namespace VRCLearn.VRCIcons
             Register(IconId.ModularAvatarMergeBlendTree, "nadena.dev.modular_avatar.core.ModularAvatarMergeBlendTree, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMaterialSetter, "nadena.dev.modular_avatar.core.ModularAvatarMaterialSetter, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMaterialSwap, "nadena.dev.modular_avatar.core.ModularAvatarMaterialSwap, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.VertexFilterByAxisComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByAxisComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.VertexFilterByBoneComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByBoneComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.VertexFilterByMaskComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByMaskComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.VertexFilterByShapeComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByShapeComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
+            Register(IconId.VertexFilterByUVTileComponent, "nadena.dev.modular_avatar.core.vertex_filters.VertexFilterByUVTileComponent, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarMeshSettings, "nadena.dev.modular_avatar.core.ModularAvatarMeshSettings, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarObjectToggle, "nadena.dev.modular_avatar.core.ModularAvatarObjectToggle, nadena.dev.modular-avatar.core", ModularAvatarIcon);
             Register(IconId.ModularAvatarBoneProxy, "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy, nadena.dev.modular-avatar.core", ModularAvatarIcon);
@@ -127,6 +132,11 @@ namespace VRCLearn.VRCIcons
             public static Texture2D ModularAvatarMergeBlendTree => Get(IconId.ModularAvatarMergeBlendTree);
             public static Texture2D ModularAvatarMaterialSetter => Get(IconId.ModularAvatarMaterialSetter);
             public static Texture2D ModularAvatarMaterialSwap => Get(IconId.ModularAvatarMaterialSwap);
+            public static Texture2D VertexFilterByAxisComponent => Get(IconId.VertexFilterByAxisComponent);
+            public static Texture2D VertexFilterByBoneComponent => Get(IconId.VertexFilterByBoneComponent);
+            public static Texture2D VertexFilterByMaskComponent => Get(IconId.VertexFilterByMaskComponent);
+            public static Texture2D VertexFilterByShapeComponent => Get(IconId.VertexFilterByShapeComponent);
+            public static Texture2D VertexFilterByUVTileComponent => Get(IconId.VertexFilterByUVTileComponent);
             public static Texture2D ModularAvatarMeshSettings => Get(IconId.ModularAvatarMeshSettings);
             public static Texture2D ModularAvatarObjectToggle => Get(IconId.ModularAvatarObjectToggle);
             public static Texture2D ModularAvatarBoneProxy => Get(IconId.ModularAvatarBoneProxy);
@@ -276,6 +286,7 @@ namespace VRCLearn.VRCIcons
             EditorApplication.quitting += Clear;
         }
 
+        internal const string VertexFilterGuid = "8660e7084ae64e3d9375e65137fe63ff";
         internal const string BlendShapeGuid = "bbaa26bef460422486d3fa9dd3f65746";
         internal const string PencilGuid = "0c364929f7ad4b3898418f587af7826f";
 
